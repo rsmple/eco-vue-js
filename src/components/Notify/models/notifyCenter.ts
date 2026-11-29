@@ -278,11 +278,14 @@ export const addNotify = (config: NotifyConfig): number | undefined => {
     group: markGroupRaw(config.group),
     id: mergeable?.id ?? getId(),
     count: (mergeable?.count ?? 0) + 1,
-    date: new Date(),
+    date: config.date ?? new Date(),
     channel: config.channel ?? NotifyChannel.ACTIVITY,
   }
 
-  items.value = [item, ...items.value.filter(value => value !== mergeable)]
+  const rest = items.value.filter(value => value !== mergeable)
+  const index = rest.findIndex(value => value.date.getTime() <= item.date.getTime())
+
+  items.value = index === -1 ? [...rest, item] : [...rest.slice(0, index), item, ...rest.slice(index)]
 
   trimHistory()
   if (config.toast !== false) showToast(item.id)
@@ -299,7 +302,7 @@ export const updateNotify = (id: number, patch: NotifyPatch): void => {
   const finished = isNotifyPending(item) && patch.type !== undefined && patch.type !== NotifyType.PENDING
   const channelChanged = patch.channel !== undefined && patch.channel !== item.channel
 
-  Object.assign(item, {...patch, date: new Date()}, 'group' in patch ? {group: markGroupRaw(patch.group)} : {})
+  Object.assign(item, {...patch, date: patch.date ?? new Date()}, 'group' in patch ? {group: markGroupRaw(patch.group)} : {})
 
   if (finished) showToast(id)
   else if (channelChanged && toastIds.value.includes(id)) scheduleToastHide(id)

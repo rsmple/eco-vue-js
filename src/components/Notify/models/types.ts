@@ -31,6 +31,8 @@ export interface NotifyConfig extends Partial<LinkProps> {
   componentProps?: Record<string, unknown>
   /** Called when the user closes it. */
   onRemove?: () => void
+  /** When it happened, such as when the work it follows finished. Defaults to now; the center lists newer ones first. */
+  date?: Date
 }
 
 export type AddNotify = (config: NotifyConfig) => number | void
@@ -45,7 +47,8 @@ export type NotifyItem = NotifyConfig & {
   items?: NotifyItem[]
 }
 
-export type NotifyPatch = Partial<Pick<NotifyItem, 'title' | 'caption' | 'type' | 'channel' | 'group'>>
+/** A patch without a `date` stamps the notification with now. */
+export type NotifyPatch = Partial<Pick<NotifyItem, 'title' | 'caption' | 'type' | 'channel' | 'group' | 'date'>>
 
 /** Emits of a notification's `component`. */
 export type NotifyContentEmits = {
