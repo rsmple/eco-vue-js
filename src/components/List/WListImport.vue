@@ -49,7 +49,7 @@
           v-if="itemsCount !== 0"
           class="text-description text-xs"
         >
-          {{ getText('importAllOrNothing') }}
+          {{ getCountText('importItemsCount', itemsCount) }}
         </div>
 
         <div class="flex flex-col gap-6 sm:flex-row">

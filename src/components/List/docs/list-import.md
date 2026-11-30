@@ -5,7 +5,7 @@ description: WListImport — a page that imports a list exported as JSON: file f
 
 # List import
 
-`WListImport` is the page behind an "Import" action of a list. The user picks a JSON file exported from a list (the list's export menu, in this or another app), the items show in a preview list, and the submit button saves them all through one bulk call.
+`WListImport` is the page behind an "Import" action of a list. The user picks a JSON file exported from a list (the list's export menu, here or in another installation), the items show in a preview list, and the submit button saves them all through one bulk call.
 
 - The file field says a JSON export is required, and names what is wrong with another file: a CSV or Markdown export, not JSON, not a list, empty, too large, or items of another list (see [`readJsonListFile`](/utilities/helpers#import)).
 - `parseItem` turns each item of the file into a list item. Build it with `makeImportItemParser`, which requires one of the model's own keys.
