@@ -174,4 +174,30 @@ test.describe('array model', () => {
 
     await expectProbe(page, 'form', {hasChanges: false})
   })
+
+  test('compares an object value deeply, with arrays in order', async ({page}) => {
+    await page.getByRole('button', {name: 'Copy meta'}).click()
+    await expectProbe(page, 'meta', {hasChanges: false})
+
+    await page.getByRole('button', {name: 'Clear note'}).click()
+    await expectProbe(page, 'meta', {hasChanges: false})
+    await expectProbe(page, 'form', {hasChanges: false})
+
+    await page.getByRole('button', {name: 'Swap labels'}).click()
+    await expectProbe(page, 'meta', {hasChanges: true})
+
+    await page.getByRole('button', {name: 'Swap labels'}).click()
+    await expectProbe(page, 'meta', {hasChanges: false})
+
+    await page.getByRole('button', {name: 'Repeat first label'}).click()
+    await expectProbe(page, 'meta', {hasChanges: true})
+  })
+
+  test('leaves an object value with equal nested arrays out of the payload', async ({page}) => {
+    await page.getByRole('button', {name: 'Copy meta'}).click()
+    await page.getByRole('button', {name: 'Remove a'}).click()
+    await page.getByRole('button', {name: 'Save'}).click()
+
+    await expect.poll(() => readCalls(page)).toEqual([{payload: {items: [{name: 'b'}, {name: 'c'}]}, status: 'pending'}])
+  })
 })

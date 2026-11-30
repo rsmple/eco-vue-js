@@ -1,6 +1,27 @@
 import type {UniformInstance} from '../types'
 
-import {getAllScrollParents, getSmoothScrollBehavior, isEqualArrObj, throttle} from '@/utils/utils'
+import {getAllScrollParents, getSmoothScrollBehavior, throttle} from '@/utils/utils'
+
+export const isPlainObject = (value: unknown): value is Record<string, unknown> => {
+  if (!(value instanceof Object)) return false
+
+  const prototype = Object.getPrototypeOf(value)
+
+  return prototype === Object.prototype || prototype === null
+}
+
+/** Deep equality for form values: arrays by position, dates by time, a key set to `undefined` the same as a missing one. */
+export const isSame = (value: unknown, other: unknown): boolean => {
+  if (value instanceof Date && other instanceof Date) return value.getTime() === other.getTime()
+  if (Array.isArray(value) && Array.isArray(other)) return value.length === other.length && value.every((item, index) => isSame(item, other[index]))
+  if (isPlainObject(value) && isPlainObject(other)) {
+    const keys = new Set([...Object.keys(value), ...Object.keys(other)])
+
+    return [...keys].every(key => isSame(value[key], other[key]))
+  }
+
+  return value === other
+}
 
 const isInRect = (rect: DOMRect, top: number, bottom: number, left: number, right: number): boolean =>
   rect.top >= top && rect.bottom <= bottom && rect.left >= left && rect.right <= right
@@ -36,7 +57,7 @@ export const getChangedPayload = <Result>(newValueObj: NonNullable<unknown>, old
     if (newValue instanceof Date && oldValue instanceof Date) {
       if (newValue.getTime() !== oldValue.getTime()) result[key as keyof Result] = newValueObj[key as keyof typeof newValueObj]
     } else if (Array.isArray(newValue) && Array.isArray(oldValue)) {
-      if (!isEqualArrObj(newValue, oldValue)) result[key as keyof Result] = newValueObj[key as keyof typeof newValueObj]
+      if (!isSame(newValue, oldValue)) result[key as keyof Result] = newValueObj[key as keyof typeof newValueObj]
     } else if (newValue instanceof Object && oldValue instanceof Object) {
       const changed = getChangedPayload<NonNullable<unknown> & Result[keyof Result]>(newValue, oldValue, undefined)
       if (Object.keys(changed).length) result[key as keyof Result] = instanceList?.some(item => item.field === key && item.fullPayload)

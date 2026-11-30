@@ -3,10 +3,9 @@ import type {InvalidatePayload, UniformValidate} from '../types'
 import {type Ref, computed, nextTick, ref} from 'vue'
 
 import {useFieldMessage} from '@/components/FieldWrapper/use/useFieldSaved'
-import {isEqualArrObj, isEqualObj} from '@/utils/utils'
 import {validateRequired} from '@/utils/validate'
 
-import {scrollToValidator} from '../utils/utils'
+import {isSame, scrollToValidator} from '../utils/utils'
 
 type ValidateMethod<Model> = (value: Model) => string | undefined
 
@@ -47,18 +46,7 @@ export const useUniformField = <Model>(
       return modelValue.value !== undefined && modelValue.value !== null && modelValue.value !== ''
     }
 
-    const oldValue = modelValueInit.value
-    const newValue = modelValue.value
-
-    if (newValue instanceof Date && oldValue instanceof Date) {
-      return newValue.getTime() !== oldValue.getTime()
-    } else if (Array.isArray(newValue) && Array.isArray(oldValue)) {
-      return newValue.length !== oldValue.length || !isEqualArrObj(newValue, oldValue)
-    } else if (newValue instanceof Object && oldValue instanceof Object) {
-      return !isEqualObj(newValue, oldValue)
-    } else {
-      return modelValue.value !== modelValueInit.value
-    }
+    return !isSame(modelValue.value, modelValueInit.value)
   })
 
   const isValid = computed<boolean>(() => errorMessage.value.length === 0)

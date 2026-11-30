@@ -117,6 +117,49 @@
         </template>
       </WUniform>
 
+      <WUniform
+        v-bind="scope"
+        field="meta"
+        title="Meta"
+      >
+        <template #field="scopeMeta">
+          <div class="flex gap-2">
+            <WButton
+              :semantic-type="SemanticType.SECONDARY"
+              @click="scopeMeta.updateModelValue(copyMeta(scopeMeta.modelValue))"
+            >
+              Copy meta
+            </WButton>
+
+            <WButton
+              :semantic-type="SemanticType.SECONDARY"
+              @click="scopeMeta.updateModelValue({...scopeMeta.modelValue, labels: [...scopeMeta.modelValue.labels].reverse()})"
+            >
+              Swap labels
+            </WButton>
+
+            <WButton
+              :semantic-type="SemanticType.SECONDARY"
+              @click="scopeMeta.updateModelValue({...scopeMeta.modelValue, labels: scopeMeta.modelValue.labels.map(() => scopeMeta.modelValue.labels[0]!)})"
+            >
+              Repeat first label
+            </WButton>
+
+            <WButton
+              :semantic-type="SemanticType.SECONDARY"
+              @click="scopeMeta.updateModelValue({...scopeMeta.modelValue, note: undefined})"
+            >
+              Clear note
+            </WButton>
+          </div>
+
+          <StateProbe
+            name="meta"
+            :value="fieldState(scopeMeta)"
+          />
+        </template>
+      </WUniform>
+
       <WButton
         :disabled="!scope.hasChanges"
         @click="scope.submit?.()"
@@ -148,9 +191,10 @@ import StateProbe from '../shared/StateProbe.vue'
 import {fieldState, formState, useMockApi} from '../shared/fixture'
 
 type Item = {name: string}
-type Model = {items: Item[], tags: string[]}
+type Meta = {labels: string[], rows: {cell: {marks: {x: number}[]}}[], note?: string}
+type Model = {items: Item[], tags: string[], meta: Meta}
 
-const INITIAL: Model = {items: [{name: 'a'}, {name: 'b'}, {name: 'c'}], tags: ['x', 'y', 'z']}
+const INITIAL: Model = {items: [{name: 'a'}, {name: 'b'}, {name: 'c'}], tags: ['x', 'y', 'z'], meta: {labels: ['p', 'q'], rows: [{cell: {marks: [{x: 1}]}}]}}
 
 const api = useMockApi<Model>(INITIAL)
 
@@ -158,8 +202,11 @@ let added = 0
 
 const nextName = () => `new ${ ++added }`
 
+const copyMeta = (meta: Meta): Meta => JSON.parse(JSON.stringify(meta)) as Meta
+
 const initData = (value: Partial<Model>): Model => ({
   items: (value.items ?? INITIAL.items).map(item => ({...item})),
   tags: [...value.tags ?? INITIAL.tags],
+  meta: copyMeta(value.meta ?? INITIAL.meta),
 })
 </script>

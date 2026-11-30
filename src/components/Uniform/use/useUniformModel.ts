@@ -3,6 +3,7 @@ import {type Ref, computed, inject, nextTick, provide, ref, shallowRef, toRaw, w
 import {Modal} from '@/utils/Modal'
 
 import {wUniformList, wUniformReset} from '../utils/injection'
+import {isPlainObject, isSame} from '../utils/utils'
 
 const copyItem = <Value>(value: Value): Value => Array.isArray(value)
   ? value.map(copyItem) as Value
@@ -18,20 +19,6 @@ const copyItem = <Value>(value: Value): Value => Array.isArray(value)
 // Keys for the items of an array model. Not useId: the list is computed while some other component renders, and
 // taking an id from it shifts the ids of the fields after it between the server and the client.
 let itemKey = 0
-
-const isPlainObject = (value: unknown): value is Record<string, unknown> => value instanceof Object && !Array.isArray(value) && !(value instanceof Date)
-
-const isSame = (value: unknown, other: unknown): boolean => {
-  if (value instanceof Date && other instanceof Date) return value.getTime() === other.getTime()
-  if (Array.isArray(value) && Array.isArray(other)) return value.length === other.length && value.every((item, index) => isSame(item, other[index]))
-  if (isPlainObject(value) && isPlainObject(other)) {
-    const keys = Object.keys(value)
-
-    return keys.length === Object.keys(other).length && keys.every(key => isSame(value[key], other[key]))
-  }
-
-  return value === other
-}
 
 /**
  * Takes `next` as the new model, keeping the parts of `current` that differ from `init` — the changes not saved yet.

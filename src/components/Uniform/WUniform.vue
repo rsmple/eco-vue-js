@@ -69,14 +69,13 @@ import type {InnerInstanceExpose, UniformScope, UniformScopeField} from './types
 import {type Ref, type VNode, computed, inject, onUnmounted, provide, reactive, toRef, useId} from 'vue'
 
 import {useLayerBusy, useLayerChanges} from '@/utils/Overlay'
-import {isEqualArrObj} from '@/utils/utils'
 
 import {useUniformField} from './use/useUniformField'
 import {useUniformForm} from './use/useUniformForm'
 import {useUniformModel} from './use/useUniformModel'
 import {useUniformSubmit} from './use/useUniformSubmit'
 import {wUniformStepperController, wUniformUnlistener, wUniformUpdater} from './utils/injection'
-import {getChangedPayload} from './utils/utils'
+import {getChangedPayload, isSame} from './utils/utils'
 
 import WEmptyComponent from '../EmptyComponent/WEmptyComponent.vue'
 
@@ -261,7 +260,7 @@ const scopeForm = slots.default ? useUniformForm(
 
     const init = scopeModel.modelValueInit.value
 
-    return !isEqualArrObj(value, Array.isArray(init) ? init : [])
+    return !isSame(value, Array.isArray(init) ? init : [])
   },
 ) : undefined
 
