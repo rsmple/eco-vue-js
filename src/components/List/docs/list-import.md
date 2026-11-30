@@ -1,6 +1,6 @@
 ---
 group: Data
-description: WListImport — a page that imports a list exported as JSON: file field, preview list, all-or-nothing save with errors on the rows.
+description: WListImport — a page that imports a list exported as JSON — file field, preview list, all-or-nothing save with errors on the rows.
 ---
 
 # List import
