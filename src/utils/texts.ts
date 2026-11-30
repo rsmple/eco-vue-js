@@ -23,6 +23,8 @@ export type Texts = {
   closeModalAccept: string
   /** Warning when a step, or a form being submitted, has invalid fields. */
   invalidData: string
+  /** Caption of the error notification when the server rejects fields without a general message. */
+  invalidFields: string
   /** A chart line with no points in range, unless its `emptyStub` is set. */
   noData: string
   /** Titles of the start and end of a date picker range. */
@@ -124,6 +126,10 @@ export type Texts = {
   exportCsv: string
   exportJson: string
   exportMarkdown: string
+  /** Captions under the export formats: what each file is for. */
+  exportCsvCaption: string
+  exportJsonCaption: string
+  exportMarkdownCaption: string
   copyAsMarkdown: string
   /** List rows and the selection bar. */
   selectRow: string
@@ -151,6 +157,12 @@ export type Texts = {
   fileDownloaded: string
   done: string
   abortUpload: string
+  /** Why a file picked for a JSON list import can't be read; see `readJsonListFile`. */
+  importCsvFile: string
+  importMarkdownFile: string
+  importNotJson: string
+  importNotList: string
+  importEmptyList: string
   /** Close buttons and their labels. */
   closeModal: string
   closeTab: string
@@ -179,8 +191,10 @@ export type Texts = {
  * - `pagesCount`: pages of an export.
  * - `importingItems`: title of an import modal, unless its `title` is set.
  * - `showAll`: expands a grouped notification.
+ * - `invalidItems`: caption of the error notification when the server rejects some items of a list.
+ * - `importWrongItems`: items of an imported JSON file that don't match the list.
  */
-export type CountTextKey = 'moreCount' | 'pagesCount' | 'importingItems' | 'showAll'
+export type CountTextKey = 'moreCount' | 'pagesCount' | 'importingItems' | 'showAll' | 'invalidItems' | 'importWrongItems'
 
 type TextSource = string | (() => string)
 
@@ -200,6 +214,7 @@ const texts = shallowReactive<Record<keyof Texts, TextSource>>({
   closeModalDescription: 'Closing the modal will undo any changes',
   closeModalAccept: 'Close',
   invalidData: 'Form contains invalid data',
+  invalidFields: 'Fix the highlighted fields',
   noData: 'No data',
   dateFrom: 'From:',
   dateTo: 'To:',
@@ -274,6 +289,9 @@ const texts = shallowReactive<Record<keyof Texts, TextSource>>({
   exportCsv: 'Export as CSV',
   exportJson: 'Export as JSON',
   exportMarkdown: 'Export as Markdown',
+  exportCsvCaption: 'Open in Excel or Google Sheets',
+  exportJsonCaption: 'Import into this or another app',
+  exportMarkdownCaption: 'Paste into docs, notes or an LLM chat',
   copyAsMarkdown: 'Copy as Markdown',
   selectRow: 'Select row',
   openRow: 'Open row',
@@ -297,6 +315,11 @@ const texts = shallowReactive<Record<keyof Texts, TextSource>>({
   fileDownloaded: 'File downloaded successfully',
   done: 'Done',
   abortUpload: 'Abort upload',
+  importCsvFile: 'This is a CSV file. Only a JSON export can be imported',
+  importMarkdownFile: 'This is a Markdown file. Only a JSON export can be imported',
+  importNotJson: 'This file is not valid JSON',
+  importNotList: 'Expected a list of items, as in a JSON export',
+  importEmptyList: 'The file has no items',
   closeModal: 'Close modal',
   closeTab: 'Close tab',
   closeNotification: 'Close notification',
@@ -319,6 +342,8 @@ const countTexts = shallowReactive<Record<CountTextKey, CountTextSource>>({
   pagesCount: count => plural(count, 'page', 'pages'),
   importingItems: count => `Importing ${ plural(count, 'item', 'items') }`,
   showAll: count => `Show all ${ count }`,
+  invalidItems: count => `${ plural(count, 'item has', 'items have') } errors. Fix the highlighted fields`,
+  importWrongItems: count => `${ plural(count, 'item doesn\'t', 'items don\'t') } match this list. Is it an export of another list?`,
 })
 
 const isCountTextKey = (key: string): key is CountTextKey => key in countTexts

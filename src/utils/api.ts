@@ -5,7 +5,7 @@ import type WFormValidator from '@/components/Form/WFormValidator.vue'
 
 import {useOptionalRouter} from '@/composables/useOptionalRouter'
 import {Notify} from '@/utils/Notify'
-import {getText} from '@/utils/texts'
+import {getCountText, getText} from '@/utils/texts'
 
 import {get, isEqualArrObj} from './utils'
 
@@ -34,6 +34,27 @@ export class ApiErrorUnavailable<Data extends RequestData = NonNullable<unknown>
   }
 }
 
+const isFieldErrors = (value: unknown): value is Record<string, unknown> => value instanceof Object && !Array.isArray(value)
+
+const getItemErrors = (data: unknown): unknown[] | undefined => {
+  if (Array.isArray(data)) return data.some(isFieldErrors) ? data : undefined
+
+  if (!isFieldErrors(data)) return undefined
+
+  return Object.values(data).find((value): value is unknown[] => Array.isArray(value) && value.some(isFieldErrors))
+}
+
+/** Summary of field errors that come without a general message: how many items of a list were rejected, or a hint to fix the highlighted fields. */
+export const describeFieldErrors = (data: unknown): string | undefined => {
+  const itemErrors = getItemErrors(data)
+
+  if (itemErrors) return getCountText('invalidItems', itemErrors.filter(item => isFieldErrors(item) && Object.keys(item).length !== 0).length)
+
+  if (isFieldErrors(data) && Object.keys(data).length !== 0) return getText('invalidFields')
+
+  return undefined
+}
+
 export const handleApiError = <Error>(
   error: Error,
   form?: {invalidate: ComponentInstance<typeof WForm>['invalidate']} | null,
@@ -47,7 +68,7 @@ export const handleApiError = <Error>(
 
     Notify.error({
       title: getText('error'),
-      caption: typeof caption === 'string' && caption.length < 200 ? caption : undefined,
+      caption: caption === undefined ? describeFieldErrors(error.response?.data) : typeof caption === 'string' && caption.length < 200 ? caption : undefined,
     })
 
     if (formValidator && caption && caption.length < 200) formValidator.invalidate(caption)

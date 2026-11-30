@@ -20,18 +20,30 @@
 
     <template #content>
       <WMenuItem @click="exportAs('csv')">
-        {{ getText('exportCsv') }}
+        <div class="flex flex-col">
+          <span>{{ getText('exportCsv') }}</span>
+
+          <span class="text-description text-xs font-normal">{{ getText('exportCsvCaption') }}</span>
+        </div>
       </WMenuItem>
 
       <WMenuItem @click="exportAs('json')">
-        {{ getText('exportJson') }}
+        <div class="flex flex-col">
+          <span>{{ getText('exportJson') }}</span>
+
+          <span class="text-description text-xs font-normal">{{ getText('exportJsonCaption') }}</span>
+        </div>
       </WMenuItem>
 
       <WMenuItem
         v-if="toMarkdown"
         @click="exportAs('md')"
       >
-        {{ getText('exportMarkdown') }}
+        <div class="flex flex-col">
+          <span>{{ getText('exportMarkdown') }}</span>
+
+          <span class="text-description text-xs font-normal">{{ getText('exportMarkdownCaption') }}</span>
+        </div>
       </WMenuItem>
     </template>
   </WDropdownAdaptive>

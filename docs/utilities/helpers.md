@@ -61,6 +61,22 @@ import {getScrollParent, scrollInParent} from 'eco-vue-js/dist/utils/utils'
 - `scrollInParent(element, {block, behavior, ifNeeded})` scrolls only the nearest scrolling ancestor (or the page), unlike `scrollIntoView`. `block`: `nearest` (default), `start` or `center`; `ifNeeded` skips fully visible elements.
 - `getScrollParent(node)` returns the nearest scrolling ancestor; `getAllScrollParents(node)` all of them.
 
+## Import
+
+```ts
+import {readJsonListFile} from 'eco-vue-js/dist/utils/importFile'
+```
+
+`readJsonListFile(file, parseItem)` reads a file picked to import a list that was exported as JSON (the list's export menu). It resolves with `{items}`, or with `{error}` — a text for the file field that says what is wrong: a CSV or Markdown export, not JSON, not a list, an empty list, or items `parseItem` rejected (it returns `undefined` for those), which usually means an export of another list.
+
+```ts
+const {items, error} = await readJsonListFile(file, value => isRule(value) ? parseRule(value) : undefined)
+
+if (error) form.invalidate({file: error})
+```
+
+Pair it with `WFilePicker`'s `description` to say which export the field expects.
+
 ## Browser
 
 ```ts

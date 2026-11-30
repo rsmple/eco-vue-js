@@ -3,7 +3,7 @@ import type {InvalidatePayload, UniformValidate} from '../types'
 import {h, ref} from 'vue'
 
 import {Notify} from '@/utils/Notify'
-import {ApiError, ApiErrorCancel, isRequestResponse} from '@/utils/api'
+import {ApiError, ApiErrorCancel, describeFieldErrors, isRequestResponse} from '@/utils/api'
 import {getText} from '@/utils/texts'
 
 import WUniformErrorMessage from '../WUniformErrorMessage.vue'
@@ -81,7 +81,11 @@ export const useUniformSubmit = <ModelValue, OriginalModel>(
             messages.non_field_errors ??
             messages
 
-          const text = typeof caption === 'string' ? caption : Array.isArray(caption) && caption.every(item => typeof item === 'string') ? caption.join('. ') : undefined
+          const text = typeof caption === 'string'
+            ? caption
+            : Array.isArray(caption) && caption.every(item => typeof item === 'string')
+              ? caption.join('. ')
+              : describeFieldErrors(messages)
 
           Notify.error({
             title: getText('error'),

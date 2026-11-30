@@ -77,7 +77,10 @@
         v-else-if="modelValue.length === 0"
         class="text-accent flex size-full flex-col items-center"
       >
-        <div class="mt-16 font-semibold">
+        <div
+          class="font-semibold"
+          :class="description ? 'mt-12' : 'mt-16'"
+        >
           {{ getText('dropFiles') }}
         </div>
 
@@ -93,6 +96,13 @@
         >
           {{ getText('browseFile') }}
         </WButton>
+
+        <div
+          v-if="description"
+          class="text-description mt-4 px-6 text-center text-xs font-normal"
+        >
+          {{ description }}
+        </div>
       </div>
 
       <div
@@ -169,6 +179,8 @@ const props = withDefaults(
     errorMessage?: string
     /** Label above the drop zone. */
     title?: string
+    /** Hint in the empty drop zone under the browse button, such as which file is expected. */
+    description?: string
     /** Shows a placeholder for the title and stops picking. When unset, inherits the skeleton state provided by a parent. */
     skeleton?: boolean
     /** Stops picking. When unset, inherits the readonly state provided by a parent. */
@@ -183,6 +195,7 @@ const props = withDefaults(
     accept: undefined,
     errorMessage: undefined,
     title: undefined,
+    description: undefined,
     readonly: undefined,
     disabled: undefined,
     skeleton: undefined,

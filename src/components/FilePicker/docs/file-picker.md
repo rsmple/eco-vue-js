@@ -71,6 +71,7 @@ import WFilePicker from 'eco-vue-js/dist/components/FilePicker/WFilePicker.vue'
 | `accept` | `string` | — | File types the browse dialog offers, as in the input's `accept` attribute, e.g. `image/*,.pdf`. |
 | `errorMessage` | `string` | — | Error shown under the drop zone. The files get a cross instead of a check. |
 | `title` | `string` | — | Label above the drop zone. |
+| `description` | `string` | — | Hint in the empty drop zone under the browse button, such as which file is expected. |
 | `skeleton` | `boolean` | — | Shows a placeholder for the title and stops picking. When unset, inherits the skeleton state provided by a parent. |
 | `readonly` | `boolean` | — | Stops picking. When unset, inherits the readonly state provided by a parent. |
 | `disabled` | `boolean` | — | Stops picking. When unset, inherits the disabled state provided by a parent. |

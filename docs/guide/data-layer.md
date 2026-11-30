@@ -363,7 +363,7 @@ Parsers in `eco-vue-js/dist/utils/utils`: `parseString`, `parseBoolean`, `parseI
 
 ## Errors
 
-`handleApiError` shows a notification with the server's `detail` or `non_field_errors` and, in a [form](/components/form), field errors under their fields. It skips cancelled requests and rethrows:
+`handleApiError` shows a notification with the server's `detail` or `non_field_errors` and, in a [form](/components/form), field errors under their fields. When the server sends only field errors, the caption says so — "Fix the highlighted fields", or "3 items have errors" when they hold one error object per item of a list (`describeFieldErrors`); a `WUniform` submit captions its notification the same way. It skips cancelled requests and rethrows:
 
 ```ts
 const submit = () => productModelApi.item.actions.update(id, payload)
