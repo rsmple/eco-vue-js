@@ -11,6 +11,8 @@
     }"
     :is="to !== undefined ? disabled ? 'a' : WRouterLink : tag ?? 'button'"
     :disabled="disabled || disableMessage !== undefined"
+    :role="disabled && (to !== undefined || tag === 'a') ? 'link' : undefined"
+    :aria-disabled="disabled && (to !== undefined || tag === 'a') ? true : undefined"
     :aria-label="label ?? tooltipText ?? title"
     :aria-busy="loading || undefined"
     class="

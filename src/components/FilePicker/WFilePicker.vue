@@ -23,7 +23,8 @@
       />
     </div>
 
-    <label
+    <component
+      :is="hasInput ? 'label' : 'div'"
       class="height-64 relative isolate mb-1 block w-full min-w-60 rounded-xl"
       :class="{
         'tone-primary bg-tone/10': !isActive,
@@ -36,7 +37,7 @@
       @drop.prevent="onDrop"
     >
       <input
-        v-if="!isReadonly && !isDisabled && !isSkeleton"
+        v-if="hasInput"
         ref="input"
         type="file"
         class="pointer-events-none hidden"
@@ -133,7 +134,7 @@
           </FilePickerItem>
         </div>
       </div>
-    </label>
+    </component>
 
     <Transition
       enter-active-class="transition-opacity"
@@ -152,7 +153,7 @@
 </template>
 
 <script lang="ts" setup>
-import {ref, useTemplateRef} from 'vue'
+import {computed, ref, useTemplateRef} from 'vue'
 
 import WButton from '@/components/Button/WButton.vue'
 import WSkeleton from '@/components/Skeleton/WSkeleton.vue'
@@ -219,6 +220,8 @@ defineSlots<{
 }>()
 
 const {isReadonly, isDisabled, isSkeleton} = useComponentStates(props)
+
+const hasInput = computed(() => !isReadonly.value && !isDisabled.value && !isSkeleton.value)
 
 const inputRef = useTemplateRef('input')
 const isActive = ref(false)

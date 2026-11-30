@@ -40,6 +40,8 @@
       'last-not:rounded-r-none last-not:border-r-0 last-not:before:rounded-r-none first-not:rounded-l-none first-not:border-l-0 first-not:before:rounded-l-none': join
     }"
     :disabled="!loading && isDisabled"
+    :role="isDisabled && (to !== undefined || tag === 'a') ? 'link' : undefined"
+    :aria-disabled="isDisabled && (to !== undefined || tag === 'a') ? true : undefined"
     :download="download"
     :type="type"
     @click="click"
