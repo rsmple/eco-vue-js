@@ -39,7 +39,7 @@
 
 <script lang="ts" setup generic="Data extends DefaultData, QueryParams">
 import type {ListFields} from '../types'
-import type {ModalExportProps} from '@/components/Modal/types'
+import type {ExportFormat, ModalExportProps} from '@/components/Modal/types'
 
 import {defineAsyncComponent, markRaw, ref} from 'vue'
 
@@ -60,14 +60,14 @@ const props = defineProps<{
   fields: ListFields<Data, QueryParams>
   queryParamsGetter: () => QueryParams
   useQueryFn: UseQueryDefault<PaginatedResponse<Data>, QueryParams>
-  apiMethod: ((queryParams: QueryParams) => Promise<Data[]>) | undefined
+  apiMethod: ((queryParams: QueryParams, format: ExportFormat) => Promise<Data[]>) | undefined
   fileName: string | undefined
   toMarkdown: ((item: Data, index: number) => string) | undefined
 }>()
 
 const isOpen = ref(false)
 
-const exportAs = (format: 'csv' | 'json' | 'md') => {
+const exportAs = (format: ExportFormat) => {
   isOpen.value = false
 
   const modalProps: ModalExportProps<Data, QueryParams> = {

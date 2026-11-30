@@ -562,14 +562,14 @@ import WModalExport from 'eco-vue-js/dist/components/Modal/WModalExport.vue'
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `format` | `"json" \| "csv" \| "md"` | **required** | Format of the file: the items as JSON, rows of CSV, or Markdown sections. |
+| `format` | `ExportFormat` | **required** | Format of the file: the items as JSON, rows of CSV, or Markdown sections. |
 | `fileName` | `string` | — | Start of the file name, before the date. |
 | `title` | `string \| ((count: number) => string)` | — | Title of the modal, or a function of the number of items. Defaults to one that names the format. |
 | `cancelText` | `string` | — | Text of the close button. Defaults to "Close". |
 | `downloadText` | `string` | — | Text of the download button. Defaults to "Download". |
 | `useQueryFn` | `UseQueryDefault<PaginatedResponse<Model>, QueryParams> \| UseQueryDefault<Model[], QueryParams>` | — | Query the items are loaded with, page by page when it is paginated. |
 | `initQueryParams` | `QueryParams` | **required** | Params of the query or `apiMethod`, such as the list's filters. |
-| `apiMethod` | `((queryParams: QueryParams) => Promise<Model[]>)` | — | Loads all the items in one request, instead of `useQueryFn`. |
+| `apiMethod` | `((queryParams: QueryParams, format: ExportFormat) => Promise<Model[]>)` | — | Loads all the items in one request, instead of `useQueryFn`. Gets the format too, so the JSON can keep a shape of its own (such as the API one) while CSV and Markdown get the items the fields read. |
 | `header` | `string[]` | — | Header row of the CSV. |
 | `prepare` | `((item: Model, index: number) => string[][] \| Promise<string[][]>)` | — | Rows of the CSV for an item. Needed for `csv`. |
 | `toMarkdown` | `((item: Model, index: number) => string)` | — | Markdown of an item. Needed for `md`. |

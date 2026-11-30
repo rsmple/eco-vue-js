@@ -222,6 +222,7 @@
 
 <script lang="ts" setup generic="Data extends DefaultData, QueryParams">
 import type {ActionComponent, BulkComponent, FieldConfig, ListFields, MenuComponent} from '../types'
+import type {ExportFormat} from '@/components/Modal/types'
 import type {OrderItem} from '@/utils/order'
 import type {ListMode} from '@/utils/utils'
 
@@ -264,7 +265,7 @@ const props = defineProps<{
   queryParams: QueryParams
   useQueryFn: UseQueryDefault<PaginatedResponse<Data>, QueryParams>
   useQueryFnExport: UseQueryDefault<PaginatedResponse<Data>, QueryParams> | undefined
-  apiMethodExport: ((queryParams: QueryParams) => Promise<Data[]>) | undefined
+  apiMethodExport: ((queryParams: QueryParams, format: ExportFormat) => Promise<Data[]>) | undefined
   exportFileName: string | undefined
   getQueryParamsBulk: () => QueryParams
   toMarkdown: ((data: Data, index: number) => string) | undefined

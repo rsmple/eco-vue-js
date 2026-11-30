@@ -273,6 +273,7 @@
 
 <script lang="ts" setup generic="Data extends DefaultData, QueryParams, Fields extends ListFields<Data, QueryParams>, CardColumns extends readonly GridCol[]">
 import type {ActionComponent, BulkComponent, CardActionParams, CardAreas, CardOverlay, ColumnData, ExpansionComponent, FieldConfig, FieldConfigMap, GridCol, ListActionMode, ListFields, MenuComponent} from './types'
+import type {ExportFormat} from '@/components/Modal/types'
 import type {UniformScope} from '@/components/Uniform/types'
 import type {LinkProps} from '@/types/types'
 import type {ApiError} from '@/utils/api'
@@ -392,8 +393,8 @@ const props = withDefaults(
     noRefetch?: boolean
     /** Refetches the loaded pages every this many ms. */
     refetchInterval?: number
-    /** Loads the items to export in one call, instead of paging through the export query. */
-    apiMethodExport?: (queryParams: QueryParams) => Promise<Data[]>
+    /** Loads the items to export in one call, instead of paging through the export query. Gets the chosen format (`json`, `csv` or `md`), so the JSON can keep a shape of its own. */
+    apiMethodExport?: (queryParams: QueryParams, format: ExportFormat) => Promise<Data[]>
     /** Name of the exported file. */
     exportFileName?: string
     /** Hides the export button. Rows are then selectable only with `bulk` or `alwaysSelect`. */

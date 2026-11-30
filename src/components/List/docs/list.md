@@ -180,7 +180,7 @@ import WList from 'eco-vue-js/dist/components/List/WList.vue'
 | `noHeaderSettings` | `boolean` | — | Hides the column settings button, and neither loads nor saves column settings. |
 | `noRefetch` | `boolean` | — | Hides the refetch button. |
 | `refetchInterval` | `number` | — | Refetches the loaded pages every this many ms. |
-| `apiMethodExport` | `((queryParams: QueryParams) => Promise<Data[]>)` | — | Loads the items to export in one call, instead of paging through the export query. |
+| `apiMethodExport` | `((queryParams: QueryParams, format: ExportFormat) => Promise<Data[]>)` | — | Loads the items to export in one call, instead of paging through the export query. Gets the chosen format (`json`, `csv` or `md`), so the JSON can keep a shape of its own. |
 | `exportFileName` | `string` | — | Name of the exported file. |
 | `disableExport` | `boolean` | — | Hides the export button. Rows are then selectable only with `bulk` or `alwaysSelect`. |
 | `alwaysSelect` | `boolean` | — | Shows the checkboxes even without `bulk` or export, and makes a row click toggle its selection. With `cardTo`, the row link moves into a View menu item. |

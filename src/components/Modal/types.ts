@@ -30,9 +30,12 @@ export interface ConfirmModalProps {
   anchor?: DropdownProps['parentElement']
 }
 
+/** Format of an exported file: the items as JSON, rows of CSV, or Markdown sections. */
+export type ExportFormat = 'json' | 'csv' | 'md'
+
 export type ModalExportProps<Model, QueryParams> = {
   /** Format of the file: the items as JSON, rows of CSV, or Markdown sections. */
-  format: 'json' | 'csv' | 'md'
+  format: ExportFormat
   /** Start of the file name, before the date. */
   fileName?: string
   /** Title of the modal, or a function of the number of items. Defaults to one that names the format. */
@@ -45,8 +48,11 @@ export type ModalExportProps<Model, QueryParams> = {
   useQueryFn?: UseQueryDefault<PaginatedResponse<Model>, QueryParams> | UseQueryDefault<Model[], QueryParams>
   /** Params of the query or `apiMethod`, such as the list's filters. */
   initQueryParams: QueryParams
-  /** Loads all the items in one request, instead of `useQueryFn`. */
-  apiMethod?: (queryParams: QueryParams) => Promise<Model[]>
+  /**
+   * Loads all the items in one request, instead of `useQueryFn`.
+   * Gets the format too, so the JSON can keep a shape of its own (such as the API one) while CSV and Markdown get the items the fields read.
+   */
+  apiMethod?: (queryParams: QueryParams, format: ExportFormat) => Promise<Model[]>
   /** Header row of the CSV. */
   header?: string[]
   /** Rows of the CSV for an item. Needed for `csv`. */

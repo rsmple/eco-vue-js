@@ -186,7 +186,7 @@ if (query) {
 
 if (props.apiMethod) {
   onMounted(() => {
-    props.apiMethod!(props.initQueryParams)
+    props.apiMethod!(props.initQueryParams, props.format)
       .then(response => {
         cache.value = response
         buildExportValue()
