@@ -56,3 +56,22 @@ export const readJsonListFile = async <Item>(file: File, parseItem: (value: unkn
 
   return {items: items as Item[]}
 }
+
+/**
+ * Builds a `parseItem` for `readJsonListFile` and `WListImport` from a model's parser and type guard.
+ * Parsers that fill missing fields with defaults accept any object, so an item must also carry at least one of `signatureKeys`: keys that only this model has.
+ */
+export const makeImportItemParser = <Item extends object>(
+  parse: (value: Partial<Item>) => Item,
+  isItem: (value: unknown) => value is Item,
+  signatureKeys: (keyof Item & string)[],
+): ((value: unknown) => Item | undefined) => {
+  return value => {
+    if (!(value instanceof Object) || Array.isArray(value)) return undefined
+    if (!signatureKeys.some(key => key in value)) return undefined
+
+    const item = parse(value as Partial<Item>)
+
+    return isItem(item) ? item : undefined
+  }
+}

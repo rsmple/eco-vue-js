@@ -163,6 +163,11 @@ export type Texts = {
   importNotJson: string
   importNotList: string
   importEmptyList: string
+  /** `WListImport`: title of the file field, hint in its empty drop zone, the note once a file is read, and the title of the card shown while it is readonly. */
+  importFileTitle: string
+  importFileHint: string
+  importAllOrNothing: string
+  importReadonly: string
   /** Close buttons and their labels. */
   closeModal: string
   closeTab: string
@@ -193,8 +198,9 @@ export type Texts = {
  * - `showAll`: expands a grouped notification.
  * - `invalidItems`: caption of the error notification when the server rejects some items of a list.
  * - `importWrongItems`: items of an imported JSON file that don't match the list.
+ * - `importFileTooLarge`: a file picked in `WListImport` is larger than its limit; the count is in megabytes.
  */
-export type CountTextKey = 'moreCount' | 'pagesCount' | 'importingItems' | 'showAll' | 'invalidItems' | 'importWrongItems'
+export type CountTextKey = 'moreCount' | 'pagesCount' | 'importingItems' | 'showAll' | 'invalidItems' | 'importWrongItems' | 'importFileTooLarge'
 
 type TextSource = string | (() => string)
 
@@ -320,6 +326,10 @@ const texts = shallowReactive<Record<keyof Texts, TextSource>>({
   importNotJson: 'This file is not valid JSON',
   importNotList: 'Expected a list of items, as in a JSON export',
   importEmptyList: 'The file has no items',
+  importFileTitle: 'JSON export file',
+  importFileHint: 'Export the list as JSON, here or in another app, and pick that file',
+  importAllOrNothing: 'Nothing is saved until every item is valid',
+  importReadonly: 'Import is not available',
   closeModal: 'Close modal',
   closeTab: 'Close tab',
   closeNotification: 'Close notification',
@@ -344,6 +354,7 @@ const countTexts = shallowReactive<Record<CountTextKey, CountTextSource>>({
   showAll: count => `Show all ${ count }`,
   invalidItems: count => `${ plural(count, 'item has', 'items have') } errors. Fix the highlighted fields`,
   importWrongItems: count => `${ plural(count, 'item doesn\'t', 'items don\'t') } match this list. Is it an export of another list?`,
+  importFileTooLarge: count => `The file is larger than ${ count } MB`,
 })
 
 const isCountTextKey = (key: string): key is CountTextKey => key in countTexts
