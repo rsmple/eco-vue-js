@@ -224,6 +224,9 @@
                   :id="id"
                   ref="input"
                   :aria-labelledby="textarea ? `${id}-label` : undefined"
+                  :aria-invalid="errorMessage ? true : undefined"
+                  :aria-errormessage="errorMessage ? `${id}-error` : undefined"
+                  :aria-describedby="errorMessage ? `${id}-error` : undefined"
                   class="
                     w-input min-h-full flex-1 basis-auto appearance-none border-none bg-inherit
                     outline-0 placeholder:text-description disabled:cursor-not-allowed sm-not:text-base

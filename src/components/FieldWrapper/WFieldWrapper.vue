@@ -115,6 +115,7 @@
 
         <div
           v-else-if="errorMessage"
+          :id="`${id}-error`"
           class="tone-negative text-tone mt-0.5 text-xs font-normal"
           :class="errorInFlow && !topText ? 'text-start' : [
             'bg-surface absolute',
