@@ -342,7 +342,7 @@ import WInput from 'eco-vue-js/dist/components/Input/WInput.vue'
 | `hideDebounce` | `boolean` | — | Hides the `debounce` progress bar. |
 | `explicit` | `boolean` | — | With `async`, shows Save and Cancel buttons while there are unsaved edits. Always on for `textarea` and `textSecure`. |
 
-::: details Inherited from `src/components/FieldWrapper/types.ts` (21)
+::: details Inherited from `src/components/FieldWrapper/types.ts` (22)
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
@@ -359,6 +359,7 @@ import WInput from 'eco-vue-js/dist/components/Input/WInput.vue'
 | `noMargin` | `boolean` | — | Drops the default bottom margin. |
 | `allowCopy` | `boolean` | — | Adds a button that copies the value. |
 | `leftError` | `boolean` | — | Aligns the error message to the left instead of the right. |
+| `errorInFlow` | `boolean` | — | Puts the error message in the layout under the field, so whatever holds the field grows to fit it instead of the message covering what is below. Ignored with `topText`. |
 | `filterField` | `string` | — | Route query key for a filter button next to the title — clicking it toggles `filterField=<value>` in the URL. |
 | `filterValue` | `unknown` | — | Value the filter button puts in the query. Defaults to `modelValue`. |
 | `subgrid` | `boolean` | — | Lays the field out on the parent grid's columns, with the title in the first column, so titles and fields line up across rows. |
@@ -456,7 +457,7 @@ import WInputAsync from 'eco-vue-js/dist/components/Input/WInputAsync.vue'
 | `hideDebounce` | `boolean` | — | Hides the `debounce` progress bar. |
 | `explicit` | `boolean` | — | With `async`, shows Save and Cancel buttons while there are unsaved edits. Always on for `textarea` and `textSecure`. |
 
-::: details Inherited from `src/components/FieldWrapper/types.ts` (21)
+::: details Inherited from `src/components/FieldWrapper/types.ts` (22)
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
@@ -473,6 +474,7 @@ import WInputAsync from 'eco-vue-js/dist/components/Input/WInputAsync.vue'
 | `noMargin` | `boolean` | — | Drops the default bottom margin. |
 | `allowCopy` | `boolean` | — | Adds a button that copies the value. |
 | `leftError` | `boolean` | — | Aligns the error message to the left instead of the right. |
+| `errorInFlow` | `boolean` | — | Puts the error message in the layout under the field, so whatever holds the field grows to fit it instead of the message covering what is below. Ignored with `topText`. |
 | `filterField` | `string` | — | Route query key for a filter button next to the title — clicking it toggles `filterField=<value>` in the URL. |
 | `filterValue` | `unknown` | — | Value the filter button puts in the query. Defaults to `modelValue`. |
 | `subgrid` | `boolean` | — | Lays the field out on the parent grid's columns, with the title in the first column, so titles and fields line up across rows. |
@@ -558,7 +560,7 @@ import WInputSuggest from 'eco-vue-js/dist/components/Input/WInputSuggest.vue'
 | `horizontalAlign` | `HorizontalAlign` | `HorizontalAlign.FILL` | Horizontal placement relative to the parent. When it does not fit the viewport, the next placement in order is tried. |
 | `dropdownClass` | `string` | — | Classes for the menu's content box. Defaults to `w-max`. |
 
-::: details Inherited from `src/components/FieldWrapper/types.ts` (21)
+::: details Inherited from `src/components/FieldWrapper/types.ts` (22)
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
@@ -575,6 +577,7 @@ import WInputSuggest from 'eco-vue-js/dist/components/Input/WInputSuggest.vue'
 | `noMargin` | `boolean` | — | Drops the default bottom margin. |
 | `allowCopy` | `boolean` | — | Adds a button that copies the value. |
 | `leftError` | `boolean` | — | Aligns the error message to the left instead of the right. |
+| `errorInFlow` | `boolean` | — | Puts the error message in the layout under the field, so whatever holds the field grows to fit it instead of the message covering what is below. Ignored with `topText`. |
 | `filterField` | `string` | — | Route query key for a filter button next to the title — clicking it toggles `filterField=<value>` in the URL. |
 | `filterValue` | `unknown` | — | Value the filter button puts in the query. Defaults to `modelValue`. |
 | `subgrid` | `boolean` | — | Lays the field out on the parent grid's columns, with the title in the first column, so titles and fields line up across rows. |
@@ -682,7 +685,7 @@ import WInputOptions from 'eco-vue-js/dist/components/Input/WInputOptions.vue'
 | `optionComponent` | `OptionComponent` | — | Component that renders an option, in the menu and in the selected chips. Receives `option`, `selected`, `model` and `search`. The `option` slot replaces it. |
 | `optionComponentProps` | `(OptionComponent extends Component<infer Props> ? Partial<Omit<Props, keyof SelectOptionProps<Option>>> : never)` | — | Extra props passed to every `optionComponent`. |
 
-::: details Inherited from `src/components/FieldWrapper/types.ts` (21)
+::: details Inherited from `src/components/FieldWrapper/types.ts` (22)
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
@@ -699,6 +702,7 @@ import WInputOptions from 'eco-vue-js/dist/components/Input/WInputOptions.vue'
 | `noMargin` | `boolean` | — | Drops the default bottom margin. |
 | `allowCopy` | `boolean` | — | Adds a button that copies the value. |
 | `leftError` | `boolean` | — | Aligns the error message to the left instead of the right. |
+| `errorInFlow` | `boolean` | — | Puts the error message in the layout under the field, so whatever holds the field grows to fit it instead of the message covering what is below. Ignored with `topText`. |
 | `filterField` | `string` | — | Route query key for a filter button next to the title — clicking it toggles `filterField=<value>` in the URL. |
 | `filterValue` | `unknown` | — | Value the filter button puts in the query. Defaults to `modelValue`. |
 | `subgrid` | `boolean` | — | Lays the field out on the parent grid's columns, with the title in the first column, so titles and fields line up across rows. |
@@ -784,7 +788,7 @@ import WInputDate from 'eco-vue-js/dist/components/Input/WInputDate.vue'
 | `horizontalAlign` | `HorizontalAlign` | `HorizontalAlign.RIGHT_INNER` | Horizontal placement relative to the parent. When it does not fit the viewport, the next placement in order is tried. |
 | `dropdownClass` | `string` | — | Classes for the menu's content box. Defaults to `w-max`. |
 
-::: details Inherited from `src/components/FieldWrapper/types.ts` (21)
+::: details Inherited from `src/components/FieldWrapper/types.ts` (22)
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
@@ -801,6 +805,7 @@ import WInputDate from 'eco-vue-js/dist/components/Input/WInputDate.vue'
 | `noMargin` | `boolean` | — | Drops the default bottom margin. |
 | `allowCopy` | `boolean` | — | Adds a button that copies the value. |
 | `leftError` | `boolean` | — | Aligns the error message to the left instead of the right. |
+| `errorInFlow` | `boolean` | — | Puts the error message in the layout under the field, so whatever holds the field grows to fit it instead of the message covering what is below. Ignored with `topText`. |
 | `filterField` | `string` | — | Route query key for a filter button next to the title — clicking it toggles `filterField=<value>` in the URL. |
 | `filterValue` | `unknown` | — | Value the filter button puts in the query. Defaults to `modelValue`. |
 | `subgrid` | `boolean` | — | Lays the field out on the parent grid's columns, with the title in the first column, so titles and fields line up across rows. |

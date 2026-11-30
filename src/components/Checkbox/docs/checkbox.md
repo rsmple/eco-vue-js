@@ -191,7 +191,7 @@ import WCheckboxGroup from 'eco-vue-js/dist/components/Checkbox/WCheckboxGroup.v
 | `alignTop` | `boolean` | — | Aligns the box with the first line of a multi-line title instead of centering it. |
 | `lessTransitions` | `boolean` | — | Checks and unchecks without the scale animation. |
 
-::: details Inherited from `src/components/FieldWrapper/types.ts` (23)
+::: details Inherited from `src/components/FieldWrapper/types.ts` (24)
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
@@ -210,6 +210,7 @@ import WCheckboxGroup from 'eco-vue-js/dist/components/Checkbox/WCheckboxGroup.v
 | `noMargin` | `boolean` | — | Drops the default bottom margin. |
 | `allowCopy` | `boolean` | — | Adds a button that copies the value. |
 | `leftError` | `boolean` | — | Aligns the error message to the left instead of the right. |
+| `errorInFlow` | `boolean` | — | Puts the error message in the layout under the field, so whatever holds the field grows to fit it instead of the message covering what is below. Ignored with `topText`. |
 | `filterField` | `string` | — | Route query key for a filter button next to the title — clicking it toggles `filterField=<value>` in the URL. |
 | `filterValue` | `unknown` | — | Value the filter button puts in the query. Defaults to `modelValue`. |
 | `subgrid` | `boolean` | — | Lays the field out on the parent grid's columns, with the title in the first column, so titles and fields line up across rows. |
@@ -266,7 +267,7 @@ import WCheckboxGroupMultiple from 'eco-vue-js/dist/components/Checkbox/WCheckbo
 | `classMap` | `Record<GroupModelStringified<Model>, string>` | — | Classes for each option, keyed by the option's value as a string. |
 | `optionClass` | `string` | — | Classes for every option. |
 
-::: details Inherited from `src/components/FieldWrapper/types.ts` (23)
+::: details Inherited from `src/components/FieldWrapper/types.ts` (24)
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
@@ -285,6 +286,7 @@ import WCheckboxGroupMultiple from 'eco-vue-js/dist/components/Checkbox/WCheckbo
 | `noMargin` | `boolean` | — | Drops the default bottom margin. |
 | `allowCopy` | `boolean` | — | Adds a button that copies the value. |
 | `leftError` | `boolean` | — | Aligns the error message to the left instead of the right. |
+| `errorInFlow` | `boolean` | — | Puts the error message in the layout under the field, so whatever holds the field grows to fit it instead of the message covering what is below. Ignored with `topText`. |
 | `filterField` | `string` | — | Route query key for a filter button next to the title — clicking it toggles `filterField=<value>` in the URL. |
 | `filterValue` | `unknown` | — | Value the filter button puts in the query. Defaults to `modelValue`. |
 | `subgrid` | `boolean` | — | Lays the field out on the parent grid's columns, with the title in the first column, so titles and fields line up across rows. |

@@ -31,6 +31,8 @@ export interface FieldWrapperProps {
   allowCopy?: boolean
   /** Aligns the error message to the left instead of the right. */
   leftError?: boolean
+  /** Puts the error message in the layout under the field, so whatever holds the field grows to fit it instead of the message covering what is below. Ignored with `topText`. */
+  errorInFlow?: boolean
   /** Route query key for a filter button next to the title — clicking it toggles `filterField=<value>` in the URL. */
   filterField?: string
   /** Value the filter button puts in the query. Defaults to `modelValue`. */

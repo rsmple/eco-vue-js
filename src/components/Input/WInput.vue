@@ -106,7 +106,7 @@
           'tone-negative border-tone-line': errorMessage,
           [borderClass ?? 'border-line']: !isDisabled,
           'border-line/50': isDisabled,
-          'not-group-hover/seamless:border-transparent!': seamless && !focused,
+          'not-group-hover/seamless:border-transparent!': seamless && !focused && !errorMessage,
           'bg-(--w-input-bg,inherit)': !seamless || focused,
         }"
         @mousedown="focused ? downed = true : undefined"

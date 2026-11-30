@@ -71,7 +71,7 @@ import WButtonGroup from 'eco-vue-js/dist/components/Button/WButtonGroup.vue'
 | `allowClear` | `boolean` | — | A click on the pressed option emits `null`. |
 | `disabledItems` | `Model[]` | — | Values of the options to disable. |
 
-::: details Inherited from `src/components/FieldWrapper/types.ts` (23)
+::: details Inherited from `src/components/FieldWrapper/types.ts` (24)
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
@@ -90,6 +90,7 @@ import WButtonGroup from 'eco-vue-js/dist/components/Button/WButtonGroup.vue'
 | `noMargin` | `boolean` | — | Drops the default bottom margin. |
 | `allowCopy` | `boolean` | — | Adds a button that copies the value. |
 | `leftError` | `boolean` | — | Aligns the error message to the left instead of the right. |
+| `errorInFlow` | `boolean` | — | Puts the error message in the layout under the field, so whatever holds the field grows to fit it instead of the message covering what is below. Ignored with `topText`. |
 | `filterField` | `string` | — | Route query key for a filter button next to the title — clicking it toggles `filterField=<value>` in the URL. |
 | `filterValue` | `unknown` | — | Value the filter button puts in the query. Defaults to `modelValue`. |
 | `subgrid` | `boolean` | — | Lays the field out on the parent grid's columns, with the title in the first column, so titles and fields line up across rows. |

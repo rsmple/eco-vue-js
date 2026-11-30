@@ -115,8 +115,9 @@
 
         <div
           v-else-if="errorMessage"
-          class="tone-negative text-tone bg-surface absolute mt-0.5 text-xs font-normal"
-          :class="[
+          class="tone-negative text-tone mt-0.5 text-xs font-normal"
+          :class="errorInFlow && !topText ? 'text-start' : [
+            'bg-surface absolute',
             !leftError || topText ? 'right-0 text-end' : 'left-0 text-start',
             topText ? 'bottom-full' : 'top-full',
           ]"

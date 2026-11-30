@@ -88,7 +88,7 @@ const threshold = ref(7)
 - `subgrid` places title and field on the parent grid's columns so titles align; the parent needs those columns.
 - `seamless` hides the title and frame until hover or focus, for in-place editing (e.g. table cells). `embedded` fits inside another component, without title or margin.
 - `filterField` adds a title button toggling the value as a query param — e.g. from a plant's bed to that bed's plant list.
-- `noMargin` drops the bottom space, `topText` moves messages above, `leftError` left-aligns the error.
+- `noMargin` drops the bottom space, `topText` moves messages above, `leftError` left-aligns the error, `errorInFlow` makes room for it under the field — for a table row that grows only when its field has an error.
 
 ## API
 
@@ -120,6 +120,7 @@ import WFieldWrapper from 'eco-vue-js/dist/components/FieldWrapper/WFieldWrapper
 | `noMargin` | `boolean` | — | Drops the default bottom margin. |
 | `allowCopy` | `boolean` | — | Adds a button that copies the value. |
 | `leftError` | `boolean` | — | Aligns the error message to the left instead of the right. |
+| `errorInFlow` | `boolean` | — | Puts the error message in the layout under the field, so whatever holds the field grows to fit it instead of the message covering what is below. Ignored with `topText`. |
 | `filterField` | `string` | — | Route query key for a filter button next to the title — clicking it toggles `filterField=<value>` in the URL. |
 | `filterValue` | `unknown` | — | Value the filter button puts in the query. Defaults to `modelValue`. |
 | `subgrid` | `boolean` | — | Lays the field out on the parent grid's columns, with the title in the first column, so titles and fields line up across rows. |

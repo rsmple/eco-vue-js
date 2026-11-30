@@ -16,6 +16,7 @@ const fieldKeys = [
   'required',
   'noMargin',
   'leftError',
+  'errorInFlow',
   'filterField',
   'filterValue',
   'subgrid',
