@@ -18,6 +18,14 @@ export const wUniformUnlistener = Symbol('wUniformUnlistener') as InjectionKey<(
 /** How many times the nearest form with its own model replaced it with a new one, dropping the changes. */
 export const wUniformReset = Symbol('wUniformReset') as InjectionKey<Ref<number>>
 
+/** The array a form edits and the initial value of each of its items, which keep theirs when items before them are removed or moved. */
+export type WUniformList = {
+  model: () => unknown
+  initOf: (index: number) => unknown
+}
+
+export const wUniformList = Symbol('wUniformList') as InjectionKey<WUniformList>
+
 export type WUniformStepperController = {
   submitting: () => boolean
   hasChanges: () => boolean

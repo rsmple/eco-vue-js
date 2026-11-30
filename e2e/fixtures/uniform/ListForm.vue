@@ -14,12 +14,34 @@
         <template #default="scopeItems">
           <ul>
             <li
-              v-for="(item, key) in scopeItems.modelValueList"
+              v-for="(item, key, index) in scopeItems.modelValueList"
               :key="key"
               :title="key"
               class="flex gap-2"
             >
               <span>{{ item.name }}</span>
+
+              <WUniform
+                v-bind="scopeItems"
+                :field="index"
+              >
+                <template #default="scopeItem">
+                  <WUniform
+                    v-bind="scopeItem"
+                    field="name"
+                    :title="`Name ${ index }`"
+                  >
+                    <template #field="scopeField">
+                      <WInput v-bind="scopeField" />
+
+                      <StateProbe
+                        :name="`item-${ index }`"
+                        :value="fieldState(scopeField)"
+                      />
+                    </template>
+                  </WUniform>
+                </template>
+              </WUniform>
 
               <WButton
                 :semantic-type="SemanticType.SECONDARY"
@@ -53,6 +75,48 @@
         </template>
       </WUniform>
 
+      <WUniform
+        v-bind="scope"
+        field="tags"
+        title="Tags"
+      >
+        <template #default="scopeTags">
+          <div
+            v-for="(tag, key, index) in scopeTags.modelValueList"
+            :key="key"
+            :title="key"
+            role="group"
+          >
+            <WUniform
+              v-bind="scopeTags"
+              :field="index"
+              :title="`Tag ${ index }`"
+            >
+              <template #field="scopeField">
+                <WInput v-bind="scopeField" />
+
+                <StateProbe
+                  :name="`tag-${ index }`"
+                  :value="fieldState(scopeField)"
+                />
+              </template>
+            </WUniform>
+
+            <WButton
+              :semantic-type="SemanticType.SECONDARY"
+              @click="scopeTags.unselect(tag)"
+            >
+              Remove tag {{ tag }}
+            </WButton>
+          </div>
+
+          <StateProbe
+            name="tags"
+            :value="{...formState(scopeTags), keys: Object.keys(scopeTags.modelValueList)}"
+          />
+        </template>
+      </WUniform>
+
       <WButton
         :disabled="!scope.hasChanges"
         @click="scope.submit?.()"
@@ -77,15 +141,16 @@
 import {SemanticType} from 'eco-vue-js/dist/utils/SemanticType'
 
 import WButton from 'eco-vue-js/dist/components/Button/WButton.vue'
+import WInput from 'eco-vue-js/dist/components/Input/WInput.vue'
 import WUniform from 'eco-vue-js/dist/components/Uniform/WUniform.vue'
 
 import StateProbe from '../shared/StateProbe.vue'
-import {formState, useMockApi} from '../shared/fixture'
+import {fieldState, formState, useMockApi} from '../shared/fixture'
 
 type Item = {name: string}
-type Model = {items: Item[]}
+type Model = {items: Item[], tags: string[]}
 
-const INITIAL: Model = {items: [{name: 'a'}, {name: 'b'}, {name: 'c'}]}
+const INITIAL: Model = {items: [{name: 'a'}, {name: 'b'}, {name: 'c'}], tags: ['x', 'y', 'z']}
 
 const api = useMockApi<Model>(INITIAL)
 
@@ -93,5 +158,8 @@ let added = 0
 
 const nextName = () => `new ${ ++added }`
 
-const initData = (value: Partial<Model>): Model => ({items: (value.items ?? INITIAL.items).map(item => ({...item}))})
+const initData = (value: Partial<Model>): Model => ({
+  items: (value.items ?? INITIAL.items).map(item => ({...item})),
+  tags: [...value.tags ?? INITIAL.tags],
+})
 </script>

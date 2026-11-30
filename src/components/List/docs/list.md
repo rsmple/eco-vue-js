@@ -170,7 +170,7 @@ import WList from 'eco-vue-js/dist/components/List/WList.vue'
 | `disableMore` | `boolean` | — | Disables the row menu, both the more button and the right click. |
 | `readonly` | `boolean` | — | Makes every row readonly, and passes `readonly` to the `bulk`, `action` and `menu` components. When unset, inherits the readonly state provided by a parent. |
 | `noOrdering` | `boolean` | — | Hides the sort control and makes the column headers not sortable. |
-| `formFieldGetter` | `((data: Data, index: number) => string \| undefined)` | — | Wraps a row in WUniform for the returned field of `uniformScope`, so its fields can edit the item as part of a form. `undefined` leaves the row unwrapped. |
+| `formFieldGetter` | `((data: Data, index: number) => string \| undefined)` | — | Wraps a row in WUniform for the returned field of `uniformScope`, so its fields can edit the item as part of a form. Gets the item and its index in the whole list, across pages. `undefined` leaves the row unwrapped. |
 | `uniformScope` | `UniformScope<Data[]>` | — | Form scope of the items, for `formFieldGetter`. |
 | `groupBy` | `((a: Data, b: Data) => boolean)` | — | Whether two neighbouring items are in the same group. The `group` slot renders before each new group. |
 | `cardColumns` | `CardColumns` | **required** | Column widths of the card grid. |

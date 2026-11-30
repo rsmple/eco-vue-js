@@ -63,7 +63,7 @@ test.describe('array model', () => {
     await openFixture(page, 'ListForm')
   })
 
-  const names = (page: Parameters<typeof openFixture>[0]) => page.getByRole('listitem').locator('span')
+  const names = (page: Parameters<typeof openFixture>[0]) => page.getByRole('listitem').locator(':scope > span')
 
   test('keeps the keys of the items that stay', async ({page}) => {
     await expect(names(page)).toHaveText(['a', 'b', 'c'])
@@ -97,6 +97,71 @@ test.describe('array model', () => {
 
     await page.getByRole('button', {name: 'Reverse'}).click()
     await expectProbe(page, 'items', {hasChanges: false})
+  })
+
+  test('compares each item with its own initial value when an item before it is removed', async ({page}) => {
+    await page.getByRole('button', {name: 'Remove a'}).click()
+
+    await expectProbe(page, 'item-0', {modelValue: 'b', hasChanges: false})
+    await expectProbe(page, 'item-1', {modelValue: 'c', hasChanges: false})
+
+    await input(page, 'Name 1').fill('c2')
+    await expectProbe(page, 'item-1', {modelValue: 'c2', hasChanges: true})
+
+    await page.getByRole('button', {name: 'Remove b'}).click()
+
+    await expectProbe(page, 'item-0', {modelValue: 'c2', hasChanges: true})
+  })
+
+  test('renders moved items in their new order, each compared with its own initial value', async ({page}) => {
+    const keysBefore = await page.getByRole('listitem').evaluateAll(items => items.map(item => (item as HTMLElement).title))
+
+    await page.getByRole('button', {name: 'Reverse'}).click()
+
+    await expect(names(page)).toHaveText(['c', 'b', 'a'])
+    expect(await page.getByRole('listitem').evaluateAll(items => items.map(item => (item as HTMLElement).title))).toEqual([...keysBefore].reverse())
+
+    await expectProbe(page, 'items', {hasChanges: true})
+    await expectProbe(page, 'item-0', {modelValue: 'c', hasChanges: false})
+    await expectProbe(page, 'item-2', {modelValue: 'a', hasChanges: false})
+  })
+
+  test('compares an added item with no initial value', async ({page}) => {
+    await page.getByRole('button', {name: 'Add'}).click()
+
+    await expectProbe(page, 'item-3', {modelValue: 'new 1', hasChanges: true})
+    await expectProbe(page, 'item-2', {modelValue: 'c', hasChanges: false})
+  })
+
+  test('keeps the row of a primitive item while it is typed in, and its initial value when one before it is removed', async ({page}) => {
+    const groups = page.getByRole('group')
+    const keysBefore = await groups.evaluateAll(items => items.map(item => (item as HTMLElement).title))
+
+    await input(page, 'Tag 1').click()
+    await input(page, 'Tag 1').press('End')
+    await input(page, 'Tag 1').pressSequentially('2')
+
+    await expect(input(page, 'Tag 1')).toBeFocused()
+    await expectProbe(page, 'tag-1', {modelValue: 'y2', hasChanges: true})
+    expect(await groups.evaluateAll(items => items.map(item => (item as HTMLElement).title))).toEqual(keysBefore)
+
+    await page.getByRole('button', {name: 'Remove tag x'}).click()
+
+    await expectProbe(page, 'tag-0', {modelValue: 'y2', hasChanges: true})
+    await expectProbe(page, 'tag-1', {modelValue: 'z', hasChanges: false})
+  })
+
+  test('takes the saved items as the initial ones', async ({page}) => {
+    await page.getByRole('button', {name: 'Remove a'}).click()
+    await page.getByRole('button', {name: 'Save'}).click()
+    await control(page, 'save')
+
+    await expectProbe(page, 'form', {hasChanges: false})
+    await expectProbe(page, 'item-0', {modelValue: 'b', hasChanges: false})
+
+    await page.getByRole('button', {name: 'Remove b'}).click()
+
+    await expectProbe(page, 'item-0', {modelValue: 'c', hasChanges: false})
   })
 
   test('sends the changed array whole', async ({page}) => {

@@ -1,8 +1,8 @@
-import {type Ref, computed, inject, nextTick, provide, ref, watch} from 'vue'
+import {type Ref, computed, inject, nextTick, provide, ref, shallowRef, toRaw, watch} from 'vue'
 
 import {Modal} from '@/utils/Modal'
 
-import {wUniformReset} from '../utils/injection'
+import {wUniformList, wUniformReset} from '../utils/injection'
 
 const copyItem = <Value>(value: Value): Value => Array.isArray(value)
   ? value.map(copyItem) as Value
@@ -72,6 +72,18 @@ export const useUniformModel = <ParentModel, Field extends keyof NonNullable<Par
     ? useQueryFn(queryParams as Ref<QueryParams>, {enabled: computed(() => !parentModel.value)})
     : undefined
 
+  const parentList = inject(wUniformList, undefined)
+
+  // An item of an array takes the initial value of the item it is, not of the one now at its index.
+  const getParentInit = () => {
+    const parent = parentModel.value
+    const index = Number(field.value)
+
+    if (parentList && Array.isArray(parent) && Number.isInteger(index) && toRaw(parent) === toRaw(parentList.model())) return parentList.initOf(index)
+
+    return parentModelInit.value?.[field.value as keyof ParentModel]
+  }
+
   const getParentValue = () => field.value !== undefined ? parentModel.value?.[field.value] as InnerModel : parentModel.value as unknown as InnerModel
 
   const innerModel = query
@@ -81,7 +93,7 @@ export const useUniformModel = <ParentModel, Field extends keyof NonNullable<Par
   const skeleton = query ? computed(() => !query.data.value && query.isEnabled.value) : undefined
   const data = initFn || query ? ref<ResultModel>((initFn ?? copyItem)((innerModel.value ?? {}) as ResultModel & InnerModel)) : undefined
   const modelValueInitRef = initFn || query ? ref<ResultModel>((initFn ?? copyItem)((innerModel.value ?? {}) as ResultModel & InnerModel)) : undefined
-  const modelValueInit = modelValueInitRef ?? (field.value !== undefined ? computed(() => parentModelInit.value?.[field.value as keyof ParentModel]) : parentModelInit)
+  const modelValueInit = modelValueInitRef ?? (field.value !== undefined ? computed(getParentInit) : parentModelInit)
   const modelValue: Ref<ResultModel> = data ?? innerModel as unknown as Ref<ResultModel>
 
   // Counts the times this form dropped its changes for a new model, so the forms inside it with their own copy drop theirs too.
@@ -112,33 +124,82 @@ export const useUniformModel = <ParentModel, Field extends keyof NonNullable<Par
     })
   }
 
-  const modelValueList = computed<Record<string, ResultModel extends unknown[] ? ResultModel[number] : never>>(previousValue => {
-    const result: Record<string, ResultModel extends unknown[] ? ResultModel[number] : never> = previousValue ? {...previousValue} : {}
+  type Item = ResultModel extends unknown[] ? ResultModel[number] : never
 
+  // Each item keeps its key while it stays in the array, in any position. An item put in place of another one, as a
+  // field of the item does on a change of a primitive or of the whole item, takes over the key of the one it replaced.
+  const listEntries = computed<{key: string, item: Item}[]>(previous => {
     const currentValue = modelValue.value
 
-    if (!Array.isArray(currentValue)) return result
+    if (!Array.isArray(currentValue)) return []
 
-    const resultList = Object.values(result)
+    const previousList = previous ?? []
+    const previousIndexes = new Map<unknown, number[]>()
 
-    for (const item of currentValue) {
-      const index = resultList.indexOf(item)
+    previousList.forEach((entry, index) => {
+      const raw = toRaw(entry.item)
+      const indexes = previousIndexes.get(raw)
 
-      if (index !== -1) {
-        resultList.splice(index, 1)
-        continue
+      if (indexes) indexes.push(index)
+      else previousIndexes.set(raw, [index])
+    })
+
+    const taken = new Set<number>()
+    const keys: (string | undefined)[] = currentValue.map(item => {
+      const index = previousIndexes.get(toRaw(item))?.shift()
+
+      if (index === undefined) return undefined
+
+      taken.add(index)
+
+      return previousList[index]!.key
+    })
+
+    return currentValue.map((item, index) => {
+      let key = keys[index]
+
+      if (key === undefined) {
+        const replaced = previousList[index]
+
+        key = replaced && !taken.has(index) && !keys.includes(replaced.key) ? replaced.key : `item-${ itemKey++ }`
       }
 
-      result[`item-${ itemKey++ }`] = item
+      return {key, item: item as Item}
+    })
+  })
+
+  const modelValueList = computed<Record<string, Item>>(() => Object.fromEntries(listEntries.value.map(entry => [entry.key, entry.item])))
+
+  // The index in the initial array of the item with the key. Taken by position whenever the model is the initial one,
+  // and kept while the model differs from it, so a removed or moved item does not change the initial value of the rest.
+  const initIndexByKey = shallowRef<Map<string, number>>()
+
+  watch(modelValueInit, init => {
+    if (!Array.isArray(init)) {
+      initIndexByKey.value = undefined
+      return
     }
 
-    for (const removedItem in result) {
-      if (currentValue.includes(result[removedItem])) continue
+    const current = initIndexByKey.value
 
-      delete result[removedItem]
-    }
+    initIndexByKey.value = current && !isSame(modelValue.value, init)
+      ? new Map([...current].filter(([, index]) => index < init.length))
+      : new Map(listEntries.value.slice(0, init.length).map((entry, index) => [entry.key, index]))
+  }, {flush: 'sync', immediate: true})
 
-    return result
+  provide(wUniformList, {
+    model: () => modelValue.value,
+    initOf: index => {
+      const init = modelValueInit.value as unknown[] | undefined
+      const indexByKey = initIndexByKey.value
+
+      if (!Array.isArray(init) || !indexByKey) return init?.[index]
+
+      const key = listEntries.value[index]?.key
+      const initIndex = key === undefined ? undefined : indexByKey.get(key)
+
+      return initIndex === undefined ? undefined : init[initIndex]
+    },
   })
 
   const initModel = (value?: InnerModel) => {
@@ -171,9 +232,9 @@ export const useUniformModel = <ParentModel, Field extends keyof NonNullable<Par
     const source = (value !== undefined ? (initFn ?? copyItem)(value) : payload) as Partial<ResultModel>
 
     for (const key of Object.keys(payload) as (keyof ResultModel)[]) {
-      modelValueInitRef.value[key] = copyItem(source[key]) as ResultModel[keyof ResultModel]
-
       if (value !== undefined) data.value[key] = copyItem(source[key]) as ResultModel[keyof ResultModel]
+
+      modelValueInitRef.value[key] = copyItem(source[key]) as ResultModel[keyof ResultModel]
     }
   }
 

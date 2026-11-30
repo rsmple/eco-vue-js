@@ -372,7 +372,7 @@ const props = withDefaults(
     readonly?: boolean
     /** Hides the sort control and makes the column headers not sortable. */
     noOrdering?: boolean
-    /** Wraps a row in WUniform for the returned field of `uniformScope`, so its fields can edit the item as part of a form. `undefined` leaves the row unwrapped. */
+    /** Wraps a row in WUniform for the returned field of `uniformScope`, so its fields can edit the item as part of a form. Gets the item and its index in the whole list, across pages. `undefined` leaves the row unwrapped. */
     formFieldGetter?: (data: Data, index: number) => string | undefined
     /** Form scope of the items, for `formFieldGetter`. */
     uniformScope?: UniformScope<Data[]>

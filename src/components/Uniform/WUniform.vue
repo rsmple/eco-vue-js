@@ -293,7 +293,7 @@ updaterInjected?.(reactive({
 
 defineExpose({
   id,
-  field: props.field,
+  field: toRef(() => props.field),
   hasChanges: props.noChanges ? false : (scope?.hasChanges ?? false),
   hasValue: (props.initHasValue !== undefined ? toRef(props, 'initHasValue') : scope?.hasValue ?? null) as Ref<boolean | null>,
   isValid: scope?.isValid ?? false,

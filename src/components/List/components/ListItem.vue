@@ -443,7 +443,7 @@ const toggle = () => {
   isOpen.value = !isOpen.value
 }
 
-const uniformField = computed(() => props.formFieldGetter?.(props.item, props.index))
+const uniformField = computed(() => props.formFieldGetter?.(props.item, props.position))
 
 const isReadonly = computed(() => props.readonly || (props.readonlyGetter?.(props.item) ?? false))
 
