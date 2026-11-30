@@ -1,0 +1,26 @@
+/*
+ * Inks for illustrations, set by `w-illustration` (WIllustration's root). Shades are the text color mixed into the
+ * surface, so they are darker than the page in light mode and lighter in dark mode, where they are mixed stronger as
+ * small steps read weaker there. They follow `--w-surface` when a card re-maps it. The accent is the current tone as a
+ * solid with a ramp for shading it (`fill-tone-lit`, `fill-tone-mid`, `fill-tone-deep`: the same hue in fixed
+ * lightness steps, kept in a band per mode so a bright tone doesn't glare on a dark page), as light with an opacity
+ * modifier (`fill-tone-fill/20`, `stroke-tone-line/50`), and `fill-tone-on` on it.
+ */
+
+@utility w-illustration {
+  --w-shade-1: light-dark(color-mix(in oklab, var(--w-text-accent) 7%, var(--w-surface)), color-mix(in oklab, var(--w-text-accent) 10%, var(--w-surface)));
+  --w-shade-2: light-dark(color-mix(in oklab, var(--w-text-accent) 14%, var(--w-surface)), color-mix(in oklab, var(--w-text-accent) 18%, var(--w-surface)));
+  --w-shade-3: light-dark(color-mix(in oklab, var(--w-text-accent) 26%, var(--w-surface)), color-mix(in oklab, var(--w-text-accent) 32%, var(--w-surface)));
+  --w-tone-mid: light-dark(oklch(from var(--w-tone-fill) clamp(0.5, l, 0.76) c h), oklch(from var(--w-tone-fill) clamp(0.46, l, 0.58) calc(c * 0.85) h));
+  --w-tone-lit: oklch(from var(--w-tone-mid) calc(l + 0.13) c h);
+  --w-tone-deep: oklch(from var(--w-tone-mid) calc(l - 0.14) c h);
+}
+
+@theme inline {
+  --color-shade-1: var(--w-shade-1);
+  --color-shade-2: var(--w-shade-2);
+  --color-shade-3: var(--w-shade-3);
+  --color-tone-lit: var(--w-tone-lit);
+  --color-tone-mid: var(--w-tone-mid);
+  --color-tone-deep: var(--w-tone-deep);
+}
