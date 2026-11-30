@@ -27,8 +27,15 @@ const parseJson = (text: string): {value: unknown} | undefined => {
   }
 }
 
+const getListValue = (value: unknown): unknown => {
+  if (value instanceof Object && !Array.isArray(value) && 'items' in value && Array.isArray(value.items)) return value.items
+
+  return value
+}
+
 /**
  * Reads a file picked for importing a list exported as JSON, such as with a `WList` export.
+ * The file holds either a bare array or an object with the array in `items`, such as `{"type": "plant", "version": 1, "items": [...]}`.
  * Each item goes through `parseItem`, which returns `undefined` for an item that doesn't belong to the list.
  * Resolves with the items, or with a text that says what is wrong with the file: a CSV or Markdown export, not JSON, not a list, an empty list, or items of another list.
  */
@@ -46,10 +53,12 @@ export const readJsonListFile = async <Item>(file: File, parseItem: (value: unkn
     return {error: getText('importNotJson')}
   }
 
-  if (!Array.isArray(parsed.value)) return {error: getText('importNotList')}
-  if (parsed.value.length === 0) return {error: getText('importEmptyList')}
+  const list = getListValue(parsed.value)
 
-  const items = parsed.value.map(parseItem)
+  if (!Array.isArray(list)) return {error: getText('importNotList')}
+  if (list.length === 0) return {error: getText('importEmptyList')}
+
+  const items = list.map(parseItem)
   const wrongCount = items.filter(item => item === undefined).length
 
   if (wrongCount !== 0) return {error: getCountText('importWrongItems', wrongCount)}

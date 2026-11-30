@@ -129,7 +129,7 @@ const props = withDefaults(
     parseItem: (value: unknown) => Item | undefined
     /** Saves all items at once. A rejected `ApiError` whose data is an array of per-item errors is shown on the rows. */
     importMethod: (items: Item[], extra: Extra) => Promise<unknown>
-    /** Text of the submit button, e.g. `Import 3 rules`. */
+    /** Text of the submit button, e.g. `Import 3 plants`. */
     submitText: (count: number) => string
     /** Title of the notification after a successful import. */
     successText: (count: number) => string

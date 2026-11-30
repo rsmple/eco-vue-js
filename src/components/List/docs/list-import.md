@@ -16,15 +16,15 @@ description: WListImport — a page that imports a list exported as JSON: file f
 ```vue
 <template>
   <WListImport
-    query-key="RULE_IMPORT"
+    query-key="PLANT_IMPORT"
     :parse-item="parseItem"
-    :import-method="items => ruleApi.bulkCreate(items)"
-    :submit-text="count => `Import ${ count } rules`"
-    :success-text="count => `${ count } rules imported`"
-    :list-to="{name: 'rules'}"
+    :import-method="items => plantApi.bulkCreate(items)"
+    :submit-text="count => `Import ${ count } plants`"
+    :success-text="count => `${ count } plants imported`"
+    :list-to="{name: 'plants'}"
   >
     <template #list="{useQueryFn, uniformScope, formFieldGetter}">
-      <RuleList
+      <PlantList
         :use-query-fn="useQueryFn"
         :query-params="{}"
         :uniform-scope="uniformScope"
@@ -41,7 +41,7 @@ import {makeImportItemParser} from 'eco-vue-js/dist/utils/importFile'
 
 import WListImport from 'eco-vue-js/dist/components/List/WListImport.vue'
 
-const parseItem = makeImportItemParser(parseRule, isRule, ['conditions'])
+const parseItem = makeImportItemParser(parsePlant, isPlant, ['species'])
 </script>
 ```
 
@@ -60,7 +60,7 @@ import WListImport from 'eco-vue-js/dist/components/List/WListImport.vue'
 | `queryKey` | `string` | **required** | Query key of the preview list; the list slot reads the picked items through `useQueryFn`. |
 | `parseItem` | `(value: unknown) => Item \| undefined` | **required** | Turns one item of the file into an item of the list, or `undefined` when it doesn't belong to it. See `makeImportItemParser`. |
 | `importMethod` | `(items: Item[], extra: Extra) => Promise<unknown>` | **required** | Saves all items at once. A rejected `ApiError` whose data is an array of per-item errors is shown on the rows. |
-| `submitText` | `(count: number) => string` | **required** | Text of the submit button, e.g. `Import 3 rules`. |
+| `submitText` | `(count: number) => string` | **required** | Text of the submit button, e.g. `Import 3 plants`. |
 | `successText` | `(count: number) => string` | **required** | Title of the notification after a successful import. |
 | `listTo` | `RouteLocationRaw` | **required** | The list page: the cancel button and the redirect after a successful import go there. |
 | `fileHint` | `string` | — | Hint in the empty drop zone. Defaults to the `importFileHint` text. |

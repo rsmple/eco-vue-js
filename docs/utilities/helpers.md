@@ -67,10 +67,10 @@ import {getScrollParent, scrollInParent} from 'eco-vue-js/dist/utils/utils'
 import {makeImportItemParser, readJsonListFile} from 'eco-vue-js/dist/utils/importFile'
 ```
 
-`readJsonListFile(file, parseItem)` reads a file picked to import a list that was exported as JSON (the list's export menu). It resolves with `{items}`, or with `{error}` — a text for the file field that says what is wrong: a CSV or Markdown export, not JSON, not a list, an empty list, or items `parseItem` rejected (it returns `undefined` for those), which usually means an export of another list.
+`readJsonListFile(file, parseItem)` reads a file picked to import a list that was exported as JSON (the list's export menu). The file holds a bare array or an object with the array in `items` (`{"type": "plant", "version": 1, "items": [...]}`), so files from both export formats load. It resolves with `{items}`, or with `{error}` — a text for the file field that says what is wrong: a CSV or Markdown export, not JSON, not a list, an empty list, or items `parseItem` rejected (it returns `undefined` for those), which usually means an export of another list.
 
 ```ts
-const {items, error} = await readJsonListFile(file, value => isRule(value) ? parseRule(value) : undefined)
+const {items, error} = await readJsonListFile(file, value => isPlant(value) ? parsePlant(value) : undefined)
 
 if (error) form.invalidate({file: error})
 ```
@@ -80,7 +80,7 @@ Pair it with `WFilePicker`'s `description` to say which export the field expects
 Model parsers that fill missing fields with defaults turn any object into a valid item. `makeImportItemParser(parse, isItem, signatureKeys)` builds a `parseItem` that also requires one of the model's own keys, so an export of another list is rejected:
 
 ```ts
-const parseItem = makeImportItemParser(parseRule, isRule, ['conditions'])
+const parseItem = makeImportItemParser(parsePlant, isPlant, ['species'])
 ```
 
 ## Browser
