@@ -381,8 +381,8 @@
 </template>
 
 <script lang="ts" setup generic="Type extends InputType = 'text', ClearValue extends InputClearValue = ''">
-import type {InputClearValue, InputProps, TextPart, WrapSelection} from './types'
 import type {ShowMessage} from '../FieldWrapper/use/useFieldSaved'
+import type {InputClearValue, InputProps, TextPart, WrapSelection} from './types'
 
 import {computed, defineAsyncComponent, hydrateOnInteraction, nextTick, onBeforeUnmount, onMounted, ref, useTemplateRef, watch} from 'vue'
 

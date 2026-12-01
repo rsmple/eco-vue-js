@@ -19,9 +19,9 @@
 </template>
 
 <script lang="ts" setup>
+import type {Gardener} from '../../shared/Gardener'
 import type {QueryParamsPlants} from './api/Plant'
 import type {Plant, TaskItem} from './models/Plant'
-import type {Gardener} from '../../shared/Gardener'
 
 import {markRaw} from 'vue'
 

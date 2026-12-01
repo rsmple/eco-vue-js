@@ -13,12 +13,13 @@ import configSvgo from './configs/configSvgo.js'
 import configTailwind from './configs/configTailwind.js'
 import configTypescript from './configs/configTypescript.js'
 import configVue from './configs/configVue.js'
+import {applyVueScriptLocFix} from './parsers/vueScriptLocFix.js'
 
 export default (config = {}) => [
-  ...config.noVue ? [] : defineConfigWithVueTs(
+  ...config.noVue ? [] : applyVueScriptLocFix(defineConfigWithVueTs(
     pluginVue.configs['flat/recommended'],
     vueTsConfigs.recommendedTypeChecked,
-  ).map(item => ({...item, files: ['**/*.{ts,tsx,vue}']})),
+  )).map(item => ({...item, files: ['**/*.{ts,tsx,vue}']})),
 
   ...config.noVue ? [] : configVue,
 

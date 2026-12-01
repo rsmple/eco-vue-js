@@ -12,8 +12,8 @@
 </template>
 
 <script lang="ts" setup generic="QueryParams">
-import type {FilterComponent} from './types'
 import type {UniformScope} from '../Uniform/types'
+import type {FilterComponent} from './types'
 
 import ListFilterGlobal from './components/ListFilterGlobal.vue'
 import ListFilterLocal from './components/ListFilterLocal.vue'
