@@ -63,8 +63,12 @@ export default defineConfig(({mode}) => ({
       output: {
         preserveModules: true,
         entryFileNames: (chunkInfo) => {
-          if (chunkInfo.facadeModuleId?.endsWith('.vue')) return '[name].vue.js'
-          return '[name].js'
+          const moduleId = chunkInfo.facadeModuleId ?? ''
+          const name = chunkInfo.name.replace(/\.(vue|svg)$/, '')
+          if (moduleId.endsWith('.vue')) return `${ name }.vue.js`
+          const [, vueQuery] = moduleId.match(/\.vue\?(vue&type=.+?)(\.\w+)?$/) ?? []
+          if (vueQuery) return `${ name }.vue_${ vueQuery.replace(/[&=]/g, '_') }.js`
+          return `${ name }.js`
         },
         globals: {
           vue: 'Vue',
