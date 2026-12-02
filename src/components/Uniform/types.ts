@@ -50,7 +50,6 @@ export const isInnerInstance = (value: unknown): value is UniformInstance => val
 export type UniformScope<ModelValue, InitModel = any> = {
   /** The form the scope is of. Passed on with `v-bind="scope"`: the nested WUniform reads and writes the model through it. */
   uniformLink?: UniformLink
-  ref: ((item: UniformInstance | unknown) => void) | undefined
   modelValue: ModelValue
   modelValueList: Record<string, ModelValue extends unknown[] ? ModelValue[number] : never>
   modelValueInit: ModelValue
@@ -69,7 +68,6 @@ export type UniformScope<ModelValue, InitModel = any> = {
   onInitModel: () => void
   doValidate: () => void
   getInvalidatePayload: () => InvalidatePayload | undefined
-  onUnmounted: ((id: string) => void) | undefined
   updateModelValue: (newValue: ModelValue) => Promise<void>
   updateModelValueInner: <Fields extends unknown[] | readonly unknown[]>(newValue: Get<ModelValue, Fields>, field: Fields) => void
   'onUpdate:modelValue': (newValue: ModelValue, fields: (string | number)[]) => void

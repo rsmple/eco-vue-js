@@ -3,8 +3,6 @@ import type {UniformLink} from './link'
 
 import {markRaw} from 'vue'
 
-import {noop} from './entries'
-
 const ownSkeleton = (link: UniformLink): boolean | undefined => {
   const skeleton = link.isOwner ? link.owner.skeleton : undefined
 
@@ -46,15 +44,6 @@ export class FormScope {
       async: link.props.async,
       uniformLink: link,
     })
-  }
-
-  /** Kept for the templates that pass it on by hand: the nested forms reach theirs with `uniformLink`. */
-  get ref(): (item: unknown) => void {
-    return noop
-  }
-
-  get onUnmounted(): undefined {
-    return undefined
   }
 
   get modelValueList(): Record<string, unknown> {
