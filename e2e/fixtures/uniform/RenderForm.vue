@@ -29,7 +29,7 @@
               <WUniform
                 v-bind="scopeInner"
                 field="x"
-                :title="`X ${ group }`"
+                title="X"
                 required
               >
                 <template #field="scopeField">
@@ -41,7 +41,7 @@
               <WUniform
                 v-bind="scopeInner"
                 field="y"
-                :title="`Y ${ group }`"
+                title="Y"
               >
                 <template #field="scopeField">
                   {{ tick('leaf') }}
