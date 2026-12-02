@@ -8,7 +8,7 @@
 
     <slot
       v-if="formScope"
-      v-bind="formScope.create() as unknown as UniformScope<ResultModel, InnerModel>"
+      v-bind="(formScope.create() as unknown as UniformScope<ResultModel, InnerModel>)"
     />
   </component>
 </template>
