@@ -179,18 +179,16 @@ export class UniformLink implements UniformNode, UniformApi {
 
   /** Sets the value at the path of keys inside this level and takes it as saved: the other changes of the form stay. */
   initModelInner(value: unknown, fields: FieldKey[]): void {
-    if (this.isOwner && this.owner.write) {
-      if (this.owner.initPath) return this.owner.initPath(fields, value)
+    this.initAt(fields, value, true)
+  }
 
-      // The topmost form without its own copy: the model is the parent's, so it sets the value and lets it take the model.
-      void this.owner.write(fields, value)
-
-      return this.owner.initModel?.()
-    }
+  /** Takes the value at the path of keys inside this level as saved, in the form that keeps the model; with `setModel`, sets it in the model too. */
+  initAt(fields: FieldKey[], value: unknown, setModel: boolean): void {
+    if (this.isOwner && this.owner.initPath) return this.owner.initPath(fields, value, setModel)
 
     const field = this.props.field as FieldKey | undefined
 
-    this.parent?.initModelInner(value, field === undefined ? fields : [field, ...fields])
+    this.parent?.initAt(field === undefined ? fields : [field, ...fields], value, setModel)
   }
 
   private applyValue(value: unknown): Promise<void> | void {
@@ -298,12 +296,15 @@ export class UniformLink implements UniformNode, UniformApi {
    * Whether the value at this level in the model of the form above differs from its initial one there. A form with its
    * own model writes into the form above only when it saves into it, after which its own fields have no changes.
    */
-  private changedAbove(): boolean {
+  changedAbove(): boolean {
     const parent = this.parent
 
-    if (!parent?.owner.init) return false
+    if (!parent) return false
 
     return (this.aboveState ??= computed(() => {
+      // With no initial value above, as in a form whose parent gives no `modelValueInit`, nothing counts as changed there.
+      if (!parent.owner.init && parent.init() === undefined) return false
+
       const field = this.props.field
 
       return field === undefined

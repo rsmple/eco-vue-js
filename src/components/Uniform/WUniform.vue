@@ -26,11 +26,11 @@
 >
 import type {InnerInstanceExpose, UniformScope, UniformScopeField} from './types'
 
-import {type Ref, type VNode, getCurrentInstance, getCurrentScope, inject, onUnmounted, toRef, useId} from 'vue'
+import {type Ref, type VNode, getCurrentInstance, getCurrentScope, inject, onScopeDispose, onUnmounted, toRef, useId} from 'vue'
 
 import {useUniformField} from './use/useUniformField'
 import {useUniformRoot} from './use/useUniformRoot'
-import {HIDE_CHANGES, HIDE_ERROR, HIDE_VALUE, addEntry, noop} from './utils/entries'
+import {HIDE_CHANGES, HIDE_ERROR, HIDE_VALUE, addEntry, stateEntry} from './utils/entries'
 import {wUniformUpdater} from './utils/injection'
 import {UniformLink, type UniformLinkProps} from './utils/link'
 import {FormScope, UniformExpose, createFieldScope} from './utils/scope'
@@ -141,6 +141,8 @@ const emit = defineEmits<{
   (e: 'unmounted', id: string): void
   /** Asks the parent to take the current model as the initial one, from a form without its own copy of the model. */
   (e: 'init-model'): void
+  /** Asks the parent to take the value at the path of keys as initial, from a form without its own copy of the model, e.g. on `initModelInner`. Without a listener, `init-model` is emitted instead. */
+  (e: 'init-model-inner', value: unknown, fields: (string | number)[]): void
 }>()
 
 const id = props.id ?? useId()
@@ -153,6 +155,8 @@ const slots = defineSlots<{
 }>()
 
 const parentLink = props.uniformLink
+
+const instance = getCurrentInstance()
 
 // Keeps the model, or is saved on its own. Any other nested WUniform only adds its field to the path the fields inside it take.
 const isOwner = !parentLink || !!props.initData || !!props.useQueryFn || !!props.apiMethod
@@ -175,6 +179,10 @@ if (isOwner) {
     noInitGetter: () => props.noInit,
     emitModelValue: (value, fields) => emit('update:model-value', value as ResultModel, fields),
     emitInitModel: () => emit('init-model'),
+    emitInitModelInner: (value, fields) => {
+      if (instance?.vnode.props?.onInitModelInner) emit('init-model-inner', value, fields)
+      else emit('init-model')
+    },
     emitSuccess: value => emit('success', value as InnerModel),
   })
 }
@@ -183,25 +191,26 @@ const leafState = slots.field ? useUniformField(link, props as Parameters<typeof
 
 if (leafState) link.leaf = leafState.leaf
 
-// A form with its own model reports to the form above as one field.
-if (isOwner && parentLink) addEntry(parentLink.owner, link.entry(), undefined)
+const tab = inject(wUniformUpdater, undefined)
+
+if (isOwner && parentLink) {
+  // A form with its own model reports to the form above as one field.
+  addEntry(parentLink.owner, link.entry(), undefined)
+
+  // Its fields report to the tab themselves; what it saved into the form above, only it knows.
+  const removeFromTab = tab?.(stateEntry(link, {hasChanges: () => !props.noChanges && link.changedAbove()}))
+
+  if (removeFromTab) onScopeDispose(removeFromTab)
+}
 
 if (leafState) {
-  addEntry(link.owner, link.entry(), inject(wUniformUpdater, undefined))
+  addEntry(link.owner, link.entry(), tab)
 } else if (props.initHasValue !== undefined || props.initHasError !== undefined) {
   // Reports the states it is given in place of the ones of its fields, e.g. while they are not mounted.
-  addEntry(link.owner, {
-    node: link,
-    terminal: false,
-    hasChanges: () => false,
+  addEntry(link.owner, stateEntry(link, {
     hasValue: () => props.initHasValue ?? null,
     hasShownError: () => props.initHasError ?? false,
-    isValid: () => true,
-    validate: () => undefined,
-    invalidate: noop,
-    getInvalidatePayload: () => undefined,
-    prepareMessage: () => noop,
-  }, inject(wUniformUpdater, undefined))
+  }), tab)
 }
 
 // The functions of the scopes are made once: a re-render passes the nested forms and the control the same values, so they re-render only when one changes.
@@ -210,5 +219,5 @@ const fieldScope = leafState ? createFieldScope(link, leafState.setFieldRef, lea
 
 defineExpose(new UniformExpose(link, id) as unknown as InnerInstanceExpose<InnerModel, ResultModel>)
 
-if (getCurrentInstance()?.vnode.props?.onUnmounted) onUnmounted(() => emit('unmounted', id))
+if (instance?.vnode.props?.onUnmounted) onUnmounted(() => emit('unmounted', id))
 </script>

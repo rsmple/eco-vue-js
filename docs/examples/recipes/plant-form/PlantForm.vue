@@ -202,8 +202,9 @@
                 so a half-typed task is not sent; elsewhere it is a part of the form it is in.
               -->
               <WUniform
-                v-bind="{...scope, async: false}"
+                v-bind="scope"
                 field="tasks"
+                :async="false"
                 :init-data="async ? copyTasks : undefined"
                 :api-method="async ? (value => value as Task[]) : undefined"
                 full-payload

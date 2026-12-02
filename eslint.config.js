@@ -50,6 +50,17 @@ export default [
   ...plugin.configs.motion().map(item => ({...item, ignores: ['package/eslint/**']})),
 
   {
+    name: 'app/uniform-scope-bind',
+    files: ['**/*.vue'],
+    plugins: {
+      'custom-rules': plugin,
+    },
+    rules: {
+      'custom-rules/uniform-scope-bind': 'error',
+    },
+  },
+
+  {
     files: ['**/*.{ts,js,vue}'],
     rules: {
       'no-restricted-imports': [

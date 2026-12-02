@@ -1,6 +1,6 @@
 import {type ComputedRef, computed, shallowRef, toRaw, watch} from 'vue'
 
-import {type UniformEntry, type UniformNode, addEntry, noop} from './entries'
+import {type UniformEntry, type UniformNode, addEntry, stateEntry} from './entries'
 import {isSame} from './utils'
 
 export type UniformList = {
@@ -108,18 +108,7 @@ export const createUniformList = (node: ListNode, tab: ((entry: UniformEntry) =>
     return !isSame(value, Array.isArray(init) ? init : [])
   })
 
-  addEntry(node.owner, {
-    node,
-    terminal: false,
-    hasChanges: () => hasChanges.value,
-    hasValue: () => null,
-    hasShownError: () => false,
-    isValid: () => true,
-    validate: () => undefined,
-    invalidate: noop,
-    getInvalidatePayload: () => undefined,
-    prepareMessage: () => noop,
-  }, tab)
+  addEntry(node.owner, stateEntry(node, {hasChanges: () => hasChanges.value}), tab)
 
   return {modelValueList, initOf}
 }

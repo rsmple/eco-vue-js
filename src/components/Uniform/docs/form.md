@@ -404,6 +404,7 @@ import WUniform from 'eco-vue-js/dist/components/Uniform/WUniform.vue'
 | `success` | `(InnerModel)` | `apiMethod` resolved, with its result or, when it returned nothing, the submitted payload. |
 | `unmounted` | `(string)` | The form was unmounted, with its `id`. |
 | `init-model` | — | Asks the parent to take the current model as the initial one, from a form without its own copy of the model. |
+| `init-model-inner` | `(unknown, (string \| number)[])` | Asks the parent to take the value at the path of keys as initial, from a form without its own copy of the model, e.g. on `initModelInner`. Without a listener, `init-model` is emitted instead. |
 
 #### Slots
 

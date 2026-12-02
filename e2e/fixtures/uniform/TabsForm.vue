@@ -64,6 +64,37 @@
           </WUniform>
         </WTabsItem>
 
+        <!-- A form of its own, applied into the form above: the tab shows the change until the form above saves it. -->
+        <WTabsItem
+          title="Notes"
+          name="notes"
+        >
+          <WUniform
+            v-bind="scope"
+            field="notes"
+            :init-data="copyNotes"
+            :api-method="(value: Partial<Model['notes']>) => value as Model['notes']"
+            full-payload
+            @success="scope.updateModelValueInner($event, ['notes'] as const)"
+          >
+            <template #default="scopeNotes">
+              <WUniform
+                v-bind="scopeNotes"
+                field="text"
+                title="Note"
+              >
+                <template #field="scopeField">
+                  <WInput v-bind="scopeField" />
+                </template>
+              </WUniform>
+
+              <WButton @click="scopeNotes.submit?.()">
+                Apply note
+              </WButton>
+            </template>
+          </WUniform>
+        </WTabsItem>
+
         <!-- Its fields are not mounted: the form reports the states it is given. -->
         <WTabsItem
           title="Extra"
@@ -109,9 +140,9 @@ import WUniform from 'eco-vue-js/dist/components/Uniform/WUniform.vue'
 import StateProbe from '../shared/StateProbe.vue'
 import {exposeControls, hasParam, useMockApi} from '../shared/fixture'
 
-type Model = {name: string, city: string, zip: string}
+type Model = {name: string, city: string, zip: string, notes: {text: string}}
 
-const INITIAL: Model = {name: 'Ada', city: '', zip: ''}
+const INITIAL: Model = {name: 'Ada', city: '', zip: '', notes: {text: ''}}
 
 const api = useMockApi<Model>(INITIAL)
 
@@ -128,4 +159,6 @@ exposeControls({
 })
 
 const initData = (value: Partial<Model>): Model => ({...INITIAL, ...value})
+
+const copyNotes = (value: Model['notes']): Model['notes'] => ({...value})
 </script>

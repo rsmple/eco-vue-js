@@ -41,6 +41,22 @@ const keepChanges = <Value>(next: Value, current: Value, init: Value): Value => 
   return current
 }
 
+/**
+ * The initial value after a save of `payload`, which holds only the changed keys: a nested object takes only its keys
+ * in the payload, unless its key is in `fullKeys`, sent whole. Arrays and values are taken whole.
+ */
+const applySaved = (init: unknown, payload: unknown, fullKeys?: Set<unknown>): unknown => {
+  if (!isPlainObject(init) || !isPlainObject(payload)) return copyItem(payload)
+
+  const result: Record<string, unknown> = {...init}
+
+  for (const key of Object.keys(payload)) {
+    result[key] = fullKeys?.has(key) ? copyItem(payload[key]) : applySaved(init[key], payload[key])
+  }
+
+  return result
+}
+
 /** Sets the value at the path of keys, making the missing objects and arrays on the way. */
 const setAt = (target: unknown, fields: FieldKey[], value: unknown): void => {
   let current = target as Record<FieldKey, unknown>
@@ -75,6 +91,8 @@ type Options<QueryParams> = {
   noInitGetter: () => boolean
   emitModelValue: (value: unknown, fields: FieldKey[]) => void
   emitInitModel: () => void
+  /** Asks the parent to take the value at the path of keys as initial; without a listener, asks it to take the whole model. */
+  emitInitModelInner: (value: unknown, fields: FieldKey[]) => void
   emitSuccess: (value: unknown) => void
 }
 
@@ -99,6 +117,9 @@ export const useUniformRoot = <QueryParams>(link: UniformLink, options: Options<
   const copy = (options.initData ?? copyItem) as (value: unknown) => unknown
 
   const submit = (): void => void owner.submit?.()
+
+  /** The keys of the levels right under the form that send their whole value when anything in it changed. */
+  const fullKeys = () => keysUnder(link, (_, child) => child.fullPayload())
 
   let initFields: ((value: unknown, payload: Record<string, unknown>) => void) | undefined
 
@@ -147,22 +168,21 @@ export const useUniformRoot = <QueryParams>(link: UniformLink, options: Options<
     }
 
     /**
-     * Takes the saved `payload` as the initial value of its fields, leaving the rest of the model as it is: other fields
-     * may hold changes that were not sent. With the saved `value`, its fields are taken from it, in the model too.
+     * Takes the fields of the saved `payload` from the saved `value`, in the model and as initial, leaving the rest of
+     * the model as it is: other fields may hold changes that were not sent.
      */
     initFields = (value, payload) => {
       if (!(data.value instanceof Object) || !(init.value instanceof Object)) return owner.initModel?.(value)
 
-      if (query && value) query.setData(value)
+      if (query) query.setData(value)
 
-      const fieldSource = (value !== undefined ? copy(value) : payload) as Record<string, unknown>
       const model = data.value as Record<string, unknown>
       const initModel = init.value as Record<string, unknown>
+      const saved = copy(value) as Record<string, unknown>
 
       for (const key of Object.keys(payload)) {
-        if (value !== undefined) model[key] = copyItem(fieldSource[key])
-
-        initModel[key] = copyItem(fieldSource[key])
+        model[key] = copyItem(saved[key])
+        initModel[key] = copyItem(saved[key])
       }
     }
 
@@ -173,20 +193,34 @@ export const useUniformRoot = <QueryParams>(link: UniformLink, options: Options<
       if (options.asyncGetter()) return nextTick(submit)
     }
 
-    owner.initPath = (fields, value) => {
-      if (!fields.length) return owner.initModel?.(value)
+    owner.initPath = (fields, value, setModel) => {
+      if (!fields.length) {
+        if (setModel) return owner.initModel?.(value)
 
-      setAt(data.value, fields, copyItem(value))
+        init.value = copyItem(value)
+        return
+      }
+
+      if (setModel) setAt(data.value, fields, copyItem(value))
       setAt(init.value, fields, copyItem(value))
     }
   } else if (!link.parent) {
-    owner.write = (fields, value) => {
+    const withField = (fields: FieldKey[]): FieldKey[] => {
       const field = link.field() as FieldKey | undefined
 
-      options.emitModelValue(value, field !== undefined ? [field, ...fields] : fields)
+      return field !== undefined ? [field, ...fields] : fields
     }
 
+    owner.write = (fields, value) => options.emitModelValue(value, withField(fields))
+
     owner.initModel = () => options.emitInitModel()
+
+    // The model is the parent's: it sets the value there and asks the parent to take only it as initial.
+    owner.initPath = (fields, value, setModel) => {
+      if (setModel) options.emitModelValue(value, withField(fields))
+
+      options.emitInitModelInner(value, withField(fields))
+    }
   }
 
   if (!options.apiMethod) return owner
@@ -197,7 +231,7 @@ export const useUniformRoot = <QueryParams>(link: UniformLink, options: Options<
 
       if (link.leaf || !(value instanceof Object) || options.fullPayloadGetter()) return value
 
-      const payload = getChangedPayload<Record<PropertyKey, unknown>>(value, link.init() as object, keysUnder(link, (_, child) => child.fullPayload()))
+      const payload = getChangedPayload<Record<PropertyKey, unknown>>(value, link.init() as object, fullKeys())
 
       // Saving each change on its own: an invalid field waits until it is fixed.
       if (options.asyncGetter()) {
@@ -211,8 +245,16 @@ export const useUniformRoot = <QueryParams>(link: UniformLink, options: Options<
     payload => link.api.invalidate(payload),
     options.emitSuccess,
     (result, payload, partial) => {
-      if (partial && initFields) initFields(result, payload as Record<string, unknown>)
-      else link.initModel(result ?? payload)
+      // With its own copy, it takes the result, or with `async` the saved fields of it.
+      if (initFields && result !== undefined) return partial ? initFields(result, payload as Record<string, unknown>) : link.initModel(result)
+
+      // The topmost form without its own copy asks its parent to take the model.
+      if (!initFields && !link.parent) return link.initModel(result ?? payload)
+
+      // With no result, or writing into the form above, it takes what it sent as saved, leaving the other changes.
+      const sentWhole = !!link.leaf || options.fullPayloadGetter() || !isPlainObject(payload)
+
+      link.initAt([], sentWhole ? copyItem(payload) : applySaved(link.init(), payload, fullKeys()), false)
     },
     (onlyChanged, fields) => link.api.prepareMessage(onlyChanged, fields),
     options.noInitGetter,

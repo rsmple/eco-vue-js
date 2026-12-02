@@ -70,6 +70,7 @@
         field="address"
         title="Address"
         :full-payload="hasParam('addressFull')"
+        :api-method="hasParam('addressApi') ? addressApi.method : undefined"
       >
         <template #default="scopeAddress">
           <WUniform
@@ -106,6 +107,14 @@
             @click="scopeAddress.initModelInner('Paris', ['city'] as const)"
           >
             City from server
+          </WButton>
+
+          <WButton
+            v-if="hasParam('addressApi')"
+            :semantic-type="SemanticType.SECONDARY"
+            @click="scopeAddress.submit?.()"
+          >
+            Save address
           </WButton>
 
           <StateProbe
@@ -192,6 +201,10 @@
     name="events"
     :value="events"
   />
+  <StateProbe
+    name="addressCalls"
+    :value="addressApi.calls.value"
+  />
 </template>
 
 <script lang="ts" setup>
@@ -225,6 +238,9 @@ const INITIAL: Profile = {
 }
 
 const api = useMockApi<Profile>(INITIAL)
+
+// With `?addressApi`, the address is saved on its own, while it writes into the model of the form.
+const addressApi = useMockApi<Profile['address']>(INITIAL.address, 'address.')
 
 const events = reactive<unknown[]>([])
 

@@ -109,6 +109,24 @@ test.describe('changes', () => {
   })
 })
 
+test('a nested form saved on its own takes only what it sent as initial, keeping the other changes of the form', async ({page}) => {
+  await openFixture(page, 'SubmitForm', {addressApi: true})
+
+  await input(page, 'Name').fill('Grace')
+  await input(page, 'City').fill('Rome')
+  await page.getByRole('button', {name: 'Save address'}).click()
+
+  await expect.poll(() => readCalls(page, 'addressCalls')).toEqual([{payload: {city: 'Rome'}, status: 'pending'}])
+
+  await control(page, 'address.save')
+
+  await expectProbe(page, 'city', {modelValue: 'Rome', hasChanges: false})
+  await expectProbe(page, 'address', {hasChanges: false})
+  await expectProbe(page, 'name', {modelValue: 'Grace', hasChanges: true})
+  await expectProbe(page, 'form', {hasChanges: true, modelValueInit: {...INITIAL, address: {...INITIAL.address, city: 'Rome'}}})
+  expect(await readCalls(page)).toEqual([])
+})
+
 test.describe('validation', () => {
   test.beforeEach(async ({page}) => {
     await openFixture(page, 'SubmitForm')

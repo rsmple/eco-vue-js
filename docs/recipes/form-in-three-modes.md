@@ -148,7 +148,7 @@ A stepper validates a step before moving on: errors show, a warning lists them, 
 
 Tasks are an array edited as a nested form: `modelValueList` gives each row a stable key, `select`/`unselect` add and remove rows. On a page, saving half-typed rows per keystroke would be wrong, so the task list is its own form there:
 
-- `v-bind="{...scope, async: false}"` disables save-on-change for this form only.
+- `v-bind="scope"` with `:async="false"` after it disables save-on-change for this form only. Bind the scope whole: a spread `{...scope}` passes only its plain values, and the `custom-rules/uniform-scope-bind` lint rule reports it.
 - `init-data` keeps its own copy; `api-method` returns the value and `@success` writes it into the plant model, which saves it like any field.
 - In a modal or wizard both are unset, and tasks are part of the plant form.
 
@@ -367,8 +367,9 @@ The form doesn't know where it's shown. A frame (modal, or dropdown/bottom sheet
                 so a half-typed task is not sent; elsewhere it is a part of the form it is in.
               -->
               <WUniform
-                v-bind="{...scope, async: false}"
+                v-bind="scope"
                 field="tasks"
+                :async="false"
                 :init-data="async ? copyTasks : undefined"
                 :api-method="async ? (value => value as Task[]) : undefined"
                 full-payload

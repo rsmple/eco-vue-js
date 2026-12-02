@@ -52,8 +52,11 @@ export type UniformOwner = {
   /** Writes into the form's own copy, or emits the change from the topmost form. Unset when the form writes to the form above it. */
   write?: (fields: FieldKey[], value: unknown) => Promise<void> | void
   initModel?: (value?: unknown) => void
-  /** Sets the value at the path of keys in the form's own copy and takes it as the initial one, leaving the rest as it is. */
-  initPath?: (fields: FieldKey[], value: unknown) => void
+  /**
+   * Takes the value at the path of keys as the initial one, leaving the rest as it is; with `setModel`, sets it in the
+   * model too. Unset when the form takes it in the form above.
+   */
+  initPath?: (fields: FieldKey[], value: unknown, setModel: boolean) => void
   /** Counts the times the form replaced its own copy, dropping the changes. */
   reset?: Ref<number>
   skeleton?: ComputedRef<boolean>
@@ -62,6 +65,21 @@ export type UniformOwner = {
 }
 
 export const noop = (): void => void 0
+
+/** An entry that only reports the states it is given, with nothing to validate. */
+export const stateEntry = (node: UniformNode, states: Partial<Pick<UniformEntry, 'hasChanges' | 'hasValue' | 'hasShownError'>>): UniformEntry => ({
+  node,
+  terminal: false,
+  hasChanges: () => false,
+  hasValue: () => null,
+  hasShownError: () => false,
+  isValid: () => true,
+  validate: () => undefined,
+  invalidate: noop,
+  getInvalidatePayload: () => undefined,
+  prepareMessage: () => noop,
+  ...states,
+})
 
 /** Adds the entry to the form, and to the tab it is in, until the scope it is made in ends. */
 export const addEntry = (owner: UniformOwner, entry: UniformEntry, tab: ((entry: UniformEntry) => () => void) | undefined): void => {
@@ -201,7 +219,7 @@ const getInvalidatePayloadLevel = (node: UniformNode, entries: UniformEntry[]): 
 
     const field = child.field() as string | number | undefined
 
-    if (field) {
+    if (field !== undefined) {
       merged[field] = payload
       hasContent = true
     } else if (payload instanceof Object && !Array.isArray(payload)) {
