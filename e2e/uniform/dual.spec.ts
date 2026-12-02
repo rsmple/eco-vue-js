@@ -53,12 +53,17 @@ test.describe('nested, taking the model of the form above', () => {
     await expect.poll(() => readCalls(page, 'orderCalls')).toMatchObject([{payload: {supplier: {name: 'Initrode'}}}])
   })
 
-  // The form above sees changes only through the fields inside it, and the nested form's fields have none after its save.
-  test.fixme('the form above reports the changes saved into it', async ({page}) => {
+  test('the form above reports the changes saved into it', async ({page}) => {
     await input(page, 'Supplier name').fill('Initrode')
     await page.getByRole('button', {name: 'Save supplier'}).click()
 
+    await expectProbe(page, 'supplier', {hasChanges: false})
     await expectProbe(page, 'order', {hasChanges: true, modelValue: {supplier: {name: 'Initrode'}}})
+
+    await page.getByRole('button', {name: 'Save order'}).click()
+    await control(page, 'order.save')
+
+    await expectProbe(page, 'order', {hasChanges: false})
   })
 
   test('is validated by the form above', async ({page}) => {

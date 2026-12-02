@@ -21,6 +21,7 @@ import {
 } from './entries'
 import {wUniformUpdater} from './injection'
 import {type UniformList, createUniformList} from './list'
+import {isChanged} from './utils'
 
 export type UniformLinkProps = {
   modelValue?: unknown
@@ -82,6 +83,7 @@ export class UniformLink implements UniformNode, UniformApi {
   private valueState: ComputedRef<boolean | null> | undefined = undefined
   private errorState: ComputedRef<boolean> | undefined = undefined
   private validState: ComputedRef<boolean> | undefined = undefined
+  private aboveState: ComputedRef<boolean> | undefined = undefined
   private closeModal: (() => void) | null = null
   private bound: Record<string, unknown> | undefined = undefined
 
@@ -292,12 +294,34 @@ export class UniformLink implements UniformNode, UniformApi {
     return this.props.initHasError !== undefined ? this.props.initHasError : this.api.hasShownError()
   }
 
+  /**
+   * Whether the value at this level in the model of the form above differs from its initial one there. A form with its
+   * own model writes into the form above only when it saves into it, after which its own fields have no changes.
+   */
+  private changedAbove(): boolean {
+    const parent = this.parent
+
+    if (!parent?.owner.init) return false
+
+    return (this.aboveState ??= computed(() => {
+      const field = this.props.field
+
+      return field === undefined
+        ? isChanged(parent.value(), parent.init())
+        : isChanged(getKey(parent.value(), field), parent.initOf(field))
+    })).value
+  }
+
   /** The entry a field, or a form with its own model inside another form, reports with. */
   entry(): UniformEntry {
+    const isOwnerInside = this.isOwner && !!this.parent
+
     return {
       node: this,
       terminal: true,
-      hasChanges: () => this.reportsChanges(),
+      hasChanges: isOwnerInside
+        ? () => this.reportsChanges() || (!this.props.noChanges && this.changedAbove())
+        : () => this.reportsChanges(),
       hasValue: () => this.reportsValue(),
       hasShownError: () => this.reportsError(),
       isValid: () => this.api.isValid(),

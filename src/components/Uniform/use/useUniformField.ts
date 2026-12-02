@@ -6,7 +6,7 @@ import {type ComputedRef, computed, nextTick, ref, shallowRef} from 'vue'
 import {useFieldMessage} from '@/components/FieldWrapper/use/useFieldSaved'
 import {validateRequired} from '@/utils/validate'
 
-import {isSame, scrollToValidator} from '../utils/utils'
+import {isChanged, isEmpty, scrollToValidator} from '../utils/utils'
 
 type ValidateMethod = (value: unknown) => string | undefined
 
@@ -15,10 +15,6 @@ type FieldProps = {
   mandatory?: boolean
   validate?: ValidateMethod | ValidateMethod[]
 }
-
-const isEmpty = (value: unknown): boolean => Array.isArray(value)
-  ? value.length === 0
-  : value === undefined || value === null || value === ''
 
 /** The state of a field: the only level of a form that compares and validates its value. */
 export const useUniformField = (link: UniformLink, props: FieldProps) => {
@@ -45,14 +41,7 @@ export const useUniformField = (link: UniformLink, props: FieldProps) => {
     return props.mandatory && !exact ? null : exact
   }
 
-  const hasChanges = (): boolean => (changes ??= computed(() => {
-    const init = link.init()
-    const value = link.value()
-
-    if (init === undefined || init === null || (Array.isArray(init) && init.length === 0)) return !isEmpty(value)
-
-    return !isSame(value, init)
-  })).value
+  const hasChanges = (): boolean => (changes ??= computed(() => isChanged(link.value(), link.init()))).value
 
   const isValid = (): boolean => errors.value.length === 0
 

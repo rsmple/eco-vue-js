@@ -36,6 +36,17 @@ const isFullyVisible = (element: HTMLElement): boolean => {
   })
 }
 
+export const isEmpty = (value: unknown): boolean => Array.isArray(value)
+  ? value.length === 0
+  : value === undefined || value === null || value === ''
+
+/** Whether a value differs from its initial one: with no initial value, whether it has one now. */
+export const isChanged = (value: unknown, init: unknown): boolean => {
+  if (init === undefined || init === null || (Array.isArray(init) && init.length === 0)) return !isEmpty(value)
+
+  return !isSame(value, init)
+}
+
 export const scrollToValidator = throttle((element: HTMLElement): void => {
   if (isFullyVisible(element)) return
 
