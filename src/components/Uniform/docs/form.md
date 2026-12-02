@@ -369,6 +369,7 @@ import WUniform from 'eco-vue-js/dist/components/Uniform/WUniform.vue'
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
+| `uniformLink` | `UniformLink` | — | The level above, passed with the scope: a nested WUniform reads and writes the model through it. |
 | `id` | `string` | — | Key the form registers under with its parent form and with tabs. Generated when unset. |
 | `modelValue` | `Model` | — | The model to edit. A field gets its parent's model with the scope and reads the value at `field`. |
 | `modelValueInit` | `Model` | — | Initial model that `hasChanges` compares against, when the form has no copy of its own. |

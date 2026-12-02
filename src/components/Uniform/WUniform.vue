@@ -1,54 +1,14 @@
 <template>
   <component :is="props.tag ?? WEmptyComponent">
     <slot
-      v-if="field !== undefined && $slots.field && scopeField"
+      v-if="fieldScope && props.field !== undefined"
       name="field"
-      v-bind="{
-        ref: scopeField.setFieldRef,
-        title,
-        modelValue: scopeModel.modelValue.value,
-        errorMessage: scopeField.errorMessageString.value,
-        hasChanges: scopeField.hasChanges?.value,
-        hasValue: scopeField.hasValue.value,
-        loading: async && scopeField.hasChanges?.value && (submitting || (scopeSubmit?.submitting.value ?? false)),
-        disabled: disabled || (!async && (submitting || (scopeSubmit?.submitting.value ?? false))),
-        readonly,
-        skeleton: scopeModel.skeleton ? scopeModel.skeleton.value : skeleton,
-        required,
-        async,
-        onInitModel: () => scopeModel.initModel(),
-        onSelect: scopeModel.select,
-        onUnselect: scopeModel.unselect,
-        updateModelValue: scopeModel.updateModelValue,
-        'onUpdate:modelValue': scopeModel.updateModelValue,
-      }"
+      v-bind="fieldScope()"
     />
 
     <slot
-      v-bind="{
-        ref: scopeForm?.addRef,
-        modelValue: scopeModel.modelValue.value,
-        modelValueList: scopeModel.modelValueList.value,
-        modelValueInit: scopeModel.modelValueInit.value,
-        async,
-        skeleton: scopeModel.skeleton ? scopeModel.skeleton.value : skeleton,
-        hasChanges: noChanges ? undefined : scope?.hasChanges?.value ,
-        hasValue: scope?.hasValue.value ?? false,
-        submitting: scopeSubmit ? scopeSubmit.submitting.value : submitting,
-        disabled,
-        readonly,
-        submit: scopeSubmit?.submit,
-        onUnmounted: scopeForm?.removeRef,
-        select: scopeModel.select,
-        unselect: scopeModel.unselect,
-        initModel: (value?: InnerModel) => scopeModel.initModel(value ?? scopeModel.innerModel.value),
-        doValidate: scope?.validate ?? (() => undefined),
-        getInvalidatePayload: scope?.getInvalidatePayload ?? (() => undefined),
-        onInitModel: () => scopeModel.initModel(),
-        updateModelValue: scopeModel.updateModelValue,
-        updateModelValueInner: scopeModel.updateModelValueInner as UniformScope<ResultModel>['updateModelValueInner'],
-        'onUpdate:modelValue': scopeModel.updateModelValueInner,
-      }"
+      v-if="formScope"
+      v-bind="formScope.create() as unknown as UniformScope<ResultModel, InnerModel>"
     />
   </component>
 </template>
@@ -66,20 +26,20 @@
 >
 import type {InnerInstanceExpose, UniformScope, UniformScopeField} from './types'
 
-import {type Ref, type VNode, computed, inject, onUnmounted, provide, reactive, toRef, useId} from 'vue'
-
-import {useLayerBusy, useLayerChanges} from '@/utils/Overlay'
+import {type Ref, type VNode, getCurrentInstance, getCurrentScope, inject, onUnmounted, toRef, useId} from 'vue'
 
 import {useUniformField} from './use/useUniformField'
-import {useUniformForm} from './use/useUniformForm'
-import {useUniformModel} from './use/useUniformModel'
-import {useUniformSubmit} from './use/useUniformSubmit'
-import {wUniformStepperController, wUniformUnlistener, wUniformUpdater} from './utils/injection'
-import {getChangedPayload, isSame} from './utils/utils'
+import {useUniformRoot} from './use/useUniformRoot'
+import {HIDE_CHANGES, HIDE_ERROR, HIDE_VALUE, addEntry, noop} from './utils/entries'
+import {wUniformUpdater} from './utils/injection'
+import {UniformLink, type UniformLinkProps} from './utils/link'
+import {FormScope, UniformExpose, createFieldScope} from './utils/scope'
 
 import WEmptyComponent from '../EmptyComponent/WEmptyComponent.vue'
 
 type PropsBase = {
+  /** The level above, passed with the scope: a nested WUniform reads and writes the model through it. */
+  uniformLink?: UniformLink
   /** Key the form registers under with its parent form and with tabs. Generated when unset. */
   id?: string
   /** The model to edit. A field gets its parent's model with the scope and reads the value at `field`. */
@@ -153,6 +113,7 @@ type PropsQueryWithNoParams = {
 }
 
 const props = withDefaults(defineProps<PropsBase & (PropsNoQuery | PropsQueryWithParams | PropsQueryWithNoParams)>(), {
+  uniformLink: undefined,
   id: undefined,
   modelValue: undefined,
   modelValueInit: undefined,
@@ -191,131 +152,63 @@ const slots = defineSlots<{
   default?: (props: UniformScope<ResultModel, InnerModel>) => VNode[]
 }>()
 
-const scopeSubmit = props.apiMethod ? useUniformSubmit<ResultModel, InnerModel>(
-  () => {
-    const value = scopeModel.modelValue.value
+const parentLink = props.uniformLink
 
-    if (!scopeForm || !(value instanceof Object) || props.fullPayload) return value
+// Keeps the model, or is saved on its own. Any other nested WUniform only adds its field to the path the fields inside it take.
+const isOwner = !parentLink || !!props.initData || !!props.useQueryFn || !!props.apiMethod
 
-    const instances = Object.values(scopeForm.map.value)
-    const payload = getChangedPayload<ResultModel>(value, scopeModel.modelValueInit.value, instances)
-
-    // Saving each change on its own: an invalid field waits until it is fixed.
-    if (props.async) {
-      for (const item of instances) {
-        if (!item.isValid && item.field !== undefined) delete payload[item.field as keyof ResultModel]
-      }
-    }
-
-    return payload
-  },
-  props.apiMethod,
-  (silent, includeMessage, onlyChanged) => scope?.validate(silent, includeMessage, onlyChanged),
-  payload => scope?.invalidate(payload),
-  result => emit('success', result),
-  (result, payload, partial) => {
-    if (partial) scopeModel.initFields(result, payload)
-    else scopeModel.initModel(result ?? payload as unknown as InnerModel)
-  },
-  (onlyChanged, fields) => scope?.prepareMessage(onlyChanged, fields) ?? (() => void 0),
-  () => props.noInit,
-  () => props.async,
-  () => props.fullPayload,
-) : undefined
-
-const scopeModel = useUniformModel(
-  toRef(props, 'modelValue') as Ref<Model>,
-  toRef(props, 'modelValueInit') as Ref<Model>,
-  computed(() => props.field),
-  props.useQueryFn as UseQueryDefault<InnerModel, QueryParams>,
-  props.noParams ? undefined : toRef(() => props.queryParams),
-  props.initData,
-  props.confimGetter,
-  () => props.async,
-  (value, fields) => emit('update:model-value', value, fields),
-  (): void => void scopeSubmit?.submit(),
-  () => emit('init-model'),
-  slots.field ? value => scopeField?.validateFieldOnUpdate(value) : undefined,
-  slots.field ? (): void => scopeField?.cancelField() : undefined,
+const link = new UniformLink(
+  parentLink,
+  props as UniformLinkProps,
+  (props.noChanges ? HIDE_CHANGES : 0) | (props.initHasValue !== undefined ? HIDE_VALUE : 0) | (props.initHasError !== undefined ? HIDE_ERROR : 0),
+  getCurrentScope(),
 )
 
-const scopeField = slots.field ? useUniformField(
-  scopeModel.modelValue,
-  scopeModel.modelValueInit,
-  () => props.field,
-  () => props.title,
-  toRef(() => props.required),
-  toRef(() => props.mandatory),
-  props.validate,
-  props.noChanges,
-) : undefined
-
-const scopeForm = slots.default ? useUniformForm(
-  () => props.field,
-  () => props.title,
-  () => {
-    const value = scopeModel.modelValue.value
-
-    if (!Array.isArray(value)) return false
-
-    const init = scopeModel.modelValueInit.value
-
-    return !isSame(value, Array.isArray(init) ? init : [])
-  },
-) : undefined
-
-const scope = scopeField ?? scopeForm
-
-if (scopeSubmit && scope) {
-  provide(wUniformStepperController, {
-    submit: scopeSubmit.submit,
-    submitting: () => scopeSubmit.submitting.value,
-    hasChanges: () => props.noChanges ? false : scope.hasChanges?.value ?? false,
-    fullPayload: () => props.fullPayload,
+if (isOwner) {
+  useUniformRoot(link, {
+    initData: props.initData as ((value: never) => unknown) | undefined,
+    useQueryFn: props.useQueryFn as UseQueryDefault<unknown, QueryParams> | undefined,
+    queryParams: props.useQueryFn && !props.noParams ? toRef(() => props.queryParams) as Ref<QueryParams | undefined> : undefined,
+    apiMethod: props.apiMethod as ((value: never) => unknown) | undefined,
+    asyncGetter: () => props.async,
+    fullPayloadGetter: () => props.fullPayload,
+    noInitGetter: () => props.noInit,
+    emitModelValue: (value, fields) => emit('update:model-value', value as ResultModel, fields),
+    emitInitModel: () => emit('init-model'),
+    emitSuccess: value => emit('success', value as InnerModel),
   })
-
-  // In an overlay, the form keeps it open while it saves, and has it ask before closing with unsaved changes — saved as they change with `async`, they never wait.
-  useLayerBusy(() => scopeSubmit.submitting.value)
-  useLayerChanges(() => !props.async && !props.noChanges && (scope.hasChanges?.value ?? false))
 }
 
-const updaterInjected = inject(wUniformUpdater, undefined)
-const unlistenerInjected = inject(wUniformUnlistener, undefined)
+const leafState = slots.field ? useUniformField(link, props as Parameters<typeof useUniformField>[1]) : undefined
 
-updaterInjected?.(reactive({
-  hasChanges: scope?.hasChanges ?? false,
-  hasValue: (props.initHasValue !== undefined ? toRef(props, 'initHasValue') : scope?.hasValue ?? null) as Ref<boolean | null>,
-  hasError: (props.initHasError !== undefined ? toRef(props, 'initHasError') : scope?.hasShownError ?? null) as Ref<boolean>,
-  fullPayload: toRef(() => props.fullPayload),
-  validate: scopeField?.validate,
-}), id)
+if (leafState) link.leaf = leafState.leaf
 
-defineExpose({
-  id,
-  field: toRef(() => props.field),
-  hasChanges: props.noChanges ? false : (scope?.hasChanges ?? false),
-  hasValue: (props.initHasValue !== undefined ? toRef(props, 'initHasValue') : scope?.hasValue ?? null) as Ref<boolean | null>,
-  isValid: scope?.isValid ?? false,
-  hasShownError: (props.initHasError !== undefined ? toRef(props, 'initHasError') : scope?.hasShownError ?? null) as Ref<boolean>,
-  fullPayload: props.fullPayload,
-  validate: scope?.validate ?? (() => undefined),
-  invalidate: scope?.invalidate ?? (() => void 0),
-  getInvalidatePayload: scope?.getInvalidatePayload ?? (() => undefined),
-  showMessage: scope?.showMessage ?? (() => void 0),
-  prepareMessage: scope?.prepareMessage ?? (() => () => void 0),
-  getFieldChanged: scope?.getFieldChanged ?? (() => false),
+// A form with its own model reports to the form above as one field.
+if (isOwner && parentLink) addEntry(parentLink.owner, link.entry(), undefined)
 
-  modelValue: scopeModel.modelValue,
-  updateModelValue: scopeModel.updateModelValue,
-  updateModelValueInner: scopeModel.updateModelValueInner as InnerInstanceExpose<InnerModel, ResultModel>['updateModelValueInner'],
-  skeleton: scopeModel.skeleton ?? toRef(() => props.skeleton),
-  submit: scopeSubmit?.submit,
-  submitting: scopeSubmit?.submitting ?? toRef(() => props.submitting),
-  initModel: scopeModel.initModel,
-} satisfies InnerInstanceExpose<InnerModel, ResultModel>)
+if (leafState) {
+  addEntry(link.owner, link.entry(), inject(wUniformUpdater, undefined))
+} else if (props.initHasValue !== undefined || props.initHasError !== undefined) {
+  // Reports the states it is given in place of the ones of its fields, e.g. while they are not mounted.
+  addEntry(link.owner, {
+    node: link,
+    terminal: false,
+    hasChanges: () => false,
+    hasValue: () => props.initHasValue ?? null,
+    hasShownError: () => props.initHasError ?? false,
+    isValid: () => true,
+    validate: () => undefined,
+    invalidate: noop,
+    getInvalidatePayload: () => undefined,
+    prepareMessage: () => noop,
+  }, inject(wUniformUpdater, undefined))
+}
 
-onUnmounted(() => {
-  unlistenerInjected?.(id)
-  emit('unmounted', id)
-})
+// The functions of the scopes are made once: a re-render passes the nested forms and the control the same values, so they re-render only when one changes.
+const formScope = slots.default ? new FormScope(link) : undefined
+const fieldScope = leafState ? createFieldScope(link, leafState.setFieldRef, leafState.errorMessage) as unknown as () => UniformScopeField<ResultModel> : undefined
+
+defineExpose(new UniformExpose(link, id) as unknown as InnerInstanceExpose<InnerModel, ResultModel>)
+
+if (getCurrentInstance()?.vnode.props?.onUnmounted) onUnmounted(() => emit('unmounted', id))
 </script>

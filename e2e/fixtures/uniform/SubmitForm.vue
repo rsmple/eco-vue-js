@@ -101,6 +101,13 @@
             </template>
           </WUniform>
 
+          <WButton
+            :semantic-type="SemanticType.SECONDARY"
+            @click="scopeAddress.initModelInner('Paris', ['city'] as const)"
+          >
+            City from server
+          </WButton>
+
           <StateProbe
             name="address"
             :value="formState(scopeAddress)"

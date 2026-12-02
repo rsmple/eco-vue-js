@@ -1,3 +1,4 @@
+import type {UniformLink} from './utils/link'
 import type {MaybeRef} from 'vue'
 
 export type ValidateResponse = {
@@ -37,6 +38,8 @@ export type UniformInstanceExpose<InnerModel, ModelValue> = UniformInstance & {
   submitting: boolean
   skeleton: boolean
   initModel: (value?: InnerModel) => void
+  /** Sets the value at the path of fields and takes it as saved, e.g. after the field was saved on its own: other changes stay. */
+  initModelInner: <Fields extends unknown[] | readonly unknown[]>(newValue: Get<ModelValue, Fields>, field: Fields) => void
 }
 
 export type InnerInstanceExpose<InnerModel, ModelValue> = ToRefs<UniformInstanceExpose<InnerModel, ModelValue>>
@@ -45,6 +48,8 @@ export const isInnerInstance = (value: unknown): value is UniformInstance => val
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 export type UniformScope<ModelValue, InitModel = any> = {
+  /** The form the scope is of. Passed on with `v-bind="scope"`: the nested WUniform reads and writes the model through it. */
+  uniformLink?: UniformLink
   ref: ((item: UniformInstance | unknown) => void) | undefined
   modelValue: ModelValue
   modelValueList: Record<string, ModelValue extends unknown[] ? ModelValue[number] : never>
@@ -59,6 +64,8 @@ export type UniformScope<ModelValue, InitModel = any> = {
   unselect: (newValue: ModelValue extends unknown[] ? ModelValue[number] : never) => void
   submit: (() => Promise<boolean>) | undefined
   initModel: (value?: InitModel) => void
+  /** Sets the value at the path of fields and takes it as saved, e.g. after the field was saved on its own: other changes stay. */
+  initModelInner: <Fields extends unknown[] | readonly unknown[]>(newValue: Get<ModelValue, Fields>, field: Fields) => void
   onInitModel: () => void
   doValidate: () => void
   getInvalidatePayload: () => InvalidatePayload | undefined

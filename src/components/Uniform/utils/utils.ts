@@ -1,5 +1,3 @@
-import type {UniformInstance} from '../types'
-
 import {getAllScrollParents, getSmoothScrollBehavior, throttle} from '@/utils/utils'
 
 export const isPlainObject = (value: unknown): value is Record<string, unknown> => {
@@ -48,7 +46,8 @@ export const scrollToValidator = throttle((element: HTMLElement): void => {
   })
 }, 300)
 
-export const getChangedPayload = <Result>(newValueObj: NonNullable<unknown>, oldValueObj: NonNullable<unknown>, instanceList: UniformInstance[] | undefined): Result => {
+/** The keys of `newValueObj` that differ from `oldValueObj`, nested objects with only their changed keys unless their key is in `fullKeys`. */
+export const getChangedPayload = <Result>(newValueObj: NonNullable<unknown>, oldValueObj: NonNullable<unknown>, fullKeys: Set<unknown> | undefined): Result => {
   const result: Result = {} as Result
 
   for (const key of Object.keys(newValueObj)) {
@@ -60,7 +59,7 @@ export const getChangedPayload = <Result>(newValueObj: NonNullable<unknown>, old
       if (!isSame(newValue, oldValue)) result[key as keyof Result] = newValueObj[key as keyof typeof newValueObj]
     } else if (newValue instanceof Object && oldValue instanceof Object) {
       const changed = getChangedPayload<NonNullable<unknown> & Result[keyof Result]>(newValue, oldValue, undefined)
-      if (Object.keys(changed).length) result[key as keyof Result] = instanceList?.some(item => item.field === key && item.fullPayload)
+      if (Object.keys(changed).length) result[key as keyof Result] = fullKeys?.has(key)
         ? newValue as Result[keyof Result]
         : changed
     } else if (newValue !== oldValue) {

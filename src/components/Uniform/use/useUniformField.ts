@@ -1,92 +1,99 @@
 import type {InvalidatePayload, UniformValidate} from '../types'
+import type {UniformLeaf, UniformLink} from '../utils/link'
 
-import {type Ref, computed, nextTick, ref} from 'vue'
+import {type ComputedRef, computed, nextTick, ref, shallowRef} from 'vue'
 
 import {useFieldMessage} from '@/components/FieldWrapper/use/useFieldSaved'
 import {validateRequired} from '@/utils/validate'
 
 import {isSame, scrollToValidator} from '../utils/utils'
 
-type ValidateMethod<Model> = (value: Model) => string | undefined
+type ValidateMethod = (value: unknown) => string | undefined
 
-export const useUniformField = <Model>(
-  modelValue: Ref<Model>,
-  modelValueInit: Ref<Model>,
-  fieldGetter: () => string | number | symbol | undefined,
-  titleGetter: () => string | undefined,
-  required: Ref<boolean>,
-  mandatory: Ref<boolean>,
-  validateList: ValidateMethod<Model> | ValidateMethod<Model>[] | undefined,
-  noChanges: boolean,
-) => {
+type FieldProps = {
+  required?: boolean
+  mandatory?: boolean
+  validate?: ValidateMethod | ValidateMethod[]
+}
+
+const isEmpty = (value: unknown): boolean => Array.isArray(value)
+  ? value.length === 0
+  : value === undefined || value === null || value === ''
+
+/** The state of a field: the only level of a form that compares and validates its value. */
+export const useUniformField = (link: UniformLink, props: FieldProps) => {
   const showMessage = useFieldMessage()
 
   const hasShownError = ref(false)
-  const errorMessage = ref<string[]>([])
-  const fieldRef = ref<ComponentInstance<unknown> | ComponentInstance<unknown>[] | undefined>()
+  const errors = shallowRef<string[]>([])
 
-  const setFieldRef = (value: ComponentInstance<unknown>) => {
-    fieldRef.value = value
+  let fieldRef: ComponentInstance<unknown> | ComponentInstance<unknown>[] | undefined
+  let changes: ComputedRef<boolean> | undefined
+
+  const setFieldRef = (value: unknown): void => {
+    fieldRef = value as typeof fieldRef
   }
 
-  const errorMessageString = computed(() => hasShownError.value && errorMessage.value.length ? errorMessage.value.join(', ') : undefined)
+  const errorMessage = (): string | undefined => hasShownError.value && errors.value.length ? errors.value.join(', ') : undefined
 
-  const _hasValueFieldExact = computed<boolean | null>(() => {
-    if (!required.value && !mandatory.value) return null
+  const hasValue = (): boolean | null => {
+    if (!props.required && !props.mandatory) return null
 
-    if (Array.isArray(modelValue.value)) return modelValue.value.length !== 0
+    const value = link.value()
+    const exact = !isEmpty(value) && value !== false
 
-    return modelValue.value !== undefined && modelValue.value !== null && modelValue.value !== '' && modelValue.value !== false
-  })
-  const hasValue = computed<boolean | null>(() => mandatory.value && _hasValueFieldExact.value === false ? null : _hasValueFieldExact.value)
+    return props.mandatory && !exact ? null : exact
+  }
 
-  const hasChanges = noChanges ? undefined : computed<boolean>(() => {
-    if (modelValueInit.value === undefined || modelValueInit.value === null || (Array.isArray(modelValueInit.value) && modelValueInit.value.length === 0)) {
-      if (Array.isArray(modelValue.value)) return modelValue.value.length !== 0
-      return modelValue.value !== undefined && modelValue.value !== null && modelValue.value !== ''
-    }
+  const hasChanges = (): boolean => (changes ??= computed(() => {
+    const init = link.init()
+    const value = link.value()
 
-    return !isSame(modelValue.value, modelValueInit.value)
-  })
+    if (init === undefined || init === null || (Array.isArray(init) && init.length === 0)) return !isEmpty(value)
 
-  const isValid = computed<boolean>(() => errorMessage.value.length === 0)
+    return !isSame(value, init)
+  })).value
 
-  const scrollTo = () => {
-    const element = Array.isArray(fieldRef.value) ? fieldRef.value[0]?.$el : fieldRef.value?.$el
+  const isValid = (): boolean => errors.value.length === 0
+
+  const scrollTo = (): void => {
+    const element = Array.isArray(fieldRef) ? fieldRef[0]?.$el : fieldRef?.$el
 
     if (element instanceof HTMLElement) scrollToValidator(element)
   }
 
-  const validateFieldValue = (newValue: Model): string[] => {
-    const requiredMessage = required.value ? validateRequired(newValue) : undefined
+  const validateValue = (value: unknown): string[] => {
+    const requiredMessage = props.required ? validateRequired(value) : undefined
+
     if (requiredMessage) return [requiredMessage]
 
     const message: string[] = []
 
-    if (validateList === undefined) return message
+    if (props.validate === undefined) return message
 
-    for (const fn of Array.isArray(validateList) ? validateList : [validateList]) {
-      const result = (fn as ValidateMethod<Model>)(newValue)
+    for (const fn of Array.isArray(props.validate) ? props.validate : [props.validate]) {
+      const result = fn(value)
+
       if (result) message.push(result)
     }
 
     return message
   }
 
-  const validateFieldOnUpdate = (newValue: Model): void => {
-    const message = validateFieldValue(newValue)
+  const validateOnUpdate = (value: unknown): void => {
+    const message = validateValue(value)
 
-    errorMessage.value = message
+    errors.value = message
 
     if (message.length === 0) nextTick(() => hasShownError.value = false)
   }
 
-  const validate: UniformValidate = (silent?: boolean, includeMessage?: boolean, onlyChanged?: boolean) => {
-    if (onlyChanged && !hasChanges?.value) return undefined
+  const validate: UniformValidate = (silent, includeMessage, onlyChanged) => {
+    if (onlyChanged && (link.props.noChanges || !hasChanges())) return undefined
 
-    const message = validateFieldValue(modelValue.value)
+    const message = validateValue(link.value())
 
-    errorMessage.value = message
+    errors.value = message
 
     if (!silent) {
       hasShownError.value = message.length > 0
@@ -97,59 +104,53 @@ export const useUniformField = <Model>(
     if (!includeMessage || !message.length) return undefined
 
     return {
-      title: titleGetter() ?? fieldGetter()?.toString(),
+      title: link.title() ?? link.field()?.toString(),
       message,
     }
   }
 
   const invalidate = (messages: InvalidatePayload): void => {
-    const field = fieldGetter()
-    if (field !== undefined && messages instanceof Object && field in messages) {
+    const field = link.field()
+
+    if (field !== undefined && messages instanceof Object && (field as PropertyKey) in messages) {
       messages = messages[field as keyof typeof messages] as InvalidatePayload
     }
 
-    if (typeof messages === 'string') errorMessage.value.push(messages)
-    else if (Array.isArray(messages)) errorMessage.value.push(...messages)
+    if (typeof messages === 'string') errors.value = [...errors.value, messages]
+    else if (Array.isArray(messages)) errors.value = [...errors.value, ...messages]
 
-    hasShownError.value = errorMessage.value.length !== 0
+    hasShownError.value = errors.value.length !== 0
   }
 
-  const getInvalidatePayload = (): InvalidatePayload | undefined => {
-    if (errorMessage.value.length === 0) return undefined
-    return [...errorMessage.value]
-  }
+  const getInvalidatePayload = (): InvalidatePayload | undefined => errors.value.length ? [...errors.value] : undefined
 
-  const prepareMessage = (onlyChanged?: boolean) => (!onlyChanged || hasChanges?.value)
+  const prepareMessage = (onlyChanged?: boolean) => !onlyChanged || (!link.props.noChanges && hasChanges())
     ? (message: string) => showMessage(message)
     : () => void 0
 
-  const showMessageField = (message: string, onlyChanged?: boolean) => prepareMessage(onlyChanged)(message)
-
-  const cancelField = (): void => {
-    for (const instance of Array.isArray(fieldRef.value) ? fieldRef.value : [fieldRef.value]) {
+  const cancel = (): void => {
+    for (const instance of Array.isArray(fieldRef) ? fieldRef : [fieldRef]) {
       if (instance && 'cancel' in instance && typeof instance.cancel === 'function') instance.cancel()
     }
   }
 
-  const getFieldChanged = (field: string): boolean => {
-    if (fieldGetter() === field) return hasChanges?.value ?? false
-    return false
-  }
-
-  return {
-    setFieldRef,
-    errorMessageString,
-    hasValue,
+  const leaf: UniformLeaf = {
     hasChanges,
-    hasShownError,
+    hasValue,
+    hasShownError: () => hasShownError.value,
     isValid,
-    validateFieldOnUpdate,
     validate,
     invalidate,
     getInvalidatePayload,
-    showMessage: showMessageField,
     prepareMessage,
-    getFieldChanged,
-    cancelField,
+    getFieldChanged: field => link.field() === field && !link.props.noChanges && hasChanges(),
+    validateOnUpdate,
+    cancel,
+  }
+
+  return {
+    leaf,
+    setFieldRef,
+    errorMessage,
   }
 }

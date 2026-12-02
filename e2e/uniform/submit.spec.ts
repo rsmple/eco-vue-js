@@ -95,6 +95,18 @@ test.describe('changes', () => {
     await expectProbe(page, 'form', {hasChanges: false, modelValueInit: {...INITIAL, name: 'Grace'}})
     await expectProbe(page, 'name', {hasChanges: false})
   })
+
+  test('takes a value saved on its own as the initial one with `initModelInner`, keeping other changes', async ({page}) => {
+    await input(page, 'Name').fill('Grace')
+    await input(page, 'City').fill('Rome')
+
+    await page.getByRole('button', {name: 'City from server'}).click()
+
+    await expectProbe(page, 'city', {modelValue: 'Paris', hasChanges: false})
+    await expectProbe(page, 'address', {hasChanges: false})
+    await expectProbe(page, 'name', {modelValue: 'Grace', hasChanges: true})
+    await expectProbe(page, 'form', {hasChanges: true, modelValueInit: {...INITIAL, address: {...INITIAL.address, city: 'Paris'}}})
+  })
 })
 
 test.describe('validation', () => {
