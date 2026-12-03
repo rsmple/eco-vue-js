@@ -28,7 +28,7 @@ Without a server `detail`, the message is the `serverUnavailable`, `serverError`
     </div>
 
     <WPageError :error="error">
-      <div class="text-description py-24 text-center">
+      <div class="py-24 text-center text-description">
         The greenhouse page
       </div>
     </WPageError>

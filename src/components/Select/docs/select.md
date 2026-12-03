@@ -134,7 +134,7 @@ Tags here use an `optionComponent`, not the `option` slot: the select passes the
 
   <div
     v-else
-    class="tone-primary w-option w-option-has-bg bg-tone/10 text-tone grid max-w-max grid-cols-[1fr_auto] items-center gap-1 font-semibold"
+    class="w-option w-option-has-bg grid max-w-max grid-cols-[1fr_auto] items-center gap-1 bg-tone/10 font-semibold text-tone tone-primary"
   >
     <div class="truncate">
       {{ option?.name ?? search }}
@@ -219,7 +219,7 @@ Until the selected item loads, its option renders with `skeleton` — add a `WSk
     class="w-option grid grid-cols-[auto_1fr_auto] items-center gap-2"
   >
     <span
-      class="bg-tone-fill size-2.5 rounded-full"
+      class="size-2.5 rounded-full bg-tone-fill"
       :class="option ? kindToneMap[option.kind] : 'tone-data-gray'"
     />
 
@@ -342,7 +342,7 @@ const createLight = (search: string): ToneTag => {
   <!-- Each option brings its own tone; a typed one, not created yet, has no option and falls back to the search text. -->
   <div
     v-else
-    class="w-option w-option-has-bg bg-tone-soft text-tone grid max-w-max grid-cols-[auto_1fr_auto] items-center gap-1.5 font-semibold"
+    class="w-option w-option-has-bg grid max-w-max grid-cols-[auto_1fr_auto] items-center gap-1.5 bg-tone-soft font-semibold text-tone"
     :class="option?.tone ?? 'tone-data-gray'"
   >
     <component
@@ -436,8 +436,8 @@ const gardenerId = ref<number | null>(1)
     :class="model ? 'w-option-has-bg' : undefined"
   >
     <span
-      class="surface-fill flex shrink-0 items-center justify-center rounded-full font-semibold"
-      :class="[option.tone, model ? 'size-5 text-[0.625rem] option-shift' : 'size-8 text-xs']"
+      class="flex shrink-0 items-center justify-center rounded-full surface-fill font-semibold"
+      :class="[option.tone, model ? 'option-shift size-5 text-2xs' : 'size-8 text-xs']"
     >
       {{ initials(option.name) }}
     </span>
@@ -450,7 +450,7 @@ const gardenerId = ref<number | null>(1)
     <template v-else>
       <span class="grid min-w-0">
         <span class="truncate">{{ option.name }}</span>
-        <span class="text-description truncate text-xs">{{ option.role }}</span>
+        <span class="truncate text-xs text-description">{{ option.role }}</span>
       </span>
 
       <!-- One bar a day, filled on the days they watered. -->
@@ -624,19 +624,19 @@ const textOnly = ref(false)
     class="w-option flex w-max max-w-full overflow-hidden"
   >
     <div
-      class="w-option-has-bg text-accent flex min-w-0 items-center rounded-l-[inherit]"
-      :class="{'bg-surface border-line-subtle border-y border-l': !textOnly}"
+      class="w-option-has-bg flex min-w-0 items-center rounded-l-[inherit] text-accent"
+      :class="{'border-y border-l border-line-subtle bg-surface': !textOnly}"
     >
       <span class="truncate">{{ option?.name ?? search }}</span>
     </div>
 
     <div
       v-if="option"
-      class="w-option-has-bg text-tone flex items-center font-semibold tabular-nums"
-      :class="[humidityTone, {'surface-soft border-y border-line-subtle': !textOnly}]"
+      class="w-option-has-bg flex items-center font-semibold text-tone tabular-nums"
+      :class="[humidityTone, {'border-y border-line-subtle surface-soft': !textOnly}]"
       :title="`Prefers ${ option.humidity }% air humidity`"
     >
-      <IconDrop class="square-[1em] mr-1" />
+      <IconDrop class="mr-1 square-[1em]" />
       {{ option.humidity }}%
     </div>
 
@@ -755,11 +755,11 @@ const batchId = ref<number | null>(3)
   >
     <!-- The first line is the whole option in the field. -->
     <div class="grid grid-cols-[1fr_auto_auto_auto] items-center gap-2">
-      <span class="text-accent truncate">
+      <span class="truncate text-accent">
         <span class="font-semibold">{{ option.bed }}</span> · sown {{ dateFormatter.format(option.sownAt) }}
       </span>
 
-      <span class="tone-data-green text-tone text-xs font-semibold tabular-nums">+{{ option.sprouted }}</span>
+      <span class="text-xs font-semibold text-tone tabular-nums tone-data-green">+{{ option.sprouted }}</span>
       <span
         class="text-xs font-semibold tabular-nums"
         :class="option.lost ? 'tone-data-red text-tone' : 'text-subtle'"
@@ -773,7 +773,7 @@ const batchId = ref<number | null>(3)
         <span
           v-for="crop in option.crops"
           :key="crop"
-          class="bg-tone-soft text-tone rounded-full px-2 text-xs font-semibold"
+          class="rounded-full bg-tone-soft px-2 text-xs font-semibold text-tone"
           :class="cropToneMap[crop]"
         >
           {{ crop }}
@@ -790,7 +790,7 @@ const batchId = ref<number | null>(3)
         />
       </div>
 
-      <div class="text-description flex gap-3 text-xs">
+      <div class="flex gap-3 text-xs text-description">
         <span
           v-for="part in parts"
           :key="part.label"
@@ -859,9 +859,9 @@ A seed variety with crop, icon flags and a twelve-month sowing/harvest calendar.
   >
     <!-- A legend for the calendar strip, above the options. -->
     <template #content>
-      <div class="text-description flex gap-3 px---w-select-option-padding pt-2 text-xs">
-        <span class="flex items-center gap-1"><span class="bg-data-teal size-2 rounded-full" /> Sow</span>
-        <span class="flex items-center gap-1"><span class="bg-data-amber size-2 rounded-full" /> Harvest</span>
+      <div class="flex gap-3 px---w-select-option-padding pt-2 text-xs text-description">
+        <span class="flex items-center gap-1"><span class="size-2 rounded-full bg-data-teal" /> Sow</span>
+        <span class="flex items-center gap-1"><span class="size-2 rounded-full bg-data-amber" /> Harvest</span>
       </div>
     </template>
   </WSelectAsync>
@@ -906,10 +906,10 @@ const varietyIds = ref<number[]>([1, 9])
   <!-- In the field: the name with a crop tag, and the unselect button inside it. -->
   <div
     v-else-if="model"
-    class="w-option w-option-has-bg bg-tone-soft text-tone grid max-w-max grid-cols-[auto_1fr_auto] items-center gap-1.5"
+    class="w-option w-option-has-bg grid max-w-max grid-cols-[auto_1fr_auto] items-center gap-1.5 bg-tone-soft text-tone"
     :class="option ? cropToneMap[option.crop] : 'tone-data-gray'"
   >
-    <span class="bg-tone-fill size-2 rounded-full" />
+    <span class="size-2 rounded-full bg-tone-fill" />
     <span class="truncate font-semibold">{{ option?.name ?? search }}</span>
 
     <slot />
@@ -920,23 +920,23 @@ const varietyIds = ref<number[]>([1, 9])
     class="grid max-w-full gap-1 py-1"
   >
     <div class="flex min-w-0 items-center gap-2">
-      <span class="text-accent truncate font-semibold">{{ option.name }}</span>
+      <span class="truncate font-semibold text-accent">{{ option.name }}</span>
 
       <span
-        class="bg-tone-soft text-tone shrink-0 rounded-full px-2 text-xs font-semibold"
+        class="shrink-0 rounded-full bg-tone-soft px-2 text-xs font-semibold text-tone"
         :class="cropToneMap[option.crop]"
       >{{ option.crop }}</span>
 
       <span
         v-if="option.heirloom"
-        class="tone-data-amber text-tone ml-auto flex shrink-0 items-center gap-1 text-xs font-semibold"
+        class="ml-auto flex shrink-0 items-center gap-1 text-xs font-semibold text-tone tone-data-amber"
       >
         <IconStar class="square-[1.25em]" />
         Heirloom
       </span>
     </div>
 
-    <div class="text-description text-xs">
+    <div class="text-xs text-description">
       Germinates in {{ option.germination[0] }}–{{ option.germination[1] }} days · first harvest at {{ option.harvest }} days
     </div>
 
@@ -963,7 +963,7 @@ const varietyIds = ref<number[]>([1, 9])
       <span
         v-for="(month, monthIndex) in MONTHS"
         :key="monthIndex"
-        class="flex h-4 items-center justify-center rounded-sm text-[0.5625rem] font-semibold px-2"
+        class="flex h-4 items-center justify-center rounded-sm px-2 text-3xs font-semibold"
         :class="monthClass(monthIndex)"
       >
         {{ month }}

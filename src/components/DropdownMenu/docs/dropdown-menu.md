@@ -95,7 +95,7 @@ Items are `WButtonMoreItem`s: `text` (or default slot), `icon`, and `to` or `hre
     </WButtonMore>
   </div>
 
-  <p class="text-description mt-4 text-sm">
+  <p class="mt-4 text-sm text-description">
     Last action: {{ action ?? 'none' }}
   </p>
 </template>
@@ -149,7 +149,7 @@ const action = ref<string>()
 
     <template #content>
       <WClickOutside
-        class="surface-raised my-2 grid w-64 gap-1 rounded-xl p-3 shadow-md border border-line-raised"
+        class="my-2 grid w-64 gap-1 rounded-xl border border-line-raised surface-raised p-3 shadow-md"
         @click="isOpen = false"
       >
         <WCheckbox

@@ -29,7 +29,7 @@ Without the component, use the `surface-section` and `surface-card` classes. A w
         :key="stat.title"
         :title="stat.title"
       >
-        <span class="text-accent text-2xl font-semibold tabular-nums">{{ stat.value }}</span>
+        <span class="text-2xl font-semibold text-accent tabular-nums">{{ stat.value }}</span>
       </WCard>
     </div>
 
@@ -46,11 +46,11 @@ Without the component, use the `surface-section` and `surface-card` classes. A w
 
       <div class="grid gap-4 sm:grid-cols-2">
         <WCard title="North bed">
-          <span class="text-description text-sm">12 plants, watered daily</span>
+          <span class="text-sm text-description">12 plants, watered daily</span>
         </WCard>
 
         <WCard title="South bed">
-          <span class="text-description text-sm">8 plants, watered every other day</span>
+          <span class="text-sm text-description">8 plants, watered every other day</span>
         </WCard>
       </div>
     </WSection>

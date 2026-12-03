@@ -25,7 +25,7 @@ description: WExpansion and WExpansionItem — content that expands and collapse
         :has-flag="item.flag"
         @toggle="open = open === index ? null : index"
       >
-        <p class="text-description px-4 pb-4">
+        <p class="px-4 pb-4 text-description">
           {{ item.text }}
         </p>
       </WExpansionItem>

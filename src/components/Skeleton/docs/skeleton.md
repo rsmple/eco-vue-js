@@ -28,12 +28,12 @@ Controls, chips and list fields have a `skeleton` prop for their own placeholder
     <div class="flex items-center gap-4 rounded-xl border border-solid border-line-subtle p-4">
       <WSkeleton
         v-if="loading"
-        class="w-skeleton-w-12 w-skeleton-h-12 w-skeleton-rounded-full shrink-0"
+        class="shrink-0 w-skeleton-h-12 w-skeleton-rounded-full w-skeleton-w-12"
       />
 
       <div
         v-else
-        class="tone-primary surface-fill flex square-12 shrink-0 items-center justify-center rounded-full text-lg font-semibold"
+        class="flex square-12 shrink-0 items-center justify-center rounded-full surface-fill text-lg font-semibold tone-primary"
       >
         CL
       </div>

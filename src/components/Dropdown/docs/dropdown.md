@@ -23,7 +23,7 @@ It's `position: fixed`, so wrap it in `<Teleport to="body">` — a transformed o
 ```vue
 <template>
   <div class="grid max-w-xl gap-2">
-    <span class="text-description text-sm">Select a few words:</span>
+    <span class="text-sm text-description">Select a few words:</span>
 
     <p
       ref="text"
@@ -49,7 +49,7 @@ It's `position: fixed`, so wrap it in `<Teleport to="body">` — a transformed o
           <WDropdownTip :top="isTop" />
 
           <div
-            class="w-dropdown-frame w-tooltip-center-x flex gap-1 p-1"
+            class="w-tooltip-center-x flex gap-1 w-dropdown-frame p-1"
             :class="isTop ? 'w-tip-edge-bottom' : 'w-tip-edge-top'"
           >
             <WMenuItem @click="add">
@@ -62,7 +62,7 @@ It's `position: fixed`, so wrap it in `<Teleport to="body">` — a transformed o
 
     <ul
       v-if="notes.length"
-      class="text-description list-disc pl-5 text-sm"
+      class="list-disc pl-5 text-sm text-description"
     >
       <li
         v-for="note in notes"

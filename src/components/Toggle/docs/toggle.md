@@ -66,7 +66,7 @@ const compact = ref(false)
       title="Theme"
     />
 
-    <span class="text-description text-sm">
+    <span class="text-sm text-description">
       Picked: {{ theme }} — this demo only keeps the value; the header's toggle applies it to the site.
     </span>
   </div>

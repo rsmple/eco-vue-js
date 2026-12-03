@@ -38,7 +38,7 @@ Changing `queryParams` (e.g. a new search) resets to page one. Only `maxPages` p
             no-margin
           />
 
-          <span class="text-description text-sm whitespace-nowrap">
+          <span class="text-sm whitespace-nowrap text-description">
             {{ count }} plants
           </span>
         </div>
@@ -46,7 +46,7 @@ Changing `queryParams` (e.g. a new search) resets to page one. Only `maxPages` p
 
       <template #default="{item, skeleton, position}">
         <div class="flex items-baseline gap-3 border-t border-solid border-line-subtle px-4 py-2">
-          <span class="text-description w-6 text-right text-sm">
+          <span class="w-6 text-right text-sm text-description">
             {{ position + 1 }}
           </span>
 
@@ -153,7 +153,7 @@ The demo pages through 10,000 events, 50 at a time; the counter shows rows in th
         </WButton>
       </form>
 
-      <span class="text-description text-sm tabular-nums">
+      <span class="text-sm text-description tabular-nums">
         {{ rendered }} of {{ count.toLocaleString('en') }} rows rendered
       </span>
     </div>
@@ -172,7 +172,7 @@ The demo pages through 10,000 events, 50 at a time; the counter shows rows in th
           <div
             class="event-row flex h-9 items-center gap-3 border-b border-solid border-line-subtle px-4 text-sm"
           >
-            <span class="text-description w-12 text-right tabular-nums">
+            <span class="w-12 text-right text-description tabular-nums">
               {{ position + 1 }}
             </span>
 
@@ -186,7 +186,7 @@ The demo pages through 10,000 events, 50 at a time; the counter shows rows in th
                 {{ item.level }}
               </span>
 
-              <span class="text-description w-12 tabular-nums">
+              <span class="w-12 text-description tabular-nums">
                 {{ timeFormatter.format(item.at) }}
               </span>
 

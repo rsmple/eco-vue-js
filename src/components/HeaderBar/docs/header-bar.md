@@ -20,7 +20,7 @@ The title is the `title` prop or slot; the `right` slot follows, before the sear
 ```vue
 <template>
   <div class="grid max-w-md gap-4">
-    <span class="text-description text-sm">
+    <span class="text-sm text-description">
       This page's header is a WHeaderBar: the search below is placed there, behind a search button on its right.
     </span>
 

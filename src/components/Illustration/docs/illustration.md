@@ -43,7 +43,7 @@ Pictures for states with nothing to show: an empty list, a hidden page, a finish
         {{ item.title }}
       </div>
 
-      <div class="text-description text-sm">
+      <div class="text-sm text-description">
         {{ item.description }}
       </div>
     </div>
@@ -163,7 +163,7 @@ The same drawing in every `semanticType`: the leaves, rings and badge change, th
         class="w-24"
       />
 
-      <span class="text-description text-xs">{{ type }}</span>
+      <span class="text-xs text-description">{{ type }}</span>
     </div>
   </div>
 </template>
@@ -192,7 +192,7 @@ At page size and inside a card, in a `.light` and a `.dark` island.
       v-for="mode in ['light', 'dark']"
       :key="mode"
       :class="mode"
-      class="bg-surface text-accent grid gap-4 rounded-xl p-4"
+      class="grid gap-4 rounded-xl bg-surface p-4 text-accent"
     >
       <div class="flex flex-wrap items-end justify-around gap-2">
         <IllustrationEmptyBed class="w-30" />
@@ -200,7 +200,7 @@ At page size and inside a card, in a `.light` and a `.dark` island.
         <IllustrationHealthyPlant class="w-30" />
       </div>
 
-      <div class="surface-card flex items-end justify-around gap-2 rounded-lg p-2">
+      <div class="flex items-end justify-around gap-2 surface-card rounded-lg p-2">
         <IllustrationEmptyBed class="w-16" />
         <IllustrationGreenhouseLocked class="w-16" />
         <IllustrationHealthyPlant class="w-16" />

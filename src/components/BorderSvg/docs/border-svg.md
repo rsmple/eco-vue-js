@@ -20,7 +20,7 @@ description: WBorderSvg — a border drawn as SVG over a positioned element, for
 ```vue
 <template>
   <div class="flex flex-wrap gap-6">
-    <div class="text-description relative flex h-28 w-48 items-center justify-center text-sm">
+    <div class="relative flex h-28 w-48 items-center justify-center text-sm text-description">
       Dashed
 
       <WBorderSvg
@@ -30,7 +30,7 @@ description: WBorderSvg — a border drawn as SVG over a positioned element, for
       />
     </div>
 
-    <div class="tone-primary text-tone relative flex h-28 w-48 items-center justify-center text-sm">
+    <div class="relative flex h-28 w-48 items-center justify-center text-sm text-tone tone-primary">
       Moving
 
       <WBorderSvg
@@ -49,7 +49,7 @@ description: WBorderSvg — a border drawn as SVG over a positioned element, for
       </WBorderSvg>
     </div>
 
-    <div class="tone-positive surface-fill relative flex h-28 w-48 items-center justify-center rounded-xl text-sm">
+    <div class="relative flex h-28 w-48 items-center justify-center rounded-xl surface-fill text-sm tone-positive">
       Dotted
 
       <WBorderSvg

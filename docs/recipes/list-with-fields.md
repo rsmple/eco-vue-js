@@ -646,11 +646,11 @@ export const meta = {
     :skeleton="skeleton"
     allow-open
   >
-    <span class="tone-data-green flex items-center gap-2">
+    <span class="flex items-center gap-2 tone-data-green">
       <!-- A sparkline of the last six months, scaled to the plant's own range. -->
       <svg
         viewBox="0 0 50 16"
-        class="text-tone h-4 w-12 shrink-0 overflow-visible"
+        class="h-4 w-12 shrink-0 overflow-visible text-tone"
         fill="none"
       >
         <polyline
@@ -667,7 +667,7 @@ export const meta = {
         />
       </svg>
 
-      <span class="text-tone text-xs font-semibold tabular-nums">+{{ gain }} cm</span>
+      <span class="text-xs font-semibold text-tone tabular-nums">+{{ gain }} cm</span>
     </span>
   </WListCardField>
 </template>
@@ -771,7 +771,7 @@ export const meta = {
     allow-open
     :class="{
       'text-description': !item.waterBy,
-      'tone-negative text-tone': item.waterBy && item.waterBy < today,
+      'text-tone tone-negative': item.waterBy && item.waterBy < today,
     }"
   >
     <template #inner>
@@ -1474,14 +1474,14 @@ The expansion gets the row's `item` and the list's full width: care facts, a gro
 <template>
   <div class="grid gap-4 py-2 md:grid-cols-3">
     <!-- Care: what the plant needs, each fact in its own tone. -->
-    <section class="grid content-start gap-3 p-4 rounded-2xl bg-surface-subtle">
+    <section class="grid content-start gap-3 rounded-2xl bg-surface-subtle p-4">
       <WSkeleton
         v-if="skeleton || !item"
         class="w-skeleton-h-20"
       />
 
       <template v-else>
-        <p class="text-description text-sm">
+        <p class="text-sm text-description">
           {{ item.description }}
         </p>
 
@@ -1492,7 +1492,7 @@ The expansion gets the row's `item` and the list's full width: care facts, a gro
             class="flex items-center gap-2"
             :class="fact.tone"
           >
-            <span class="surface-soft text-tone flex size-8 shrink-0 items-center justify-center rounded-full">
+            <span class="flex size-8 shrink-0 items-center justify-center rounded-full surface-soft text-tone">
               <component
                 :is="fact.icon"
                 class="square-4"
@@ -1500,7 +1500,7 @@ The expansion gets the row's `item` and the list's full width: care facts, a gro
             </span>
 
             <span class="grid min-w-0">
-              <span class="text-description truncate text-xs">{{ fact.title }}</span>
+              <span class="truncate text-xs text-description">{{ fact.title }}</span>
               <span class="truncate text-sm font-semibold tabular-nums">{{ fact.value }}</span>
             </span>
           </div>
@@ -1509,12 +1509,12 @@ The expansion gets the row's `item` and the list's full width: care facts, a gro
     </section>
 
     <!-- Growth: the six-month height as a chart, with a tooltip per month. -->
-    <section class="grid content-start gap-1 p-4 rounded-2xl bg-surface-subtle">
+    <section class="grid content-start gap-1 rounded-2xl bg-surface-subtle p-4">
       <h4 class="flex items-baseline justify-between text-sm font-semibold">
         Growth
         <span
           v-if="item && !skeleton"
-          class="tone-data-green text-tone text-xs tabular-nums"
+          class="text-xs text-tone tabular-nums tone-data-green"
         >+{{ item.height - item.growth[0]!.height }} cm in 6 months</span>
       </h4>
 
@@ -1533,10 +1533,10 @@ The expansion gets the row's `item` and the list's full width: care facts, a gro
             y-key="height"
             has-area
             calc-min
-            class="tone-data-green text-tone"
+            class="text-tone tone-data-green"
           >
             <template #tooltip="{d, prev}">
-              <div class="grid text-sm text-start">
+              <div class="grid text-start text-sm">
                 <span class="text-description">{{ dateFormat(new Date(d.date), {year: 'auto'}) }}</span>
                 <span>
                   <span class="font-semibold">{{ d.height }} cm</span> <span
@@ -1552,13 +1552,13 @@ The expansion gets the row's `item` and the list's full width: care facts, a gro
     </section>
 
     <!-- Schedule: a four-week watering calendar and the next tasks. -->
-    <section class="grid content-start gap-4 p-4 rounded-2xl bg-surface-subtle">
+    <section class="grid content-start gap-4 rounded-2xl bg-surface-subtle p-4">
       <div class="grid gap-2">
         <h4 class="flex items-baseline justify-between gap-4 text-sm font-semibold">
           Watering
           <span
             v-if="item && !skeleton"
-            class="text-description text-xs font-normal"
+            class="text-xs font-normal text-description"
           >{{ item.waterings.length }} times in 4 weeks</span>
         </h4>
 
@@ -1570,7 +1570,7 @@ The expansion gets the row's `item` and the list's full width: care facts, a gro
         <!-- One square a day, oldest first, filled on the days it was watered. -->
         <div
           v-else
-          class="tone-data-blue grid grid-cols-7 gap-1"
+          class="grid grid-cols-7 gap-1 tone-data-blue"
         >
           <span
             v-for="day in days"

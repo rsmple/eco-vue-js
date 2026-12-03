@@ -26,7 +26,7 @@ Calendars for picking dates. They have no title or field frame — use a [`WFiel
         :max-date="today"
       />
 
-      <span class="text-description text-sm">
+      <span class="text-sm text-description">
         {{ range ? `${ dateFormat(range.from) } – ${ dateFormat(range.to) }` : 'No range' }}
       </span>
     </div>
@@ -37,7 +37,7 @@ Calendars for picking dates. They have no title or field frame — use a [`WFiel
         :min-date="today"
       />
 
-      <span class="text-description text-sm">
+      <span class="text-sm text-description">
         {{ day ? dateFormat(day) : 'No day' }}
       </span>
     </div>

@@ -18,7 +18,7 @@ Among regular icons (e.g. a menu item), use `IconSpinner` — the same drawing a
   <div class="flex flex-wrap items-center gap-6">
     <WSpinner />
 
-    <WSpinner class="tone-primary square-8 text-tone" />
+    <WSpinner class="square-8 text-tone tone-primary" />
 
     <WButton
       :semantic-type="SemanticType.SECONDARY"
@@ -28,7 +28,7 @@ Among regular icons (e.g. a menu item), use `IconSpinner` — the same drawing a
       Save
     </WButton>
 
-    <span class="text-description flex items-center gap-2 text-sm">
+    <span class="flex items-center gap-2 text-sm text-description">
       <WSpinner class="square-4" />
       Syncing the greenhouse sensors
     </span>

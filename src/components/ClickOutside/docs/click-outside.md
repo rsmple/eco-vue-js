@@ -29,7 +29,7 @@ description: WClickOutside — emits click on a click or right-click anywhere ou
       </button>
     </WClickOutside>
 
-    <span class="text-description text-sm">Clicks outside the card: {{ count }}</span>
+    <span class="text-sm text-description">Clicks outside the card: {{ count }}</span>
   </div>
 </template>
 

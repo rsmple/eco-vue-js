@@ -172,7 +172,7 @@ In the demo, toggling updates the list and the detail at once. Turn on failing r
   <div class="grid gap-6">
     <div class="grid gap-6 md:grid-cols-2">
       <div class="grid content-start gap-1">
-        <span class="text-description text-sm">taskModelApi.paginated</span>
+        <span class="text-sm text-description">taskModelApi.paginated</span>
 
         <button
           v-for="task in queryTasks.data.value?.results"
@@ -192,7 +192,7 @@ In the demo, toggling updates the list and the detail at once. Turn on failing r
       </div>
 
       <div class="grid content-start gap-3">
-        <span class="text-description text-sm">taskModelApi.item</span>
+        <span class="text-sm text-description">taskModelApi.item</span>
 
         <span class="font-semibold">
           <WSkeleton v-if="!queryTask.data.value" />
@@ -219,7 +219,7 @@ In the demo, toggling updates the list and the detail at once. Turn on failing r
 
       <span
         v-if="error"
-        class="tone-negative text-tone text-sm"
+        class="text-sm text-tone tone-negative"
       >
         {{ error }}
       </span>

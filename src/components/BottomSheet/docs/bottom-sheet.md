@@ -47,7 +47,7 @@ The `toggle` slot renders in place and at the sheet's top, with `unclickable` `t
       </template>
     </WBottomSheet>
 
-    <span class="text-description text-sm">Swipe it down, or tap the backdrop, to close it.</span>
+    <span class="text-sm text-description">Swipe it down, or tap the backdrop, to close it.</span>
   </div>
 </template>
 

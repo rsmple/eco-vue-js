@@ -25,8 +25,8 @@ Small SVG charts of values over time, drawn in the current text color — set it
 <template>
   <div class="grid gap-2">
     <div class="flex gap-4 text-sm">
-      <span class="tone-primary text-tone">— Seedlings</span>
-      <span class="tone-positive text-tone">- - Planted out</span>
+      <span class="text-tone tone-primary">— Seedlings</span>
+      <span class="text-tone tone-positive">- - Planted out</span>
     </div>
 
     <WChartLinear
@@ -43,7 +43,7 @@ Small SVG charts of values over time, drawn in the current text color — set it
           y-key="value"
           y-key-min="min"
           y-key-max="max"
-          class="tone-primary text-tone"
+          class="text-tone tone-primary"
         >
           <template #tooltip="{d, prev}">
             <div class="grid text-sm">
@@ -64,7 +64,7 @@ Small SVG charts of values over time, drawn in the current text color — set it
           y-key="value"
           stroke-style="dashed-small"
           has-area
-          class="tone-positive text-tone"
+          class="text-tone tone-positive"
         />
       </template>
     </WChartLinear>
@@ -108,7 +108,7 @@ const plantedOut = Array.from({length: 30}, (_, index) => ({date: +addDay(getSta
     x-key="date"
     y-key="count"
     title="Waterings in the last year"
-    class="tone-primary text-tone-fill"
+    class="text-tone-fill tone-primary"
   >
     <template #tooltip="{d}">
       {{ d.count }} waterings on {{ dateFormat(new Date(d.date)) }}
