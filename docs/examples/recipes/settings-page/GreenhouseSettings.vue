@@ -3,14 +3,14 @@
     <div class="grid gap-2">
       <a
         href="#"
-        class="text-description hover:text-accent flex w-fit items-center gap-1 text-sm"
+        class="flex w-fit items-center gap-1 text-sm text-description hover:text-accent"
         @click.prevent
       >
         <IconBack class="square-4" /> Greenhouses
       </a>
 
       <div class="flex flex-wrap items-center gap-4">
-        <h1 class="text-accent mr-auto text-2xl font-semibold">
+        <h1 class="mr-auto text-2xl font-semibold text-accent">
           North greenhouse
         </h1>
 

@@ -110,7 +110,7 @@
 
           <span
             v-else
-            class="text-description w-option w-option-padding-y flex items-center"
+            class="w-option w-option-padding-y flex items-center text-description"
           >{{ getText('startTyping') }}</span>
         </SelectOption>
 
@@ -119,7 +119,7 @@
           class="px-4.25 py-2 first:pt-4 last:pb-4"
         >
           <div
-            class="w-select-field sm-not:px-3 cursor-default select-none"
+            class="w-select-field cursor-default select-none sm-not:px-3"
           >
             {{ emptyStub ?? getText('noSuggestion') }}
           </div>

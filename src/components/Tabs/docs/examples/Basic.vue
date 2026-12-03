@@ -39,7 +39,7 @@
     </WTabsItem>
   </WTabs>
 
-  <p class="text-description mt-4 text-sm">
+  <p class="mt-4 text-sm text-description">
     Current tab: {{ current }}
   </p>
 </template>

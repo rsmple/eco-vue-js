@@ -7,7 +7,7 @@
   <!-- Each option brings its own tone; a typed one, not created yet, has no option and falls back to the search text. -->
   <div
     v-else
-    class="w-option w-option-has-bg bg-tone-soft text-tone grid max-w-max grid-cols-[auto_1fr_auto] items-center gap-1.5 font-semibold"
+    class="w-option w-option-has-bg grid max-w-max grid-cols-[auto_1fr_auto] items-center gap-1.5 bg-tone-soft font-semibold text-tone"
     :class="option?.tone ?? 'tone-data-gray'"
   >
     <component

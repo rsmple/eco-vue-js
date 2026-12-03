@@ -35,7 +35,7 @@
       <h2
         v-if="options"
         :id="titleId"
-        class="text-accent p-(--w-frame-padding) flex items-center justify-center text-balance text-center text-xl font-semibold"
+        class="flex items-center justify-center p-(--w-frame-padding) text-center text-xl font-semibold text-balance text-accent"
       >
         <OverlayRegion :parts="regions.title" />
       </h2>

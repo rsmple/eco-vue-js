@@ -1,9 +1,9 @@
 <template>
   <button
-    class="text-accent group/toolbar first-not:-ml-px relative pb-1 pt-2"
+    class="group/toolbar relative pt-2 pb-1 text-accent first-not:-ml-px"
     :class="{
       'cursor-not-allowed opacity-50': disabled,
-      'w-ripple w-ripple-hover cursor-pointer': !disabled,
+      'w-ripple cursor-pointer w-ripple-hover': !disabled,
       'before:opacity-10': !disabled && active,
     }"
     :aria-label="label ?? tooltip ?? title"
@@ -11,10 +11,10 @@
     @mouseenter="!disabled && $emit('mouseenter', $event)"
     @mouseleave="!disabled && $emit('mouseleave', $event)"
   >
-    <div class="whitespace-nowrap border-r border-solid border-line px-2 group-last/toolbar:border-r-0">
+    <div class="border-r border-solid border-line px-2 whitespace-nowrap group-last/toolbar:border-r-0">
       <component
         :is="icon"
-        class="square-[1.25em] mt-[-0.25em] inline"
+        class="mt-[-0.25em] inline square-[1.25em]"
       /> {{ title ?? '' }}
     </div>
 

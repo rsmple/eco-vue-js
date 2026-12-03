@@ -47,7 +47,7 @@
         <template v-if="savedThemes.length">
           <div class="my-2 border-t border-line-subtle" />
 
-          <div class="text-xs mb-1 text-description font-semibold px-3">
+          <div class="mb-1 px-3 text-xs font-semibold text-description">
             My themes
           </div>
 
@@ -66,13 +66,13 @@
 
         <div class="my-2 border-t border-line-subtle" />
 
-        <div class="text-xs mb-1 text-description font-semibold px-3">
+        <div class="mb-1 px-3 text-xs font-semibold text-description">
           Layout style
         </div>
 
-        <ThemeLayoutSwitch class="w-button-h-8 w-button-rounded-lg mx-2 mt-1" />
+        <ThemeLayoutSwitch class="mx-2 mt-1 w-button-h-8 w-button-rounded-lg" />
 
-        <div class="text-xs mb-1 mt-3 text-description font-semibold px-3">
+        <div class="mt-3 mb-1 px-3 text-xs font-semibold text-description">
           Overlays
         </div>
 
@@ -82,7 +82,7 @@
           :semantic-type="SemanticType.SECONDARY"
           no-margin
           stretch
-          class="w-button-h-8 w-button-rounded-lg mx-2 mt-1"
+          class="mx-2 mt-1 w-button-h-8 w-button-rounded-lg"
           @update:model-value="setToken('overlay', $event)"
         >
           <template #option="{option}">
@@ -92,7 +92,7 @@
 
         <div class="my-2 border-t border-line-subtle" />
 
-        <div class="text-xs mb-1 text-description font-semibold px-3">
+        <div class="mb-1 px-3 text-xs font-semibold text-description">
           Random theme
         </div>
 
@@ -109,7 +109,7 @@
           :semantic-type="SemanticType.SECONDARY"
           no-margin
           stretch
-          class="w-button-h-8 w-button-rounded-lg mx-2 mt-1"
+          class="mx-2 mt-1 w-button-h-8 w-button-rounded-lg"
           @update:model-value="randomStyle = $event"
         >
           <template #option="{option}">

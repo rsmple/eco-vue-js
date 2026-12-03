@@ -6,7 +6,7 @@
     :aria-disabled="disabled || undefined"
     class="w-select-option relative grid w-full grid-cols-[auto_1fr_1.25em]"
     :class="{
-      'tone-primary bg-tone-soft/30': selectedVisible,
+      'bg-tone-soft/30 tone-primary': selectedVisible,
       'before:opacity-5': !loading && isCursor && !skeleton && !disabled,
       'cursor-progress': loading || skeleton,
       'w-ripple': !loading && !skeleton && !disabled,
@@ -19,7 +19,7 @@
     <slot name="prefix" />
 
     <div
-      class="pr---w-option-padding col-start-2 grid grid-cols-1 items-center"
+      class="col-start-2 grid grid-cols-1 items-center pr---w-option-padding"
       :class="{
         'col-span-2': hideOptionIcon,
       }"
@@ -35,7 +35,7 @@
     >
       <div
         v-if="!hideOptionIcon && (selectedVisible || loading)"
-        class="tone-primary text-tone square-[1.25em] col-start-3 flex items-center justify-self-end"
+        class="col-start-3 flex square-[1.25em] items-center justify-self-end text-tone tone-primary"
       >
         <IconCheck
           v-if="selectedVisible && !loading"

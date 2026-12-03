@@ -3,7 +3,7 @@
     :model-value="item.role"
     :skeleton="skeleton"
     allow-open
-    class="text-description card:text-xs card:mt-2"
+    class="text-description card:mt-2 card:text-xs"
   />
 </template>
 

@@ -2,7 +2,7 @@
   <div>
     <div
       v-if="title"
-      class="text-accent mb-2 text-xs font-semibold"
+      class="mb-2 text-xs font-semibold text-accent"
     >
       <template v-if="!skeleton">
         {{ title }}
@@ -14,23 +14,23 @@
     <button
       v-if="!skeleton && modelValue"
       class="
-      w-ripple w-ripple-hover text-black-default w-ripple-opacity-20 dark:w-ripple-opacity-30 group/image-button relative isolate h-28
-      w-40 cursor-pointer overflow-hidden rounded-lg border border-solid
-      border-line-raised bg-cover bg-center outline-none
+      group/image-button w-ripple relative isolate h-28 w-40 cursor-pointer overflow-hidden rounded-lg
+      border border-solid border-line-raised bg-cover bg-center text-black-default
+      w-ripple-hover outline-none w-ripple-opacity-20 dark:w-ripple-opacity-30
     "
       :style="{backgroundImage: `url(${modelValue})`}"
       :aria-label="getText('viewImage')"
       @click="openModal"
     >
       <div class="opacity-0 transition-opacity group-hover/image-button:opacity-100">
-        <div class="text-default font-roboto relative z-10 font-extrabold tracking-widest">
+        <div class="relative z-10 font-roboto font-extrabold tracking-widest text-default">
           VIEW
         </div>
 
         <div
           class="
-          text-default bg-black-default/50 absolute bottom-0 mt-1 w-full overflow-hidden
-          text-ellipsis px-1 text-start text-xs [-webkit-box-orient:vertical] [-webkit-line-clamp:2] [display:-webkit-box]
+          absolute bottom-0 mt-1 [display:-webkit-box] w-full overflow-hidden bg-black-default/50
+          px-1 text-start text-xs text-ellipsis text-default [-webkit-box-orient:vertical] [-webkit-line-clamp:2]
         "
         >
           {{ modelValue.substring(modelValue.lastIndexOf('/') + 1) }}
@@ -40,7 +40,7 @@
 
     <WSkeleton
       v-else
-      class="w-skeleton-w-40 w-skeleton-h-28 w-skeleton-rounded-lg"
+      class="w-skeleton-h-28 w-skeleton-rounded-lg w-skeleton-w-40"
     />
   </div>
 </template>

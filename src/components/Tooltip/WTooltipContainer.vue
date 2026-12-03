@@ -14,7 +14,7 @@
       :top="tooltipMeta.top"
       :bottom="tooltipMeta.bottom"
       emit-update
-      class="isolate z-10000 pointer-events-none"
+      class="pointer-events-none isolate z-10000"
       inner-class="w-tooltip-dropdown w-max"
       @update:rect="close"
     >

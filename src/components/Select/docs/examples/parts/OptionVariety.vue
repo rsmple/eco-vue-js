@@ -16,10 +16,10 @@
   <!-- In the field: the name with a crop tag, and the unselect button inside it. -->
   <div
     v-else-if="model"
-    class="w-option w-option-has-bg bg-tone-soft text-tone grid max-w-max grid-cols-[auto_1fr_auto] items-center gap-1.5"
+    class="w-option w-option-has-bg grid max-w-max grid-cols-[auto_1fr_auto] items-center gap-1.5 bg-tone-soft text-tone"
     :class="option ? cropToneMap[option.crop] : 'tone-data-gray'"
   >
-    <span class="bg-tone-fill size-2 rounded-full" />
+    <span class="size-2 rounded-full bg-tone-fill" />
     <span class="truncate font-semibold">{{ option?.name ?? search }}</span>
 
     <slot />
@@ -30,23 +30,23 @@
     class="grid max-w-full gap-1 py-1"
   >
     <div class="flex min-w-0 items-center gap-2">
-      <span class="text-accent truncate font-semibold">{{ option.name }}</span>
+      <span class="truncate font-semibold text-accent">{{ option.name }}</span>
 
       <span
-        class="bg-tone-soft text-tone shrink-0 rounded-full px-2 text-xs font-semibold"
+        class="shrink-0 rounded-full bg-tone-soft px-2 text-xs font-semibold text-tone"
         :class="cropToneMap[option.crop]"
       >{{ option.crop }}</span>
 
       <span
         v-if="option.heirloom"
-        class="tone-data-amber text-tone ml-auto flex shrink-0 items-center gap-1 text-xs font-semibold"
+        class="ml-auto flex shrink-0 items-center gap-1 text-xs font-semibold text-tone tone-data-amber"
       >
         <IconStar class="square-[1.25em]" />
         Heirloom
       </span>
     </div>
 
-    <div class="text-description text-xs">
+    <div class="text-xs text-description">
       Germinates in {{ option.germination[0] }}–{{ option.germination[1] }} days · first harvest at {{ option.harvest }} days
     </div>
 
@@ -73,7 +73,7 @@
       <span
         v-for="(month, monthIndex) in MONTHS"
         :key="monthIndex"
-        class="flex h-4 items-center justify-center rounded-sm text-3xs font-semibold px-2"
+        class="flex h-4 items-center justify-center rounded-sm px-2 text-3xs font-semibold"
         :class="monthClass(monthIndex)"
       >
         {{ month }}

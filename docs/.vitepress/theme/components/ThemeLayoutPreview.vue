@@ -10,14 +10,14 @@
       </div>
 
       <div
-        class="surface-root border-line-subtle grid content-start gap-3 overflow-hidden rounded-xl border border-solid bg-(--w-canvas) bg-(image:--w-canvas-image) p-(--w-chrome-gap) [--inner-margin:0.75rem]"
+        class="grid content-start gap-3 overflow-hidden surface-root rounded-xl border border-solid border-line-subtle bg-(--w-canvas) bg-(image:--w-canvas-image) p-(--w-chrome-gap) [--inner-margin:0.75rem]"
         :style="getLayoutStyle(layout.id)"
       >
-        <div class="bg-chrome text-accent shadow-(--w-chrome-shadow) flex h-9 items-center rounded-(--w-chrome-rounded) border-(length:--w-chrome-border) border-solid border-line-subtle px-3 text-sm font-semibold backdrop-(--w-chrome-backdrop)">
+        <div class="backdrop-(--w-chrome-backdrop) flex h-9 items-center rounded-(--w-chrome-rounded) border-(length:--w-chrome-border) border-solid border-line-subtle bg-chrome px-3 text-sm font-semibold text-accent shadow-(--w-chrome-shadow)">
           Greenhouse
         </div>
 
-        <div class="text-accent text-base font-semibold">
+        <div class="text-base font-semibold text-accent">
           Beds
         </div>
 
@@ -25,10 +25,10 @@
           <div
             v-for="stat in STATS"
             :key="stat.title"
-            class="surface-card grid gap-0.5"
+            class="grid gap-0.5 surface-card"
           >
-            <span class="text-description text-xs">{{ stat.title }}</span>
-            <span class="text-accent text-lg font-semibold">{{ stat.value }}</span>
+            <span class="text-xs text-description">{{ stat.title }}</span>
+            <span class="text-lg font-semibold text-accent">{{ stat.value }}</span>
           </div>
         </div>
 
@@ -44,7 +44,7 @@
         </div>
       </div>
 
-      <div class="text-description text-xs">
+      <div class="text-xs text-description">
         {{ layout.look }}
       </div>
     </div>

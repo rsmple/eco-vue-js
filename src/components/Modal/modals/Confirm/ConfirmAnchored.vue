@@ -21,7 +21,7 @@
   >
     <h2
       :id="titleId"
-      class="text-accent font-semibold"
+      class="font-semibold text-accent"
       :class="isSheet ? 'pb-2 text-center text-lg' : 'mb-1 text-base'"
     >
       <template v-if="typeof title === 'string'">

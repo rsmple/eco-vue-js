@@ -34,7 +34,7 @@
       [semanticTypeButtonBackgroundMap[semanticType] ?? semanticTypeBackgroundMap[semanticType]]: !outline,
       'before:text-tone-fill': outline,
       [semanticTypeBorderMap[semanticType]]: true,
-      'w-ripple cursor-pointer w-ripple-hover before:text-black-default w-ripple-opacity-15': !loading && !isDisabled,
+      'w-ripple cursor-pointer w-ripple-hover w-ripple-opacity-15 before:text-black-default': !loading && !isDisabled,
       'cursor-progress': loading,
       'cursor-not-allowed opacity-70': isDisabled,
       'last-not:rounded-r-none last-not:border-r-0 last-not:before:rounded-r-none first-not:rounded-l-none first-not:border-l-0 first-not:before:rounded-l-none': join

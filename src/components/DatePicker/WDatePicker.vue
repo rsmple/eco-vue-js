@@ -17,7 +17,7 @@
     </div>
 
     <div 
-      class="bg-surface overflow-hidden rounded-xl border border-solid border-line py-3"
+      class="overflow-hidden rounded-xl border border-solid border-line bg-surface py-3"
       :style="{'--direction-factor': isDirect ? '1' : '-1'}"
     >
       <div class="grid grid-cols-2 gap-5 px-3 pb-4">
@@ -40,8 +40,8 @@
 
       <div class="relative">
         <Transition
-          enter-active-class="motion-safe:transition-transform motion-safe:duration-250 w-full"
-          leave-active-class="motion-safe:transition-transform motion-safe:duration-250 w-full absolute top-0"
+          enter-active-class="w-full motion-safe:transition-transform motion-safe:duration-250"
+          leave-active-class="absolute top-0 w-full motion-safe:transition-transform motion-safe:duration-250"
           enter-from-class="translate-x-[calc(100%*var(--direction-factor))]"
           leave-to-class="translate-x-[calc(100%*var(--direction-factor)*-1)]"
         >

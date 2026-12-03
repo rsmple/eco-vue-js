@@ -1,10 +1,10 @@
 <template>
   <div
-    class="height-9 w-ripple-trigger relative my-px flex flex-1 select-none items-center justify-center"
+    class="relative my-px flex height-9 flex-1 items-center justify-center w-ripple-trigger select-none"
     :class="{
       'text-accent': !isSelected && !isOutOfMonth,
       'text-description': !isSelected && isOutOfMonth,
-      'text-surface selected': isSelected,
+      'selected text-surface': isSelected,
       'cursor-not-allowed': isDisabled,
       'cursor-pointer': !isDisabled && !readonly,
       'hover-enabled': isHoverEnabled,
@@ -16,8 +16,8 @@
       v-show="isBetweenRange || (isFrom || isTo && !(isFrom && isTo)) || isDisabled"
       class="absolute h-9 opacity-50"
       :class="{
-        'tone-primary border-tone-line border-y border-solid': isHoverEnabled && !isDisabled,
-        'tone-primary bg-tone-fill': !isHoverEnabled && !isDisabled,
+        'border-y border-solid border-tone-line tone-primary': isHoverEnabled && !isDisabled,
+        'bg-tone-fill tone-primary': !isHoverEnabled && !isDisabled,
         'bg-surface-inset': isDisabled,
         'w-full': isBetweenRange || isDisabled,
         'left-1/2 w-1/2': isFrom && !isTo,
@@ -26,12 +26,12 @@
     />
 
     <div
-      class="square-9 relative flex items-center justify-center rounded-full"
+      class="relative flex square-9 items-center justify-center rounded-full"
       :class="{
         'w-ripple w-ripple-hover': !isDisabled && !readonly,
         'opacity-50': isDisabled,
-        'tone-primary bg-tone-fill font-semibold text-tone-on': isSelected,
-        'tone-negative bg-tone-fill font-semibold text-tone-on': !isSelected && isToday,
+        'bg-tone-fill font-semibold text-tone-on tone-primary': isSelected,
+        'bg-tone-fill font-semibold text-tone-on tone-negative': !isSelected && isToday,
       }"
     >
       <div class="font-normal">

@@ -19,7 +19,7 @@
           >
             <component
               :is="lightDisplay[option].icon"
-              class="text-tone square-4.5 shrink-0"
+              class="square-4.5 shrink-0 text-tone"
             />
             {{ lightDisplay[option].name }}
           </span>

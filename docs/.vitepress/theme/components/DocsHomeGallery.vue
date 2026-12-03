@@ -1,7 +1,7 @@
 <template>
-  <section class="sm:px-[calc(var(--inner-margin)-var(--w-page-bleed,0px))] pb-20 sm:pb-28">
+  <section class="pb-20 sm:px-[calc(var(--inner-margin)-var(--w-page-bleed,0px))] sm:pb-28">
     <div class="sm-not:px-(--inner-margin)">
-      <p class="text-accent text-sm font-semibold tracking-[0.2em] uppercase">
+      <p class="text-sm font-semibold tracking-[0.2em] text-accent uppercase">
         Try them
       </p>
 
@@ -14,7 +14,7 @@
       <DocsHomeTile
         title="Tabs"
         link="/components/tabs"
-        class="lg:col-span-2 overflow-clip"
+        class="overflow-clip lg:col-span-2"
       >
         <WTabs>
           <WTabsItem
@@ -24,11 +24,11 @@
           >
             <div class="grid gap-4 py-3">
               <div class="flex items-center gap-3">
-                <span class="tone-positive bg-tone/15 text-tone-fill flex size-12 shrink-0 items-center justify-center rounded-xl"><IconMonstera class="square-8" /></span>
+                <span class="flex size-12 shrink-0 items-center justify-center rounded-xl bg-tone/15 text-tone-fill tone-positive"><IconMonstera class="square-8" /></span>
 
                 <div class="grid min-w-0 flex-1">
                   <span class="truncate font-semibold">Monstera deliciosa</span>
-                  <span class="text-description truncate text-sm">Swiss cheese plant · Araceae</span>
+                  <span class="truncate text-sm text-description">Swiss cheese plant · Araceae</span>
                 </div>
 
                 <div class="hidden flex-wrap justify-end gap-1.5 sm:flex">
@@ -48,15 +48,15 @@
                 <div
                   v-for="stat in PLANT_STATS"
                   :key="stat.title"
-                  class="bg-tone-fill/20 dark:bg-tone-fill/10 grid gap-1 rounded-xl p-4"
+                  class="grid gap-1 rounded-xl bg-tone-fill/20 p-4 dark:bg-tone-fill/10"
                   :class="stat.tone"
                 >
                   <component
                     :is="stat.icon"
                     class="square-[1.25em] text-tone-line"
                   />
-                  <span class="text-tone text-sm font-semibold">{{ stat.value }}</span>
-                  <span class="text-description text-xs">{{ stat.title }}</span>
+                  <span class="text-sm font-semibold text-tone">{{ stat.value }}</span>
+                  <span class="text-xs text-description">{{ stat.title }}</span>
                 </div>
               </div>
             </div>
@@ -77,12 +77,12 @@
                 >
                   <div class="flex justify-between text-sm">
                     <span>{{ level.title }}</span>
-                    <span class="text-tone font-semibold tabular-nums">{{ level.value }}%</span>
+                    <span class="font-semibold text-tone tabular-nums">{{ level.value }}%</span>
                   </div>
 
-                  <div class="bg-surface-muted h-2 overflow-hidden rounded-full">
+                  <div class="h-2 overflow-hidden rounded-full bg-surface-muted">
                     <div
-                      class="bg-tone-fill h-full rounded-full"
+                      class="h-full rounded-full bg-tone-fill"
                       :style="{width: `${ level.value }%`}"
                     />
                   </div>
@@ -90,7 +90,7 @@
               </div>
 
               <div class="grid content-start gap-2">
-                <span class="text-description text-sm">This week</span>
+                <span class="text-sm text-description">This week</span>
 
                 <div class="grid grid-cols-7 gap-1.5">
                   <div
@@ -98,7 +98,7 @@
                     :key="item.day"
                     class="grid justify-items-center gap-1"
                   >
-                    <span class="text-description text-xs">{{ item.day }}</span>
+                    <span class="text-xs text-description">{{ item.day }}</span>
 
                     <span
                       class="flex aspect-square w-full items-center justify-center rounded-lg text-sm"
@@ -118,7 +118,7 @@
                     class="flex items-center gap-1.5"
                     :class="task.tone"
                   >
-                    <span class="bg-tone-fill size-2 rounded-full" />
+                    <span class="size-2 rounded-full bg-tone-fill" />
                     {{ task.title }}
                   </span>
                 </div>
@@ -140,18 +140,18 @@
                 :class="entry.tone"
               >
                 <div class="flex flex-col items-center">
-                  <span class="bg-tone-fill ring-tone/20 mt-1.5 size-2.5 rounded-full ring-4" />
+                  <span class="mt-1.5 size-2.5 rounded-full bg-tone-fill ring-4 ring-tone/20" />
 
                   <span
                     v-if="index < JOURNAL.length - 1"
-                    class="bg-line-subtle w-px flex-1"
+                    class="w-px flex-1 bg-line-subtle"
                   />
                 </div>
 
                 <div class="grid pb-3 text-sm">
                   <div class="flex justify-between gap-2">
-                    <span class="text-tone font-semibold">{{ entry.title }}</span>
-                    <span class="text-description shrink-0 text-xs">{{ entry.when }}</span>
+                    <span class="font-semibold text-tone">{{ entry.title }}</span>
+                    <span class="shrink-0 text-xs text-description">{{ entry.when }}</span>
                   </div>
 
                   <span class="text-description">{{ entry.text }}</span>
@@ -172,7 +172,7 @@
           :min-date="TODAY"
         />
 
-        <span class="text-description text-sm">
+        <span class="text-sm text-description">
           {{ vacation ? `Plant-sitter needed ${ dateFormat(vacation.from, {year: 'auto'}) } – ${ dateFormat(vacation.to, {year: 'auto'}) }` : 'Pick your vacation dates' }}
         </span>
       </DocsHomeTile>
@@ -258,7 +258,7 @@
             x-key="date"
             y-key="count"
             title="Waterings in the last year"
-            class="tone-primary text-tone-fill"
+            class="text-tone-fill tone-primary"
           >
             <template #tooltip="{d}">
               {{ d.count }} waterings on {{ dateFormat(new Date(d.date), {year: 'auto'}) }}
@@ -345,19 +345,19 @@
           </WButton>
         </div>
 
-        <span class="text-description text-sm">
+        <span class="text-sm text-description">
           Ones that need action stay until closed and count on the bell in the header, where the history is kept.
         </span>
 
         <div class="flex items-center gap-3">
-          <div class="border-line-subtle bg-surface grid aspect-16/10 w-24 shrink-0 grid-cols-3 grid-rows-[1fr_auto] gap-1.5 rounded-md border p-1.5">
+          <div class="grid aspect-16/10 w-24 shrink-0 grid-cols-3 grid-rows-[1fr_auto] gap-1.5 rounded-md border border-line-subtle bg-surface p-1.5">
             <button
               v-for="option in NOTIFY_POSITIONS"
               :key="option.value"
-              class="tone-primary h-2.5 cursor-pointer rounded-sm border"
+              class="h-2.5 cursor-pointer rounded-sm border tone-primary"
               :class="[
                 option.class,
-                notifyPosition === option.value ? 'bg-tone-fill border-tone-fill' : 'border-line-subtle bg-surface-raised hover:border-tone-line',
+                notifyPosition === option.value ? 'border-tone-fill bg-tone-fill' : 'border-line-subtle bg-surface-raised hover:border-tone-line',
               ]"
               :aria-label="option.label"
               :aria-pressed="notifyPosition === option.value"
@@ -365,7 +365,7 @@
             />
           </div>
 
-          <span class="text-description text-sm">Click a spot to move the toasts.</span>
+          <span class="text-sm text-description">Click a spot to move the toasts.</span>
         </div>
       </DocsHomeTile>
 
@@ -383,14 +383,14 @@
             @click="visibleSeries[series.key] = !visibleSeries[series.key]"
           >
             <span
-              class="border-tone w-4 border-t-2"
+              class="w-4 border-t-2 border-tone"
               :class="{'border-dashed': series.key === 'humidity'}"
             />
             {{ series.title }}
           </button>
         </div>
 
-        <div class="h-50 -mt-4">
+        <div class="-mt-4 h-50">
           <ClientOnly>
             <WChartLinear
               :x-domain="[+addDay(TODAY, -29), +TODAY]"
@@ -407,7 +407,7 @@
                   y-key="value"
                   stroke-style="dashed-small"
                   has-area
-                  class="tone-positive text-tone"
+                  class="text-tone tone-positive"
                 />
 
                 <WChartLine
@@ -418,11 +418,11 @@
                   y-key="value"
                   y-key-min="min"
                   y-key-max="max"
-                  class="tone-info text-tone"
+                  class="text-tone tone-info"
                 >
                   <template #tooltip="{d, index}">
-                    <div class="grid text-sm text-start">
-                      <span class="text-description text-xs">{{ dateFormat(new Date(d.date), {year: 'auto'}) }}</span>
+                    <div class="grid text-start text-sm">
+                      <span class="text-xs text-description">{{ dateFormat(new Date(d.date), {year: 'auto'}) }}</span>
                       <span class="font-semibold">{{ d.value }}% soil moisture <span class="text-description">±{{ d.max - d.value }}%</span></span>
                       <span class="font-semibold">{{ HUMIDITY_TREND[index!].value }}% air humidity</span>
                     </div>
@@ -488,12 +488,12 @@
         <div class="flex items-center gap-3">
           <WSkeleton
             v-if="isLoading"
-            class="w-skeleton-w-10 w-skeleton-h-10 w-skeleton-rounded-full shrink-0"
+            class="shrink-0 w-skeleton-h-10 w-skeleton-rounded-full w-skeleton-w-10"
           />
 
           <div
             v-else
-            class="tone-positive bg-tone/15 flex size-10 shrink-0 items-center justify-center rounded-full text-xl"
+            class="flex size-10 shrink-0 items-center justify-center rounded-full bg-tone/15 text-xl tone-positive"
           >
             🌵
           </div>
@@ -510,7 +510,7 @@
 
             <span
               v-else
-              class="text-description truncate"
+              class="truncate text-description"
             >Echinocactus grusonii · water monthly</span>
           </div>
         </div>
@@ -528,21 +528,21 @@
           <template #default="{item, index, container, initDrag}">
             <div
               v-bind="container"
-              class="bg-surface border-line-subtle mb-2 flex items-center gap-3 rounded-xl border p-2.5 text-sm"
+              class="mb-2 flex items-center gap-3 rounded-xl border border-line-subtle bg-surface p-2.5 text-sm"
             >
               <IconDrag
-                class="text-description square-5 cursor-grab"
+                class="square-5 cursor-grab text-description"
                 @mousedown="initDrag"
               />
 
-              <span class="text-description w-3 tabular-nums">{{ index + 1 }}</span>
+              <span class="w-3 text-description tabular-nums">{{ index + 1 }}</span>
 
               <span>{{ item }}</span>
             </div>
           </template>
         </WDragContainer>
 
-        <span class="text-description text-sm">Drag by the handle to change the planting order.</span>
+        <span class="text-sm text-description">Drag by the handle to change the planting order.</span>
       </DocsHomeTile>
 
       <DocsHomeTile
@@ -580,7 +580,7 @@
         link="/components/expansion"
         class="lg:row-span-2"
       >
-        <div class="border-line-subtle rounded-xl border [--inner-margin:1rem]">
+        <div class="rounded-xl border border-line-subtle [--inner-margin:1rem]">
           <WExpansionItem
             v-for="(item, index) in FAQ"
             :key="item.title"
@@ -589,7 +589,7 @@
             :has-flag="item.flag"
             @toggle="openFaq = openFaq === index ? null : index"
           >
-            <p class="text-description px-4 pb-4 text-sm">
+            <p class="px-4 pb-4 text-sm text-description">
               {{ item.text }}
             </p>
           </WExpansionItem>
@@ -624,7 +624,7 @@
           </WButton>
         </div>
 
-        <span class="text-description w-40 truncate text-sm">
+        <span class="w-40 truncate text-sm text-description">
           Monstera deliciosa 'Thai Constellation'
           <WTooltip
             text="Monstera deliciosa 'Thai Constellation'"
@@ -651,7 +651,7 @@
               class="w-option flex items-center gap-2"
               :class="option?.tone"
             >
-              <IconPlant class="text-tone square-[1.25em] shrink-0" />
+              <IconPlant class="square-[1.25em] shrink-0 text-tone" />
               <span class="truncate">{{ option?.name }} <span class="text-description italic">{{ option?.species }}</span></span>
             </div>
           </template>
@@ -672,17 +672,17 @@
                 compact
               />
             </div>
-            <span class="text-description text-sm">seeds sown</span>
+            <span class="text-sm text-description">seeds sown</span>
           </div>
 
           <div class="grid">
             <WNumberFormatter
               :model-value="0.4375"
               tag="span"
-              class="tone-positive text-tone text-2xl font-bold tabular-nums"
+              class="text-2xl font-bold text-tone tabular-nums tone-positive"
               percent
             />
-            <span class="text-description text-sm">sprouted</span>
+            <span class="text-sm text-description">sprouted</span>
           </div>
         </div>
       </DocsHomeTile>
@@ -797,7 +797,7 @@
           multiple
         />
 
-        <span class="text-description -mt-6 text-sm">
+        <span class="-mt-6 text-sm text-description">
           Photos of the leaves and roots — drop several at once or browse for them. Each picked file shows as a card you can remove before saving.
         </span>
       </DocsHomeTile>

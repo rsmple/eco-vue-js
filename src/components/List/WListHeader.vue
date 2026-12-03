@@ -7,8 +7,8 @@
       class="grid h-(--w-list-header-height,2rem)"
       :style="{gridTemplateColumns: `var(--w-list-left,auto) ${ columns } var(--w-list-right,auto)`}"
     >
-      <div class="left---left-inner bg-surface sticky z-1">
-        <div class="w-list-mask bg-surface w---left-inner absolute right-full top-0 -z-1 h-full" />
+      <div class="sticky left---left-inner z-1 bg-surface">
+        <div class="w-list-mask absolute top-0 right-full -z-1 h-full w---left-inner bg-surface" />
 
         <div
           class="h-full rounded-l-(--w-list-header-rounded,0.75rem) border-y border-l border-solid border-line bg-(--w-list-header-bg,inherit)"
@@ -37,8 +37,8 @@
         <slot />
       </div>
 
-      <div class="right---right-inner bg-surface sticky z-1">
-        <div class="w-list-mask bg-surface w---right-inner absolute left-full top-0 -z-1 h-full" />
+      <div class="sticky right---right-inner z-1 bg-surface">
+        <div class="w-list-mask absolute top-0 left-full -z-1 h-full w---right-inner bg-surface" />
 
         <div
           class="h-full rounded-r-(--w-list-header-rounded,0.75rem) border-y border-r border-solid border-line bg-(--w-list-header-bg,inherit)"

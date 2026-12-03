@@ -1,10 +1,10 @@
 <template>
   <div>
-    <div class="text-accent mb-2 flex text-xs font-semibold">
+    <div class="mb-2 flex text-xs font-semibold text-accent">
       <div
         v-for="(title, index) in weekDayTitles"
         :key="index"
-        class="height-9 flex flex-1 items-center justify-center"
+        class="flex height-9 flex-1 items-center justify-center"
       >
         <div>
           {{ title.toLocaleUpperCase() }}

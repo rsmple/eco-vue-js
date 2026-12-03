@@ -2,11 +2,11 @@
   <component
     :is="disabled || loading ? 'div' : to ? WRouterLink : href ? 'a' : 'button'"
     v-bind="disabled || loading ? undefined : to ? {to, replace, target, rel} : href ? {href, download, target, rel} : undefined"
-    class="w-ripple-trigger relative block w-full select-none items-center justify-start px-2 text-start outline-none first:pt-2 last:pb-2"
+    class="relative block w-full items-center justify-start px-2 text-start w-ripple-trigger outline-none select-none first:pt-2 last:pb-2"
     :class="{
       [semanticTypeTextMap[semanticType]]: toned && !disabled,
       'tone-primary': !toned,
-      'hover:text-tone cursor-pointer': !disabled && !loading,
+      'cursor-pointer hover:text-tone': !disabled && !loading,
       'cursor-not-allowed opacity-50': disabled,
       'text-tone': active && !disabled,
       'text-accent': (!active && !toned) || disabled,

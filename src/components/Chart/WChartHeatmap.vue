@@ -1,12 +1,12 @@
 <template>
   <WSkeleton
     v-if="isSkeleton"
-    class="w-skeleton-w-full w-skeleton-h-full w-skeleton-rounded-2xl"
+    class="w-skeleton-h-full w-skeleton-rounded-2xl w-skeleton-w-full"
   />
 
   <div v-else>
     <div class="grid h-(--w-chart-heatmap-size,1rem) grid-cols-[1fr_auto] items-center gap-2">
-      <div class="text-accent sm-not:text-2xs text-xs font-semibold">
+      <div class="text-xs font-semibold text-accent sm-not:text-2xs">
         {{ title }}
       </div>
 
@@ -27,9 +27,9 @@
     <div class="relative isolate grid justify-end">
       <div
         class="
-          from-(--w-chart-heatmap-bg,var(--w-surface))
-          via-(--w-chart-heatmap-bg,var(--w-surface))
-          text-2xs text-description absolute inset-y-0 left-0 z-1 flex w-5 flex-col bg-linear-to-r to-transparent pt-4
+          absolute
+          inset-y-0
+          left-0 z-1 flex w-5 flex-col bg-linear-to-r from-(--w-chart-heatmap-bg,var(--w-surface)) via-(--w-chart-heatmap-bg,var(--w-surface)) to-transparent pt-4 text-2xs text-description
         "
       >
         <div
@@ -51,7 +51,7 @@
             :key="wi"
             class="flex flex-col"
           >
-            <div class="text-2xs text-description flex h-4 w-0 items-end whitespace-nowrap">
+            <div class="flex h-4 w-0 items-end text-2xs whitespace-nowrap text-description">
               {{ week.month ? monthShortFormatter.format(week.month) : '' }}
             </div>
 

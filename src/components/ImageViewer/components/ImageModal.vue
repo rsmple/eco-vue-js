@@ -2,7 +2,7 @@
   <div class="relative flex flex-col items-center">
     <div class="relative">
       <button
-        class="w-ripple w-ripple-hover absolute -top-14 right-3 rounded-full p-3 outline-none sm:-right-14"
+        class="w-ripple absolute -top-14 right-3 rounded-full p-3 w-ripple-hover outline-none sm:-right-14"
         :aria-label="getText('closeImageViewer')"
         @click="$emit('close:modal')"
       >

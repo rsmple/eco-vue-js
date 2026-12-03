@@ -7,7 +7,7 @@
   <!-- A filled pill in the field; the menu puts the icon in a soft circle and adds what the state looks like. -->
   <div
     v-else-if="model"
-    class="w-option w-option-has-bg surface-fill grid max-w-max grid-cols-[auto_1fr_auto] items-center gap-1.5 font-semibold"
+    class="w-option w-option-has-bg grid max-w-max grid-cols-[auto_1fr_auto] items-center gap-1.5 surface-fill font-semibold"
     :class="option.tone"
   >
     <component
@@ -24,14 +24,14 @@
     class="w-option grid w-full grid-cols-[auto_1fr] items-center gap-x-2.5 py-1"
     :class="option.tone"
   >
-    <span class="surface-soft text-tone row-span-2 flex size-8 items-center justify-center rounded-full">
+    <span class="row-span-2 flex size-8 items-center justify-center rounded-full surface-soft text-tone">
       <component
         :is="option.icon"
         class="square-4.5"
       />
     </span>
-    <span class="text-tone font-semibold">{{ option.name }}</span>
-    <span class="text-description text-xs">{{ option.description }}</span>
+    <span class="font-semibold text-tone">{{ option.name }}</span>
+    <span class="text-xs text-description">{{ option.description }}</span>
   </div>
 </template>
 

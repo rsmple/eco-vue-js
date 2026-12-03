@@ -1,11 +1,11 @@
 <template>
   <IconNegativeInfo
     v-if="hasError"
-    class="tone-negative text-tone"
+    class="text-tone tone-negative"
   />
   <IconCheckCircle
     v-else-if="hasValue"
-    class="tone-positive text-tone"
+    class="text-tone tone-positive"
   />
   <IconSlash
     v-else

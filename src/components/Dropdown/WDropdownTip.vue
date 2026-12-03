@@ -3,10 +3,10 @@
     :viewBox="left || right ? '0 0 8 16' : '0 0 16 8'"
     class="pointer-events-auto z-10"
     :class="{
-      'width-4 order-2 -mt-px mb-1': top,
-      'width-2 order-2 -ml-px mr-1': left,
-      'width-2 -mr-px ml-1': right,
-      'width-4 -mb-px mt-1': !top && !left && !right,
+      'order-2 -mt-px mb-1 width-4': top,
+      'order-2 mr-1 -ml-px width-2': left,
+      '-mr-px ml-1 width-2': right,
+      'mt-1 -mb-px width-4': !top && !left && !right,
     }"
     @mouseover="$emit('mouseover', $event)"
     @mouseleave="$emit('mouseleave', $event)"

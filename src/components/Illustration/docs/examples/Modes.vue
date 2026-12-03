@@ -4,7 +4,7 @@
       v-for="mode in ['light', 'dark']"
       :key="mode"
       :class="mode"
-      class="bg-surface text-accent grid gap-4 rounded-xl p-4"
+      class="grid gap-4 rounded-xl bg-surface p-4 text-accent"
     >
       <div class="flex flex-wrap items-end justify-around gap-2">
         <IllustrationEmptyBed class="w-30" />
@@ -12,7 +12,7 @@
         <IllustrationHealthyPlant class="w-30" />
       </div>
 
-      <div class="surface-card flex items-end justify-around gap-2 rounded-lg p-2">
+      <div class="flex items-end justify-around gap-2 surface-card rounded-lg p-2">
         <IllustrationEmptyBed class="w-16" />
         <IllustrationGreenhouseLocked class="w-16" />
         <IllustrationHealthyPlant class="w-16" />

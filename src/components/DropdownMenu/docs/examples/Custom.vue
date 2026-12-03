@@ -15,7 +15,7 @@
 
     <template #content>
       <WClickOutside
-        class="surface-raised my-2 grid w-64 gap-1 rounded-xl p-3 shadow-md border border-line-raised"
+        class="my-2 grid w-64 gap-1 rounded-xl border border-line-raised surface-raised p-3 shadow-md"
         @click="isOpen = false"
       >
         <WCheckbox

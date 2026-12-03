@@ -6,10 +6,10 @@
 
   <button
     v-else
-    class="w-ripple w-ripple-hover rounded p-[0.125em]"
+    class="w-ripple rounded p-[0.125em] w-ripple-hover"
     :class="{
       'text-description opacity-0 group-hover/field:opacity-100': $route.query[filterField] !== encodedQueryParam,
-      'tone-primary surface-fill': $route.query[filterField] === encodedQueryParam,
+      'surface-fill tone-primary': $route.query[filterField] === encodedQueryParam,
     }"
     :aria-pressed="$route.query[filterField] === encodedQueryParam"
     :aria-label="getText('toggleFilter')"

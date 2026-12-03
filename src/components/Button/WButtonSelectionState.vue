@@ -1,11 +1,11 @@
 <template>
-  <div class="sm-not:gap-1 h---w-input-height grid grid-cols-[1fr_auto] gap-3">
-    <div class="sm-not:text-xs text-description self-center truncate whitespace-nowrap font-normal">
+  <div class="grid h---w-input-height grid-cols-[1fr_auto] gap-3 sm-not:gap-1">
+    <div class="self-center truncate font-normal whitespace-nowrap text-description sm-not:text-xs">
       <slot />
     </div>
 
     <button
-      class="text-description w-ripple w-ripple-hover sm-not:px---inner-margin relative flex cursor-pointer select-none items-center justify-self-end px-(--w-list-padding,1rem)"
+      class="w-ripple relative flex cursor-pointer items-center justify-self-end px-(--w-list-padding,1rem) text-description w-ripple-hover select-none sm-not:px---inner-margin"
       :aria-label="getText('clearSelection')"
       @click="$emit('click', $event)"
     >

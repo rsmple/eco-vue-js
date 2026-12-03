@@ -1,8 +1,8 @@
 <template>
-  <span class="select-none relative inline-grid items-center justify-center min-w-[1.25em]">
+  <span class="relative inline-grid min-w-[1.25em] items-center justify-center select-none">
     <template v-if="!noInline">&nbsp;</template>
     <button
-      class="text-description inline-block p-2 -m-2 w-hover-circle-trigger cursor-pointer"
+      class="w-hover-circle-trigger -m-2 inline-block cursor-pointer p-2 text-description"
       :class="noInline ? undefined : 'absolute'"
       @click.stop="doCopy()"
     >
@@ -11,7 +11,7 @@
           :is="iconCopy"
           class="square-[1.25em]"
           :class="{
-            'tone-primary text-tone': copied
+            'text-tone tone-primary': copied
           }"
         />
       </div>

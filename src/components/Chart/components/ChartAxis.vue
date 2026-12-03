@@ -1,6 +1,6 @@
 <template>
   <g
-    class="text-description font-medium"
+    class="font-medium text-description"
     font-size="8"
     :transform="transform"
   >

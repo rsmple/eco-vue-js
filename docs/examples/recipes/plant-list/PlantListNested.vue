@@ -14,7 +14,7 @@
     card-wrapper-class="card:self-start"
     min-height
     no-ordering
-    class="card:w-list-gap-3 w-list-align-top-2.5"
+    class="w-list-align-top-2.5 card:w-list-gap-3"
   />
 </template>
 

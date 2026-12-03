@@ -1,7 +1,7 @@
 <template>
   <button
     ref="closeButton"
-    class="absolute left-0 top-0 -z-10 size-full cursor-pointer outline-none"
+    class="absolute top-0 left-0 -z-10 size-full cursor-pointer outline-none"
     :aria-label="getText('closeModal')"
     @click="$emit('click', $event)"
   />

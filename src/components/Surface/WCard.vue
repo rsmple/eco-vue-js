@@ -1,13 +1,13 @@
 <template>
   <component
     :is="tag"
-    class="surface-card grid gap-2"
+    class="grid gap-2 surface-card"
   >
     <div
       v-if="title || $slots.title || $slots.actions"
       class="flex flex-wrap items-center gap-x-4 gap-y-2"
     >
-      <h3 class="text-accent mr-auto font-semibold">
+      <h3 class="mr-auto font-semibold text-accent">
         <slot name="title">
           {{ title }}
         </slot>

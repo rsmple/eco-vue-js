@@ -11,12 +11,12 @@
     <!-- Waiting to start: a band sweeps the empty track. -->
     <div
       v-if="modelValue <= 0"
-      class="motion-safe:animate-sweep tone-primary absolute inset-0 bg-linear-to-r from-transparent from-33% via-tone/20 via-50% to-transparent to-67% [--tiker-duration:1.4s]"
+      class="absolute inset-0 bg-linear-to-r from-transparent from-33% via-tone/20 via-50% to-transparent to-67% tone-primary [--tiker-duration:1.4s] motion-safe:animate-sweep"
     />
 
     <div
       v-else
-      class="from-primary-dark to-primary relative h-full overflow-hidden rounded-full bg-linear-to-r motion-safe:transition-[width] motion-safe:duration-500 ease-out"
+      class="relative h-full overflow-hidden rounded-full bg-linear-to-r from-primary-dark to-primary ease-out motion-safe:transition-[width] motion-safe:duration-500"
       :style="{width: Math.min(modelValue, 100) + '%'}"
     >
       <!-- Running: a light sweeps the fill. Done: the full bar pulses. -->

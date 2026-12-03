@@ -9,14 +9,14 @@
     v-else
     v-bind="to ? {to} : undefined"
     class="
-      square---w-input-height bg-surface relative flex select-none items-center
-      justify-center rounded-(--w-input-rounded,0.75rem) border border-solid border-line-subtle w-ripple-border
+      relative flex square---w-input-height items-center justify-center rounded-(--w-input-rounded,0.75rem)
+      border border-solid border-line-subtle bg-surface select-none w-ripple-border
     "
     :class="{
       'cursor-not-allowed opacity-50': disabled,
-      'w-ripple w-ripple-hover cursor-pointer': !disabled,
+      'w-ripple cursor-pointer w-ripple-hover': !disabled,
       'cursor-progress': loading,
-      'tone-primary text-tone border-tone-line': active,
+      'border-tone-line text-tone tone-primary': active,
     }"
     :disabled="disabled"
     :aria-label="tooltipText"

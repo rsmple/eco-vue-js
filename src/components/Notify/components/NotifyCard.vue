@@ -1,10 +1,10 @@
 <template>
   <div
     ref="card"
-    class="text-accent relative grid grid-cols-[auto_1fr] gap-x-4 rounded-xl border border-solid border-line-subtle pl-[calc(1rem+3px)] text-sm"
+    class="relative grid grid-cols-[auto_1fr] gap-x-4 rounded-xl border border-solid border-line-subtle pl-[calc(1rem+3px)] text-sm text-accent"
     :class="[
       notifyTypeToneMap[item.type],
-      history ? 'bg-surface-subtle w-full' : 'surface-dropdown my-1.5 w-[min(24rem,calc(100vw-2rem))] shadow-lg',
+      history ? 'w-full bg-surface-subtle' : 'my-1.5 w-[min(24rem,calc(100vw-2rem))] surface-dropdown shadow-lg',
     ]"
   >
     <!-- The type's stripe, over the border as the card's left edge. It curves with the corners, and lies over a glass rim so it keeps its color. -->
@@ -15,7 +15,7 @@
 
     <WCounter
       v-show="item.count > 1"
-      class="absolute left-[-0.75em] top-[-0.5em] z-2 text-xs shadow-md"
+      class="absolute top-[-0.5em] left-[-0.75em] z-2 text-xs shadow-md"
       :count="item.count"
       :semantic-type="notifyTypeSemanticTypeMap[item.type]"
     />
@@ -23,7 +23,7 @@
     <div class="py-2.5">
       <component
         :is="notifyTypeIconMap[item.type]"
-        class="text-tone-fill square-5"
+        class="square-5 text-tone-fill"
       />
     </div>
 
@@ -40,20 +40,20 @@
 
       <button
         v-if="!(history && isNotifyPending(item))"
-        class="w-ripple-trigger w-ripple-hover text-description flex cursor-pointer self-start p-2"
+        class="flex cursor-pointer self-start p-2 text-description w-ripple-hover w-ripple-trigger"
         :aria-label="getText('closeNotification')"
         @click.stop="$emit('click:close', item)"
       >
-        <div class="square-6 w-ripple relative flex items-center justify-center rounded-full">
+        <div class="w-ripple relative flex square-6 items-center justify-center rounded-full">
           <IconCancel class="square-3.5" />
         </div>
       </button>
     </div>
 
-    <div class="col-start-2 -mt-1.5 grid grid-cols-1 gap-1 pb-2 pr-4">
+    <div class="col-start-2 -mt-1.5 grid grid-cols-1 gap-1 pr-4 pb-2">
       <div
         v-if="typeof item.caption === 'string' || item.userInput"
-        class="whitespace-pre-wrap wrap-break-word [word-break:break-word]"
+        class="wrap-break-word [word-break:break-word] whitespace-pre-wrap"
       >{{ item.caption }}<span
         v-if="item.userInput"
         class="break-all"
@@ -75,14 +75,14 @@
         v-if="item.to"
         :to="item.to"
         :semantic-type="SemanticType.SECONDARY"
-        class="w-button-h-8 mt-1 justify-self-start text-xs"
+        class="mt-1 justify-self-start text-xs w-button-h-8"
       >
         {{ linkText }} <IconBack class="rotate-180" />
       </WButton>
 
       <template v-if="item.items">
         <button
-          class="tone-primary text-tone mt-1 cursor-pointer justify-self-start text-xs font-semibold"
+          class="mt-1 cursor-pointer justify-self-start text-xs font-semibold text-tone tone-primary"
           :aria-expanded="isExpanded"
           @click.stop="isExpanded = !isExpanded"
         >
@@ -96,12 +96,12 @@
           <div
             v-for="child in item.items"
             :key="child.id"
-            class="border-line-subtle grid grid-cols-[auto_1fr_auto] items-center gap-x-2 border-t border-solid py-1"
+            class="grid grid-cols-[auto_1fr_auto] items-center gap-x-2 border-t border-solid border-line-subtle py-1"
           >
             <component
               :is="notifyTypeIconMap[child.type]"
               :class="notifyTypeToneMap[child.type]"
-              class="text-tone square-4"
+              class="square-4 text-tone"
             />
 
             <div class="flex min-w-0 items-center gap-2">
@@ -127,11 +127,11 @@
 
             <button
               v-if="!isNotifyPending(child)"
-              class="w-ripple-trigger w-ripple-hover text-description flex cursor-pointer"
+              class="flex cursor-pointer text-description w-ripple-hover w-ripple-trigger"
               :aria-label="getText('closeNotification')"
               @click.stop="$emit('click:close', child)"
             >
-              <div class="square-6 w-ripple relative flex items-center justify-center rounded-full">
+              <div class="w-ripple relative flex square-6 items-center justify-center rounded-full">
                 <IconCancel class="square-3" />
               </div>
             </button>
@@ -146,7 +146,7 @@
 
       <div
         v-if="history"
-        class="text-description text-xs"
+        class="text-xs text-description"
       >
         {{ isSameDate(new Date(), item.date) ? timeFormat(item.date) : datetimeFormat(item.date, {year: 'auto', seconds: false}) }}
       </div>

@@ -10,19 +10,19 @@
     class="w-option flex w-max max-w-full overflow-hidden"
   >
     <div
-      class="w-option-has-bg text-accent flex min-w-0 items-center rounded-l-[inherit]"
-      :class="{'bg-surface border-line-subtle border-y border-l': !textOnly}"
+      class="w-option-has-bg flex min-w-0 items-center rounded-l-[inherit] text-accent"
+      :class="{'border-y border-l border-line-subtle bg-surface': !textOnly}"
     >
       <span class="truncate">{{ option?.name ?? search }}</span>
     </div>
 
     <div
       v-if="option"
-      class="w-option-has-bg text-tone flex items-center font-semibold tabular-nums"
-      :class="[humidityTone, {'surface-soft border-y border-line-subtle': !textOnly}]"
+      class="w-option-has-bg flex items-center font-semibold text-tone tabular-nums"
+      :class="[humidityTone, {'border-y border-line-subtle surface-soft': !textOnly}]"
       :title="`Prefers ${ option.humidity }% air humidity`"
     >
-      <IconDrop class="square-[1em] mr-1" />
+      <IconDrop class="mr-1 square-[1em]" />
       {{ option.humidity }}%
     </div>
 

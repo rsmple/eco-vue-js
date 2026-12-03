@@ -32,7 +32,7 @@
           <div>
             <component
               :is="getMetaValue((Array.isArray(item.item) ? item.item[0].meta : item.item.meta).icon, queryParams)"
-              class="square-[1.25em] -mt-1 inline"
+              class="-mt-1 inline square-[1.25em]"
             /> {{ getMetaValue((Array.isArray(item.item) ? item.item[0].meta : item.item.meta).title, queryParams) ?? '' }}
           </div>
         </WMenuItem>

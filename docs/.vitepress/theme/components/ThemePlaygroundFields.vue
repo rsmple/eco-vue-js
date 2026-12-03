@@ -36,7 +36,7 @@
             </WButton>
           </div>
 
-          <div class="text-description text-xs">
+          <div class="text-xs text-description">
             {{ token.description }}
           </div>
         </div>
@@ -60,7 +60,7 @@
             </WButton>
           </div>
 
-          <div class="text-description text-xs">
+          <div class="text-xs text-description">
             {{ LAYOUTS.find(layout => layout.id === (themeTokens.layout ?? DEFAULT_TOKENS.layout))?.look }}. {{ token.description }}.
           </div>
         </div>
@@ -84,7 +84,7 @@
             </WButton>
           </div>
 
-          <div class="text-description text-xs">
+          <div class="text-xs text-description">
             {{ token.description }}.
           </div>
         </div>
@@ -108,7 +108,7 @@
             </WButton>
           </div>
 
-          <div class="text-description text-xs">
+          <div class="text-xs text-description">
             {{ token.description }}
           </div>
         </div>
@@ -126,8 +126,8 @@
           >
             <label
               class="
-                relative mr-2 block size-5 shrink-0 self-center overflow-hidden rounded-full border border-line
-                ml-[calc(var(--w-option-padding)*-0.5+var(--w-input-gap))]
+                relative mr-2 ml-[calc(var(--w-option-padding)*-0.5+var(--w-input-gap))] block size-5 shrink-0 self-center overflow-hidden rounded-full border
+                border-line
               "
               :style="{background: `var(--${ token.key })`}"
             >
@@ -154,7 +154,7 @@
               @update:model-value="scopeField.updateModelValue(toRem($event))"
             >
               <template #right>
-                <span class="text-description w-10 self-center text-right text-sm tabular-nums">
+                <span class="w-10 self-center text-right text-sm text-description tabular-nums">
                   {{ sliders[token.key].value }}px
                 </span>
               </template>

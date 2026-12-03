@@ -2,13 +2,13 @@
   <button
     ref="element"
     v-bind="{class: $attrs.class, style: $attrs.style as StyleValue}"
-    class="w-ripple-trigger w-hover-circle-trigger w-hover-circle-opacity-8 flex select-none gap-2 outline-none"
+    class="w-hover-circle-trigger flex gap-2 w-ripple-trigger outline-none select-none w-hover-circle-opacity-8"
     :class="{
       'cursor-progress': loading || isSkeleton,
       'cursor-not-allowed opacity-70': isDisabled || isSkeleton,
       'cursor-pointer': !isDisabled && !loading && !isReadonly && !isSkeleton,
       'cursor-auto': isReadonly,
-      'pb-4 pt-1': title && !noMargin,
+      'pt-1 pb-4': title && !noMargin,
       'items-start': alignTop,
       'items-center': !alignTop,
     }"
@@ -21,16 +21,16 @@
     @mousedown="$emit('mousedown', $event)"
   >
     <div
-      class="square-[1.5em] bg-surface relative isolate flex items-center justify-center border border-solid [font-size:var(--w-checkbox-size)]"
+      class="relative isolate flex square-[1.5em] items-center justify-center border border-solid bg-surface [font-size:var(--w-checkbox-size)]"
       :class="{
         'text-tone-on': modelValue && !isDisabled && !isSkeleton,
-        'tone-primary text-tone': !modelValue && !isDisabled && !isSkeleton,
+        'text-tone tone-primary': !modelValue && !isDisabled && !isSkeleton,
         'text-subtle': !modelValue && isDisabled && !isSkeleton,
-        'w-ripple w-ripple-border w-hover-circle before:text-accent after:text-accent': !isDisabled && !isReadonly && !isSkeleton,
+        'w-hover-circle w-ripple w-ripple-border before:text-accent after:text-accent': !isDisabled && !isReadonly && !isSkeleton,
         'rounded-full': radio,
         'rounded-md': !radio,
         'border-line': isDisabled || isSkeleton,
-        'tone-primary border-tone-fill [.w-hover-checked:hover_&]:text-tone-on': !isDisabled && !isSkeleton,
+        'border-tone-fill tone-primary [.w-hover-checked:hover_&]:text-tone-on': !isDisabled && !isSkeleton,
       }"
       @keypress.enter.stop.prevent="toggle"
     >
@@ -43,13 +43,13 @@
       >
         <div
           v-show="modelValue !== false && !loading"
-          class="square-full absolute -z-10"
+          class="absolute -z-10 square-full"
           :class="{
             'scale-33 rounded-full': radio && intermediate && modelValue === null,
             'scale-66 rounded-[calc(0.25rem+1px)]': !radio && intermediate && modelValue === null,
             'scale-66 rounded-full': radio && !(intermediate && modelValue === null),
             'rounded-[calc(0.25rem+1px)]': !radio && !(intermediate && modelValue === null),
-            'tone-primary bg-tone-fill [.w-hover-checked:hover_&]:block!': !isDisabled && !isSkeleton,
+            'bg-tone-fill tone-primary [.w-hover-checked:hover_&]:block!': !isDisabled && !isSkeleton,
             'bg-track': isDisabled || isSkeleton,
             'motion-safe:transition-[scale,opacity]': !lessTransitions,
           }"
@@ -58,7 +58,7 @@
 
       <WSpinner
         v-if="loading"
-        class="tone-primary square-[1em] text-tone"
+        class="square-[1em] text-tone tone-primary"
       />
 
       <template v-else-if="icon">
@@ -88,7 +88,7 @@
 
     <div
       v-if="$slots.default || title"
-      class="text-accent flex items-center gap-1"
+      class="flex items-center gap-1 text-accent"
     >
       <slot>
         {{ title }}

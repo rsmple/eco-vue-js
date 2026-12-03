@@ -1,9 +1,9 @@
 <template>
   <TransitionGroup
-    enter-active-class="motion-safe:transition-[grid-template-rows] overflow-hidden grid"
+    enter-active-class="grid overflow-hidden motion-safe:transition-[grid-template-rows]"
     enter-from-class="grid-rows-[0fr]"
     enter-to-class="grid-rows-[1fr]"
-    leave-active-class="motion-safe:transition-[grid-template-rows] overflow-hidden grid"
+    leave-active-class="grid overflow-hidden motion-safe:transition-[grid-template-rows]"
     leave-from-class="grid-rows-[1fr]"
     leave-to-class="grid-rows-[0fr]"
   >

@@ -49,7 +49,7 @@
       <div
         v-else
         role="group"
-        class="flex max-w-full gap-0.5 rounded-(--w-button-rounded,1rem) p-0.75 bg-surface-muted"
+        class="flex max-w-full gap-0.5 rounded-(--w-button-rounded,1rem) bg-surface-muted p-0.75"
         :class="{
           'flex-wrap': wrap,
           'flex-col': col,
@@ -63,13 +63,13 @@
           :aria-pressed="getValue(item as Model | Entity) === modelValue"
           class="
             relative isolate flex h-[calc(var(--w-button-height,2.75rem)-0.375rem)]
-            bg-size-[200%] bg-position-[100%] items-center justify-center gap-2
-            rounded-[max(0px,calc(var(--w-button-rounded,1rem)-0.1875rem))] px-(--w-button-padding) font-medium whitespace-nowrap outline-none select-none
+            items-center justify-center gap-2 rounded-[max(0px,calc(var(--w-button-rounded,1rem)-0.1875rem))] bg-size-[200%]
+            bg-position-[100%] px-(--w-button-padding) font-medium whitespace-nowrap outline-none select-none
           "
           :class="{
             [semanticTypeButtonBackgroundMap[semanticType] ?? semanticTypeBackgroundMap[semanticType]]: getValue(item as Model | Entity) === modelValue,
             'shadow-sm': getValue(item as Model | Entity) === modelValue,
-            'text-accent bg-transparent': getValue(item as Model | Entity) !== modelValue,
+            'bg-transparent text-accent': getValue(item as Model | Entity) !== modelValue,
             'w-ripple cursor-pointer w-ripple-hover': !loading && !isItemDisabled(item),
             'cursor-progress': loading && getValue(item as Model | Entity) === loadingItem,
             'cursor-not-allowed opacity-70': isItemDisabled(item),

@@ -7,7 +7,7 @@
     <template #inner>
       <span class="list:hidden">{{ meta.title }}: </span>
       <span>
-        <IconDrop class="tone-info text-tone-fill square-[1.25em] inline mt-[-0.25em]" />
+        <IconDrop class="mt-[-0.25em] inline square-[1.25em] text-tone-fill tone-info" />
         {{ item.humidity }}%
       </span>
     </template>

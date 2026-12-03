@@ -4,7 +4,7 @@
     class="w-infinite-list-pages"
     :style="!minHeight && !minHeightOnly ? {minHeight: `calc(var(--w-height-inner) - ${ headerHeight }px)`} : undefined"
     :class="{
-      'list:pt-(--w-list-gap,1rem) modal:pb-(--w-list-gap,1rem) modal:min-h-[50vh]': !minHeight && !minHeightOnly,
+      'list:pt-(--w-list-gap,1rem) modal:min-h-[50vh] modal:pb-(--w-list-gap,1rem)': !minHeight && !minHeightOnly,
       'min-h-full': minHeight,
       'list:pt-(--w-list-gap,1rem) modal:pb-(--w-list-gap,1rem)': minHeightOnly,
       '[overflow-anchor:none]': recycle,

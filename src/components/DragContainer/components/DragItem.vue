@@ -21,7 +21,7 @@
   >
     <div
       v-if="isDragging"
-      class="bg-(--w-drag-item-overlay,transparent) pointer-events-none absolute z-1 size-full transition-opacity col-[1/2]"
+      class="pointer-events-none absolute z-1 col-[1/2] size-full bg-(--w-drag-item-overlay,transparent) transition-opacity"
       :style="{gridRow: `${order + 1}/${order + 2}`}"
     />
   </Transition>

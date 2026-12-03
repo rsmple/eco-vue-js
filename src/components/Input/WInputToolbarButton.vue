@@ -21,8 +21,8 @@
     <template #content>
       <div
         class="
-          surface-dropdown flex overflow-y-auto overscroll-y-contain rounded-md
-          text-xs shadow-md border border-solid border-line-raised
+          flex overflow-y-auto overscroll-y-contain rounded-md border
+          border-solid border-line-raised surface-dropdown text-xs shadow-md
         "
         @mouseenter="enter"
         @mouseleave="leave"

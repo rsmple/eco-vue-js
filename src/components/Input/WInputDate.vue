@@ -36,7 +36,7 @@
 
     <template #content>
       <div
-        class="sm-not:w-screen sm-not:px-3 sm:w-96"
+        class="sm:w-96 sm-not:w-screen sm-not:px-3"
         @mousedown.prevent=""
       >
         <WDatePickerSingle

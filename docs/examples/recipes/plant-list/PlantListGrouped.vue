@@ -25,7 +25,7 @@
         <template v-else>
           <component
             :is="kindDisplay[item.kind].icon"
-            class="square-5 text-tone mr-0.5"
+            class="mr-0.5 square-5 text-tone"
             :class="kindDisplay[item.kind].tone"
           />
           {{ kindDisplay[item.kind].name }}

@@ -2,9 +2,9 @@
   <div class="vp-raw grid gap-3 rounded-xl border border-solid border-line-subtle p-4">
     <div
       class="
-        border-line-subtle bg-surface-subtle mx-auto grid aspect-16/10
-        w-full max-w-md grid-rows-[1fr_auto] grid-cols-3 gap-4
-        rounded-lg border border-solid p-4
+        mx-auto grid aspect-16/10 w-full max-w-md
+        grid-cols-3 grid-rows-[1fr_auto] gap-4 rounded-lg border
+        border-solid border-line-subtle bg-surface-subtle p-4
       "
     >
       <button
@@ -14,8 +14,8 @@
         :class="[
           option.class,
           notifyPosition === option.value
-            ? 'tone-primary bg-tone-fill border-tone-fill'
-            : 'border-line-subtle bg-surface-raised hover:border-tone-line tone-primary',
+            ? 'border-tone-fill bg-tone-fill tone-primary'
+            : 'border-line-subtle bg-surface-raised tone-primary hover:border-tone-line',
         ]"
         :aria-label="option.label"
         :aria-pressed="notifyPosition === option.value"
@@ -23,7 +23,7 @@
       />
     </div>
 
-    <div class="text-description text-center text-sm">
+    <div class="text-center text-sm text-description">
       Click a spot to move the toasts there.
     </div>
 

@@ -1,7 +1,7 @@
 <template>
   <div
     :class="{
-      'bg-surface border-line-subtle max-h-[min(40rem,calc(100vh-2rem))] w-[min(28rem,calc(100vw-var(--inner-margin,1fr)*2))] grid-rows-[auto_1fr_auto] overflow-hidden rounded-2xl border border-solid': frame === null,
+      'max-h-[min(40rem,calc(100vh-2rem))] w-[min(28rem,calc(100vw-var(--inner-margin,1fr)*2))] grid-rows-[auto_1fr_auto] overflow-hidden rounded-2xl border border-solid border-line-subtle bg-surface': frame === null,
       'flex-1': frame === 'dropdown',
       'pb-[50vh]': frame === 'sheet',
     }"
@@ -12,9 +12,9 @@
     <OverlayRegionPart region="header">
       <div
         class="flex items-center justify-between gap-4"
-        :class="{'border-line-subtle border-b border-solid px-4 py-3': frame === null}"
+        :class="{'border-b border-solid border-line-subtle px-4 py-3': frame === null}"
       >
-        <div class="text-accent font-semibold h-8 flex items-center">
+        <div class="flex h-8 items-center font-semibold text-accent">
           {{ title ?? getText('notifications') }}
         </div>
       </div>
@@ -22,7 +22,7 @@
 
     <div
       v-if="!notifyCenterItems.length"
-      class="text-description py-2 text-center self-center"
+      class="self-center py-2 text-center text-description"
     >
       {{ emptyText ?? getText('noNotifications') }}
     </div>
@@ -36,7 +36,7 @@
         v-if="notifyCenterActionItems.length"
         class="flex min-h-9 items-center justify-between gap-4 py-1"
       >
-        <div class="tone-negative text-tone text-xs font-semibold uppercase">
+        <div class="text-xs font-semibold text-tone uppercase tone-negative">
           {{ actionText ?? getText('actionRequired') }}
         </div>
 
@@ -44,7 +44,7 @@
           v-if="onDismissActions && notifyCenterActionRemovableItems.length"
           :semantic-type="SemanticType.SECONDARY"
           :loading="dismissingActions"
-          class="w-button-h-7 text-xs"
+          class="text-xs w-button-h-7"
           @click.stop="dismissActions"
         >
           {{ dismissActionsText ?? getText('dismissAll') }}
@@ -75,7 +75,7 @@
 
       <div
         v-if="notifyCenterActionHiddenCount"
-        class="text-description py-1 text-center text-xs"
+        class="py-1 text-center text-xs text-description"
       >
         {{ getCountText('moreCount', notifyCenterActionHiddenCount) }}
       </div>
@@ -85,13 +85,13 @@
         class="flex min-h-9 items-center justify-between gap-4 py-1"
         :class="{'mt-1': notifyCenterActionItems.length}"
       >
-        <div class="text-description text-xs font-semibold uppercase">
+        <div class="text-xs font-semibold text-description uppercase">
           {{ activityText ?? getText('activity') }}
         </div>
 
         <WButton
           :semantic-type="SemanticType.SECONDARY"
-          class="w-button-h-7 text-xs"
+          class="text-xs w-button-h-7"
           @click.stop="clearNotifyHistory"
         >
           {{ clearText ?? getText('clear') }}
@@ -122,7 +122,7 @@
 
       <div
         v-if="notifyCenterActivityHiddenCount"
-        class="text-description py-1 text-center text-xs"
+        class="py-1 text-center text-xs text-description"
       >
         {{ getCountText('moreCount', notifyCenterActivityHiddenCount) }}
       </div>
@@ -135,7 +135,7 @@
     >
       <div
         class="min-w-0 flex-1"
-        :class="{'border-line-subtle border-t border-solid px-4 py-3': frame === null}"
+        :class="{'border-t border-solid border-line-subtle px-4 py-3': frame === null}"
       >
         <slot name="footer" />
       </div>

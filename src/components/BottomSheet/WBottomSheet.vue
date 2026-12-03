@@ -28,7 +28,7 @@
         </div>
       </div>
 
-      <div class="overflow-y-auto overflow-x-hidden overscroll-contain">
+      <div class="overflow-x-hidden overflow-y-auto overscroll-contain">
         <slot name="content" />
       </div>
 
@@ -40,7 +40,7 @@
       -->
       <div
         v-if="!noOverlay"
-        class="bg-surface absolute top-full h-screen w-full"
+        class="absolute top-full h-screen w-full bg-surface"
       />
 
       <!-- Clicks inside the sheet stop at its content, so any click that reaches the document landed outside. -->

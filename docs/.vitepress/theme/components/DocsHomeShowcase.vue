@@ -1,5 +1,5 @@
 <template>
-  <div class="grid grid-cols-1 items-start h-full gap-3 text-left sm:grid-cols-[minmax(0,7fr)_minmax(0,6fr)]">
+  <div class="grid h-full grid-cols-1 items-start gap-3 text-left sm:grid-cols-[minmax(0,7fr)_minmax(0,6fr)]">
     <div class="grid gap-3 sm:translate-y-10">
       <WUniform
         :model-value="project"
@@ -93,12 +93,12 @@
         :class="CARD_CLASS"
       >
         <div class="flex items-center justify-between gap-2">
-          <span class="text-description text-sm">Height</span>
+          <span class="text-sm text-description">Height</span>
 
           <WButtonGroup
             v-model="range"
             :list="RANGES"
-            class="w-button-h-7 w-button-rounded-lg text-xs"
+            class="text-xs w-button-h-7 w-button-rounded-lg"
             no-margin
           >
             <template #option="{option}">
@@ -136,7 +136,7 @@
                   x-key="date"
                   y-key="value"
                   has-area
-                  class="tone-positive text-tone"
+                  class="text-tone tone-positive"
                 >
                   <template #tooltip="{d}">
                     <div class="grid text-sm">
@@ -158,7 +158,7 @@
         <div class="flex items-center justify-between">
           <span class="font-semibold">Gardeners</span>
 
-          <span class="text-description text-xs tabular-nums">{{ members.length }} of {{ SEATS }} spots</span>
+          <span class="text-xs text-description tabular-nums">{{ members.length }} of {{ SEATS }} spots</span>
         </div>
 
         <!-- Keeps the height of all three rows, so removing members doesn't resize the hero. -->
@@ -168,7 +168,7 @@
             :key="member.email"
             class="flex items-center gap-2.5"
           >
-            <span class="tone-primary surface-fill flex size-7 shrink-0 cursor-default items-center justify-center rounded-full text-xs font-semibold">
+            <span class="flex size-7 shrink-0 cursor-default items-center justify-center rounded-full surface-fill text-xs font-semibold tone-primary">
               {{ member.name.split(' ').map(part => part[0]).join('') }}
 
               <WTooltip :text="member.email" />
@@ -200,7 +200,7 @@
           <WButton
             v-if="!members.length"
             :semantic-type="SemanticType.SECONDARY"
-            class="w-button-h-7 w-button-rounded-lg justify-self-start text-xs"
+            class="justify-self-start text-xs w-button-h-7 w-button-rounded-lg"
             @click="members = getDefaultMembers()"
           >
             Invite them back
@@ -227,14 +227,14 @@
         />
 
         <div class="flex items-center justify-between">
-          <span class="text-description text-xs tabular-nums">
+          <span class="text-xs text-description tabular-nums">
             {{ Math.round((exportProgress ?? 0) * EXPORT_PAGES) }} / {{ EXPORT_PAGES }} pages
           </span>
 
           <WButton
             :semantic-type="SemanticType.SECONDARY"
             :disabled="exportStatus !== 'done'"
-            class="w-button-h-7 w-button-rounded-lg text-xs"
+            class="text-xs w-button-h-7 w-button-rounded-lg"
             @click="runExport"
           >
             Run again

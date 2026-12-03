@@ -3,12 +3,12 @@
     class="group/overflow relative grid max-w-80 overflow-hidden"
     @mouseenter="updateOverflow"
   >
-    <span class="pointer-events-none select-none overflow-hidden opacity-0"><slot /></span>
+    <span class="pointer-events-none overflow-hidden opacity-0 select-none"><slot /></span>
     <div
       ref="element"
       class="absolute inset-y-0 left-0"
       :class="{
-        'delay-300 group-hover/overflow:translate-x-(--text-overflow,0px) motion-safe:group-hover/overflow:transition-transform motion-safe:group-hover/overflow:duration-(--text-overflow-duration,150ms) group-hover/overflow:ease-linear': overflow,
+        'delay-300 group-hover/overflow:translate-x-(--text-overflow,0px) group-hover/overflow:ease-linear motion-safe:group-hover/overflow:transition-transform motion-safe:group-hover/overflow:duration-(--text-overflow-duration,150ms)': overflow,
       }"
       :style="overflow ? {
         '--text-overflow': `-${overflow}px`,

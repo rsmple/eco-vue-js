@@ -218,7 +218,7 @@
                     :field="index"
                   >
                     <template #default="scopeTask">
-                      <div class="grid grid-cols-[1fr_10rem_auto] items-end gap-2 mb-4">
+                      <div class="mb-4 grid grid-cols-[1fr_10rem_auto] items-end gap-2">
                         <WUniform
                           v-bind="scopeTask"
                           field="title"

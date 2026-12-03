@@ -4,7 +4,7 @@
     allow-open
     :class="{
       'text-description': !item.waterBy,
-      'tone-negative text-tone': item.waterBy && item.waterBy < today,
+      'text-tone tone-negative': item.waterBy && item.waterBy < today,
     }"
   >
     <template #inner>

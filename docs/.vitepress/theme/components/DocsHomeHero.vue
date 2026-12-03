@@ -5,8 +5,8 @@
       class="
         pointer-events-none absolute inset-0 -z-10
         bg-[radial-gradient(40rem_28rem_at_70%_35%,color-mix(in_oklab,var(--color-primary)_22%,transparent),transparent_70%),radial-gradient(32rem_24rem_at_15%_10%,color-mix(in_oklab,var(--color-info)_10%,transparent),transparent_70%)]
-        before:absolute before:inset-0 before:bg-[radial-gradient(color-mix(in_oklab,var(--color-track-strong)_35%,transparent)_1px,transparent_1px)] before:bg-size-[24px_24px]
-        before:mask-radial-[60%_70%] before:mask-radial-at-[60%_40%] before:mask-radial-from-0% before:mask-radial-to-100%
+        before:absolute before:inset-0 before:bg-[radial-gradient(color-mix(in_oklab,var(--color-track-strong)_35%,transparent)_1px,transparent_1px)] before:mask-radial-[60%_70%]
+        before:mask-radial-from-0% before:mask-radial-to-100% before:mask-radial-at-[60%_40%] before:bg-size-[24px_24px]
       "
     />
 
@@ -16,21 +16,21 @@
           v-if="release"
           :href="withBase('/releases')"
           class="
-            tone-primary border-tone-line/40 text-description hover:text-accent
-            hover:border-tone-line mb-6 inline-flex items-center gap-2
-            rounded-full border px-3 py-1 text-sm font-medium
+            mb-6 inline-flex items-center gap-2
+            rounded-full border border-tone-line/40 px-3 py-1
+            text-sm font-medium text-description tone-primary hover:border-tone-line hover:text-accent
           "
         >
-          <span class="tone-positive bg-tone-fill size-2 rounded-full" />
+          <span class="size-2 rounded-full bg-tone-fill tone-positive" />
           {{ release.text }} — release notes
         </a>
 
-        <h1 class="text-4xl leading-tight font-bold tracking-tight text-balance sm:text-5xl lg:text-7xl lg:leading-1.1">
-          <span class="from-primary-dark via-primary to-info dark:from-primary block bg-linear-120 via-0% bg-clip-text text-transparent">A single UI kit</span>
+        <h1 class="lg:leading-1.1 text-4xl leading-tight font-bold tracking-tight text-balance sm:text-5xl lg:text-7xl">
+          <span class="block bg-linear-120 from-primary-dark via-primary via-0% to-info bg-clip-text text-transparent dark:from-primary">A single UI kit</span>
           <span class="block">for your entire ecosystem</span>
         </h1>
 
-        <p class="text-description mx-auto mt-5 max-w-xl text-sm text-pretty sm:text-xl lg:mx-0">
+        <p class="mx-auto mt-5 max-w-xl text-sm text-pretty text-description sm:text-xl lg:mx-0">
           Data-heavy components, quick theming, and a day-one project setup — so every app you ship feels like part of one family.
         </p>
 
@@ -63,7 +63,7 @@
 
         <div
           class="
-            bg-surface-subtle mt-6 inline-flex items-center gap-3 rounded-xl border border-line-subtle
+            mt-6 inline-flex items-center gap-3 rounded-xl border border-line-subtle bg-surface-subtle
  py-2 pr-3 pl-4 font-mono text-sm
           "
         >

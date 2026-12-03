@@ -1,10 +1,10 @@
 <template>
   <div
-    class="relative tone-primary flex h-(--w-input-height,2.75rem) max-w-80 select-none items-center rounded-(--w-input-rounded,0.75rem) border border-solid"
+    class="relative flex h-(--w-input-height,2.75rem) max-w-80 items-center rounded-(--w-input-rounded,0.75rem) border border-solid tone-primary select-none"
     :class="{
       'border-tone-line bg-tone-soft/40': hasValue,
       'border-line bg-surface': !hasValue,
-      'outline-solid outline-2 outline-focus/20 border-tone-line': isOpen,
+      'border-tone-line outline-2 outline-focus/20 outline-solid': isOpen,
       'min-w-0': shrink,
       'shrink-0': !shrink,
     }"
@@ -25,7 +25,7 @@
       />
 
       <span
-        class="text-accent truncate"
+        class="truncate text-accent"
         :class="{'sr-only': summarized}"
       >
         {{ title }}{{ summarized ? ':' : '' }}
@@ -33,21 +33,21 @@
 
       <span
         v-if="summarized"
-        class="text-tone shrink-100 flex min-w-0 font-semibold"
+        class="flex min-w-0 shrink-100 font-semibold text-tone"
       >
         <slot />
       </span>
 
       <span
         v-if="badge"
-        class="bg-tone-soft text-tone min-w-[1.75em] shrink-0 rounded-full px-1.5 text-center text-xs/5 font-semibold tabular-nums"
+        class="min-w-[1.75em] shrink-0 rounded-full bg-tone-soft px-1.5 text-center text-xs/5 font-semibold text-tone tabular-nums"
       >
         {{ badge }}
       </span>
 
       <IconArrow
         v-if="!hasValue"
-        class="square-[1em] text-description shrink-0 motion-safe:transition-transform"
+        class="square-[1em] shrink-0 text-description motion-safe:transition-transform"
         :class="{'rotate-180': isOpen}"
       />
     </button>
@@ -56,7 +56,7 @@
       v-if="isRemovable"
       type="button"
       :aria-label="removeLabel"
-      class="text-description hover:text-accent hover:bg-surface-muted square-6 mr-1.5 flex shrink-0 cursor-pointer items-center justify-center rounded-full"
+      class="mr-1.5 flex square-6 shrink-0 cursor-pointer items-center justify-center rounded-full text-description hover:bg-surface-muted hover:text-accent"
       @click="$emit('remove')"
     >
       <IconClose class="square-[1em]" />

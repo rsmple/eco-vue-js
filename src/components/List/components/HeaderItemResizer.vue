@@ -6,7 +6,7 @@
     <slot />
 
     <button
-      class="absolute -right-2 top-0 flex h-full w-6 cursor-col-resize items-center opacity-50 hover:opacity-100"
+      class="absolute top-0 -right-2 flex h-full w-6 cursor-col-resize items-center opacity-50 hover:opacity-100"
       :aria-label="getText('resizeColumn')"
       @mousedown.stop.prevent="startDrag"
       @click.stop.prevent

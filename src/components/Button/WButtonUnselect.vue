@@ -1,10 +1,10 @@
 <template>
   <button
-    class="square-[1.25em] relative flex items-center justify-center rounded-full outline-none"
+    class="relative flex square-[1.25em] items-center justify-center rounded-full outline-none"
     :class="{
       'cursor-not-allowed': disabled,
       'cursor-progress': loading,
-      'w-ripple w-ripple-hover cursor-pointer ': !loading && !disabled,
+      'w-ripple cursor-pointer w-ripple-hover ': !loading && !disabled,
     }"
     :disabled="disabled"
     :aria-disabled="disabled || loading"

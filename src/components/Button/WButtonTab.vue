@@ -2,11 +2,11 @@
   <component
     :is="to && !disabled ? WRouterLink : 'button'"
     v-bind="to && !disabled ? {to, replace: true} : {disabled}"
-    class="w-ripple-trigger grid select-none grid-cols-[auto_1fr] font-semibold outline-none"
+    class="grid grid-cols-[auto_1fr] font-semibold w-ripple-trigger outline-none select-none"
     :class="{
-      'tone-primary text-tone': !hasError && active,
-      'tone-negative text-tone': hasError,
-      'tone-positive text-tone': !active && !hasError && hasValue && showHasValue,
+      'text-tone tone-primary': !hasError && active,
+      'text-tone tone-negative': hasError,
+      'text-tone tone-positive': !active && !hasError && hasValue && showHasValue,
       'text-description': !active && !hasError && (!showHasValue || !hasValue),
       'cursor-not-allowed opacity-50': disabled,
       'cursor-pointer': !disabled,
@@ -18,10 +18,10 @@
       class="p-8"
     >
       <div
-        class="text-surface rounded-full bg-inherit p-1 outline motion-safe:transition-[outline-width] motion-safe:duration-500" 
+        class="rounded-full bg-inherit p-1 text-surface outline motion-safe:transition-[outline-width] motion-safe:duration-500" 
         :class="{
-          'tone-negative bg-tone-fill outline-tone/10': hasError,
-          'tone-positive bg-tone-fill outline-tone/10': !hasError && hasValue && showHasValue,
+          'bg-tone-fill outline-tone/10 tone-negative': hasError,
+          'bg-tone-fill outline-tone/10 tone-positive': !hasError && hasValue && showHasValue,
           'bg-track-strong outline-track-strong/10': !hasError && (!showHasValue || !hasValue),
           'outline-[1.5rem]': active,
         }"
@@ -64,16 +64,16 @@
           'text-start': side,
         }"
       >
-        <div class="whitespace-nowrap px-3">
+        <div class="px-3 whitespace-nowrap">
           <component :is="enableOverflow ? WTextOverflow : WEmptyComponent">
             <Suspense v-if="icon !== undefined">
               <component 
                 :is="icon"
-                class="square-[1.25em] -mt-1 inline"
+                class="-mt-1 inline square-[1.25em]"
               />
 
               <template #fallback>
-                <svg class="square-[1.25em] -mt-1 inline">
+                <svg class="-mt-1 inline square-[1.25em]">
                   <g />
                 </svg>
               </template>
@@ -95,7 +95,7 @@
           v-if="statusIcon"
           :has-value="hasValue"
           :has-error="hasError"
-          class="square-4 ml-auto mr-4"
+          class="mr-4 ml-auto square-4"
         />
 
         <slot
@@ -112,24 +112,24 @@
       >
         <div
           v-if="hasChanges"
-          class="square-2 absolute right-1 top-1 rounded-full"
+          class="absolute top-1 right-1 square-2 rounded-full"
           :class="{
-            'tone-info bg-tone-fill': !hasError,
-            'tone-negative bg-tone-fill': hasError,
+            'bg-tone-fill tone-info': !hasError,
+            'bg-tone-fill tone-negative': hasError,
           }"
         />
       </Transition>
 
       <Transition
-        enter-active-class="motion-safe:transition-[scale,opacity] origin-center motion-safe:duration-300"
-        leave-active-class="motion-safe:transition-[scale,opacity] origin-center motion-safe:duration-300"
+        enter-active-class="origin-center motion-safe:transition-[scale,opacity] motion-safe:duration-300"
+        leave-active-class="origin-center motion-safe:transition-[scale,opacity] motion-safe:duration-300"
         enter-from-class="scale-x-0 opacity-0"
         leave-to-class="scale-x-0 opacity-0"
         :css="!indicator"
       >
         <div
           v-if="active || indicator"
-          class="absolute inset-x-0 bg-current bottom-0 h-0.5 rounded-sm"
+          class="absolute inset-x-0 bottom-0 h-0.5 rounded-sm bg-current"
         />
       </Transition>
     </div>

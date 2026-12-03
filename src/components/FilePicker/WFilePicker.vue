@@ -2,7 +2,7 @@
   <div class="relative mb-6">
     <div
       v-if="title || $slots.title"
-      class="text-accent mb-2 text-xs font-semibold"
+      class="mb-2 text-xs font-semibold text-accent"
     >
       <template v-if="!isSkeleton">
         <slot name="title">
@@ -11,7 +11,7 @@
 
         <span
           v-if="required"
-          class="tone-negative text-tone"
+          class="text-tone tone-negative"
         >
           *
         </span>
@@ -25,10 +25,10 @@
 
     <component
       :is="hasInput ? 'label' : 'div'"
-      class="height-64 relative isolate mb-1 block w-full min-w-60 rounded-xl"
+      class="relative isolate mb-1 block height-64 w-full min-w-60 rounded-xl"
       :class="{
-        'tone-primary bg-tone/10': !isActive,
-        'tone-primary bg-tone/20': isActive,
+        'bg-tone/10 tone-primary': !isActive,
+        'bg-tone/20 tone-primary': isActive,
       }"
       @dragenter.prevent="setIsActive(true)"
       @dragover.prevent="setIsActive(true)"
@@ -48,16 +48,16 @@
 
       <FilePickerSvg
         :animate="isDragging"
-        class="w-border-svg-rounded-xl absolute left-0 top-0"
+        class="absolute top-0 left-0 w-border-svg-rounded-xl"
         :class="{
-          'tone-negative text-tone': !!errorMessage,
-          'tone-primary text-tone': !errorMessage,
+          'text-tone tone-negative': !!errorMessage,
+          'text-tone tone-primary': !errorMessage,
         }"
       />
 
       <div
         v-if="placeholder"
-        class="grid-cols-fit-44 grid h-full items-center justify-center gap-6"
+        class="grid h-full grid-cols-fit-44 items-center justify-center gap-6"
       >
         <FilePickerItem
           :name="placeholder"
@@ -76,7 +76,7 @@
 
       <div
         v-else-if="modelValue.length === 0"
-        class="text-accent flex size-full flex-col items-center"
+        class="flex size-full flex-col items-center text-accent"
       >
         <div
           class="font-semibold"
@@ -100,7 +100,7 @@
 
         <div
           v-if="description"
-          class="text-description mt-4 px-6 text-center text-xs font-normal"
+          class="mt-4 px-6 text-center text-xs font-normal text-description"
         >
           {{ description }}
         </div>
@@ -144,7 +144,7 @@
     >
       <div
         v-if="errorMessage"
-        class="tone-negative text-tone absolute right-0 text-xs font-normal"
+        class="absolute right-0 text-xs font-normal text-tone tone-negative"
       >
         {{ errorMessage }}
       </div>

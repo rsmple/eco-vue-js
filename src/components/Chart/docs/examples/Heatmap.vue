@@ -4,7 +4,7 @@
     x-key="date"
     y-key="count"
     title="Waterings in the last year"
-    class="tone-primary text-tone-fill"
+    class="text-tone-fill tone-primary"
   >
     <template #tooltip="{d}">
       {{ d.count }} waterings on {{ dateFormat(new Date(d.date)) }}

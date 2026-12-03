@@ -41,8 +41,8 @@
           ref="buttonContainer"
           class="relative"
           :class="{
-            'sm-not:snap-start sm-not:px-(--w-frame-padding,var(--inner-margin)) grid grid-cols-[1fr_auto]': side,
-            'no-scrollbar flex overflow-x-auto overscroll-x-contain': !side,
+            'grid grid-cols-[1fr_auto] sm-not:snap-start sm-not:px-(--w-frame-padding,var(--inner-margin))': side,
+            'flex no-scrollbar overflow-x-auto overscroll-x-contain': !side,
             'mb-4': !side && !section,
             'surface-section-head': !side && section && !joined,
             'w-list-page-head': !side && section && joined,
@@ -50,7 +50,7 @@
             // keeps the phone inset, or on phones takes the padding of a box that sets `--w-frame-padding` instead of adding to it.
             // A section head has the section's edges and padding.
             'w-frame-bleed px-(--w-frame-padding)': !side && frame !== null,
-            'sm-not:w-frame-bleed sm-not:pl-(--w-frame-padding,var(--inner-margin)) sm-not:pr-(--w-frame-padding,0px)': !side && frame === null && !section,
+            'sm-not:w-frame-bleed sm-not:pr-(--w-frame-padding,0px) sm-not:pl-(--w-frame-padding,var(--inner-margin))': !side && frame === null && !section,
             'flex-wrap': !side && wrap,
             'shadow-[inset_0_-1px_var(--color-line-subtle)]': !side && divider && !section,
             [headerClass ?? '']: true,
@@ -115,11 +115,11 @@
 
                 <button
                   v-if="'onClose' in slot.props"
-                  class="w-ripple-trigger text-description sm-not:mx-3 flex h-full items-center justify-center px-1"
+                  class="flex h-full items-center justify-center px-1 text-description w-ripple-trigger sm-not:mx-3"
                   :aria-label="getText('closeTab')"
                   @click="(slot.props.onClose as () => void)?.()"
                 >
-                  <div class="w-ripple w-ripple-hover relative rounded-full">
+                  <div class="w-ripple relative rounded-full w-ripple-hover">
                     <IconClose />
                   </div>
                 </button>
@@ -168,8 +168,8 @@
           :style="{minHeight: minHeight ? minHeight + 'px' : 'auto', '--direction-factor': isDirect ? '1' : '-1'}"
         >
           <TransitionGroup
-            enter-active-class="motion-safe:transition-[translate,opacity] motion-safe:duration-250 w-full [overflow-anchor:none]"
-            leave-active-class="motion-safe:transition-[translate,opacity] motion-safe:duration-250 w-full absolute top-0 [overflow-anchor:none]"
+            enter-active-class="w-full [overflow-anchor:none] motion-safe:transition-[translate,opacity] motion-safe:duration-250"
+            leave-active-class="absolute top-0 w-full [overflow-anchor:none] motion-safe:transition-[translate,opacity] motion-safe:duration-250"
             :enter-from-class="lessTransitions || side || hasScrollbar ? 'opacity-0' : 'opacity-0 translate-x-[calc((100%+var(--inner-margin))*var(--direction-factor))]'"
             :leave-to-class="lessTransitions || side || hasScrollbar ? 'opacity-0 absolute' : 'opacity-0 translate-x-[calc((100%+var(--inner-margin))*var(--direction-factor)*-1)]'"
             @after-enter="isSwitching = false"
@@ -215,7 +215,7 @@
 
     <div
       v-else-if="hasControls"
-      class="gap---inner-margin mt-4 flex"
+      class="mt-4 flex gap---inner-margin"
     >
       <TabsStepperButtons v-bind="stepperButtons" />
     </div>

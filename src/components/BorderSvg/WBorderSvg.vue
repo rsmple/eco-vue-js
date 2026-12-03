@@ -13,8 +13,8 @@
       :class="rectClass"
       class="
         size-[calc(100%-var(--border-svg-padding)*2)]
-        [rx:var(--w-border-svg-rounded)]
         [stroke-width:var(--w-border-svg-stroke-width,2px)]
+        [rx:var(--w-border-svg-rounded)]
         [x:var(--border-svg-padding)]
         [y:var(--border-svg-padding)]
       "

@@ -6,7 +6,7 @@
 
   <div
     v-else
-    class="tone-primary w-option w-option-has-bg bg-tone/10 text-tone grid max-w-max grid-cols-[1fr_auto] items-center gap-1 font-semibold"
+    class="w-option w-option-has-bg grid max-w-max grid-cols-[1fr_auto] items-center gap-1 bg-tone/10 font-semibold text-tone tone-primary"
   >
     <div class="truncate">
       {{ option?.name ?? search }}

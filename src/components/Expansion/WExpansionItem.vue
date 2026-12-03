@@ -5,7 +5,7 @@
     role="button"
     tabindex="0"
     :aria-expanded="isOpen"
-    class="w-ripple w-ripple-hover px---inner-margin relative grid cursor-pointer select-none grid-cols-[1fr_auto] items-center gap-2 py-3 text-start"
+    class="w-ripple relative grid cursor-pointer grid-cols-[1fr_auto] items-center gap-2 px---inner-margin py-3 text-start w-ripple-hover select-none"
     :class="toggleClass"
     @click="toggle"
     @keydown.enter="toggle"
@@ -15,7 +15,7 @@
       <component
         :is="icon"
         v-if="icon"
-        class="square-[1.25em] -mt-1 inline"
+        class="-mt-1 inline square-[1.25em]"
       /> <span
         class="relative pr-4 font-semibold" 
         :class="{'text-xs': minTitle}"
@@ -30,7 +30,7 @@
         >
           <div
             v-if="hasFlag"
-            class="square-2 tone-info bg-tone-fill absolute right-0 top-0 rounded-full"
+            class="absolute top-0 right-0 square-2 rounded-full bg-tone-fill tone-info"
           />
         </Transition>
       </span>
@@ -38,7 +38,7 @@
 
     <div class="col-start-3 ml-auto flex items-center justify-center">
       <IconArrow
-        class="text-accent square-[1.25em] motion-safe:transition-transform"
+        class="square-[1.25em] text-accent motion-safe:transition-transform"
         :class="{'rotate-180': isOpen}"
       />
     </div>

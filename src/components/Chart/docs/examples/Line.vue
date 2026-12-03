@@ -1,8 +1,8 @@
 <template>
   <div class="grid gap-2">
     <div class="flex gap-4 text-sm">
-      <span class="tone-primary text-tone">— Seedlings</span>
-      <span class="tone-positive text-tone">- - Planted out</span>
+      <span class="text-tone tone-primary">— Seedlings</span>
+      <span class="text-tone tone-positive">- - Planted out</span>
     </div>
 
     <WChartLinear
@@ -19,7 +19,7 @@
           y-key="value"
           y-key-min="min"
           y-key-max="max"
-          class="tone-primary text-tone"
+          class="text-tone tone-primary"
         >
           <template #tooltip="{d, prev}">
             <div class="grid text-sm">
@@ -40,7 +40,7 @@
           y-key="value"
           stroke-style="dashed-small"
           has-area
-          class="tone-positive text-tone"
+          class="text-tone tone-positive"
         />
       </template>
     </WChartLinear>

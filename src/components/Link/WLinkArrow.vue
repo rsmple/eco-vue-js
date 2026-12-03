@@ -2,8 +2,8 @@
   <WRouterLink
     :to="to"
     class="
-      text-description tone-primary hover:text-tone flex cursor-pointer select-none
-      items-center gap-2 self-end py-2 font-normal no-underline
+      flex cursor-pointer items-center gap-2 self-end py-2
+      font-normal text-description no-underline tone-primary select-none hover:text-tone
     "
   >
     <slot>

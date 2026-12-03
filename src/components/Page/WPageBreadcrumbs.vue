@@ -1,5 +1,5 @@
 <template>
-  <div class="text-accent flex flex-wrap gap-x-2 font-light leading-loose tracking-wide">
+  <div class="flex flex-wrap gap-x-2 leading-loose font-light tracking-wide text-accent">
     <template
       v-for="(item, index) in list"
       :key="item"

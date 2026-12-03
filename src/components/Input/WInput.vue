@@ -48,13 +48,13 @@
           :class="{
             'font-mono': mono,
             'text-secure': textSecure && !isSecureVisible && modelValue,
-            'w-textarea relative h-(--w-textarea-height,10rem) min-h-(--w-textarea-height,10rem) w-full overflow-auto overscroll-contain whitespace-pre bg-(--w-input-bg,inherit)': textarea,
+            'w-textarea relative h-(--w-textarea-height,10rem) min-h-(--w-textarea-height,10rem) w-full overflow-auto overscroll-contain bg-(--w-input-bg,inherit) whitespace-pre': textarea,
             'resize-y': resize && textarea,
             'resize-none': !resize && textarea,
             'py---w-option-padding': textarea,
             'w-option w-option-padding-y': !textarea,
           }"
-          class="scrollbar-width-thin group/field overflow-x-auto overscroll-x-contain"
+          class="group/field scrollbar-width-thin overflow-x-auto overscroll-x-contain"
         ><slot
            name="before"
            v-bind="{modelValue, focused: false}"
@@ -101,9 +101,9 @@
           grid-cols-[auto_1fr_auto] overflow-hidden rounded-(--w-input-rounded,0.75rem) border border-solid
         "
         :class="{
-          'focus-within:border-focus focus-within:outline-focus/20 focus-within:outline-2': !isDisabled && !isReadonly && !unclickable,
+          'focus-within:border-focus focus-within:outline-2 focus-within:outline-focus/20': !isDisabled && !isReadonly && !unclickable,
           'cursor-text': !isDisabled,
-          'tone-negative border-tone-line': errorMessage,
+          'border-tone-line tone-negative': errorMessage,
           [borderClass ?? 'border-line']: !isDisabled,
           'border-line/50': isDisabled,
           'not-group-hover/seamless:border-transparent!': seamless && !focused && !errorMessage,
@@ -132,10 +132,10 @@
 
         <div
           v-if="icon"
-          class="flex h-full w-(--w-input-height,2.75rem) select-none items-center justify-center"
+          class="flex h-full w-(--w-input-height,2.75rem) items-center justify-center select-none"
           :class="{
             'text-description': !focused,
-            'tone-primary text-tone': focused,
+            'text-tone tone-primary': focused,
           }"
         >
           <component
@@ -155,7 +155,7 @@
         >
           <div
             v-if="allowDropFile && isDragging"
-            class="tone-primary text-tone bg-tone/10 pointer-events-none absolute inset-0.5 rounded-(--w-option-rounded)"
+            class="pointer-events-none absolute inset-0.5 rounded-(--w-option-rounded) bg-tone/10 text-tone tone-primary"
           >
             <FilePickerSvg
               :animate="isDragover"
@@ -164,7 +164,7 @@
           </div>
 
           <div
-            class="w-skeleton-w-32 flex gap-(--w-input-gap,0.25rem)"
+            class="flex gap-(--w-input-gap,0.25rem) w-skeleton-w-32"
             :class="{
               'not-has-[.w-option-has-bg]:px---w-option-padding': !icon && !textarea,
               'flex-wrap': !noWrap && !seamless,
@@ -178,10 +178,10 @@
 
             <div
               v-if="!errorMessage && ((placeholderSecure && !modelValue) || (textSecure && modelValue as string | true === true)) && (!asyncState.isAsync.value || !asyncState.value.value) && !focused"
-              class="tone-info bg-tone/10 pointer-events-none absolute inset-0.5 flex items-center justify-center rounded-(--w-option-rounded)"
+              class="pointer-events-none absolute inset-0.5 flex items-center justify-center rounded-(--w-option-rounded) bg-tone/10 tone-info"
             >
               <IconCheckSecret
-                class="tone-info text-tone"
+                class="text-tone tone-info"
                 :class="{
                   'square-6': !textarea,
                   'square-7': textarea,
@@ -200,7 +200,7 @@
                 'font-mono': mono,
                 'text-accent': !isDisabled,
                 'text-accent/50': isDisabled,
-                'scrollbar-width-thin min-h-(--w-textarea-height,10rem) w-full overflow-auto overscroll-contain': textarea,
+                'min-h-(--w-textarea-height,10rem) w-full scrollbar-width-thin overflow-auto overscroll-contain': textarea,
                 'h-(--w-textarea-height,10rem)': textarea && resize,
                 'absolute': hideInput || unclickable,
                 'opacity-0': textSecure && modelValue as string | true === true && (!asyncState.isAsync.value || !asyncState.value.value) && !focused,
@@ -214,7 +214,7 @@
 
                 <div
                   v-if="placeholder && textarea && hasNoValue && !focused"
-                  class="text-description p---w-option-padding pointer-events-none absolute"
+                  class="pointer-events-none absolute p---w-option-padding text-description"
                 >
                   {{ placeholder }}
                 </div>
@@ -234,7 +234,7 @@
                   :class="{
                     'w-0 max-w-0': hideInput,
                     'min-w-0': !$slots.prefix,
-                    'text-secure w-input-whitespace-pre-wrap break-all': textSecure && !isSecureVisible,
+                    'break-all text-secure w-input-whitespace-pre-wrap': textSecure && !isSecureVisible,
                     '[-webkit-text-fill-color:transparent]': textTransparent,
                     'opacity-0': placeholder && textarea && hasNoValue && !focused,
                     'py---w-option-padding': textarea,
@@ -340,7 +340,7 @@
           </Transition>
 
           <Transition
-            enter-active-class="motion-safe:transition-[width] ease-linear rounded-sm motion-safe:duration-(--debounce-duration)"
+            enter-active-class="rounded-sm ease-linear motion-safe:transition-[width] motion-safe:duration-(--debounce-duration)"
             enter-from-class="w-0"
             enter-to-class="w-full"
             leave-active-class="hidden"
@@ -348,7 +348,7 @@
             <div
               v-if="asyncState.timeout.value"
               :key="asyncState.timeout.value.toString()"
-              class="tone-primary bg-tone-fill relative h-full rounded-sm"
+              class="relative h-full rounded-sm bg-tone-fill tone-primary"
               :style="{'--debounce-duration': debounce + 'ms'}"
             />
           </Transition>

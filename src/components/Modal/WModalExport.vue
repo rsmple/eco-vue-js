@@ -13,7 +13,7 @@
         :semantic-type="SemanticType.PRIMARY"
       />
 
-      <div class="text-description mt-1 text-end text-xs">
+      <div class="mt-1 text-end text-xs text-description">
         {{ page }} / {{ pagesCount === null ? '…' : getCountText('pagesCount', pagesCount) }}
       </div>
     </div>
@@ -23,7 +23,7 @@
       class="mb-4 text-center"
     >
       <div v-if="loading || loadingExportValue">
-        <WSpinner class="square-[1.25em] inline" /> {{ getText('loading') }}
+        <WSpinner class="inline square-[1.25em]" /> {{ getText('loading') }}
       </div>
 
       <div v-else>

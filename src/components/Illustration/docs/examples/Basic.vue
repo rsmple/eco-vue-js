@@ -14,7 +14,7 @@
         {{ item.title }}
       </div>
 
-      <div class="text-description text-sm">
+      <div class="text-sm text-description">
         {{ item.description }}
       </div>
     </div>

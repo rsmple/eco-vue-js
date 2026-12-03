@@ -1,12 +1,12 @@
 <template>
   <WSkeleton
     v-if="isSkeleton"
-    class="w-skeleton-w-24 w-skeleton-h-8 w-skeleton-rounded-full"
+    class="w-skeleton-h-8 w-skeleton-rounded-full w-skeleton-w-24"
   />
 
   <button
     v-else
-    class="tone-positive surface-fill rounded-full px-3 py-1 text-sm font-semibold"
+    class="rounded-full surface-fill px-3 py-1 text-sm font-semibold tone-positive"
     :class="isReadonly ? 'cursor-default' : 'cursor-pointer'"
     :disabled="isReadonly"
     @click="$emit('water')"

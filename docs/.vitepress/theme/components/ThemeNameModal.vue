@@ -35,10 +35,10 @@
 
     <div
       v-if="share"
-      class="sm-not:px---inner-margin mt-6 grid grid-cols-2 gap-3 w-button-h-8"
+      class="mt-6 grid grid-cols-2 gap-3 w-button-h-8 sm-not:px---inner-margin"
     >
       <div>
-        <div class="text-xs text-description mb-2">
+        <div class="mb-2 text-xs text-description">
           Copy a link to this theme:
         </div>
 
@@ -51,7 +51,7 @@
       </div>
 
       <div>
-        <div class="text-xs text-description mb-2">
+        <div class="mb-2 text-xs text-description">
           Copy the resulting CSS:
         </div>
 
@@ -63,12 +63,12 @@
         </WButton>
       </div>
 
-      <p class="text-description col-span-2 text-xs">
+      <p class="col-span-2 text-xs text-description">
         Your themes are available on the <a
           :href="withBase('/guide/theming')"
           target="_blank"
           rel="noopener"
-          class="tone-primary text-tone hover:underline"
+          class="text-tone tone-primary hover:underline"
         >Theming page</a>, with every token to adjust.
       </p>
     </div>

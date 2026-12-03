@@ -20,11 +20,11 @@
   >
     <!-- The first line is the whole option in the field. -->
     <div class="grid grid-cols-[1fr_auto_auto_auto] items-center gap-2">
-      <span class="text-accent truncate">
+      <span class="truncate text-accent">
         <span class="font-semibold">{{ option.bed }}</span> · sown {{ dateFormatter.format(option.sownAt) }}
       </span>
 
-      <span class="tone-data-green text-tone text-xs font-semibold tabular-nums">+{{ option.sprouted }}</span>
+      <span class="text-xs font-semibold text-tone tabular-nums tone-data-green">+{{ option.sprouted }}</span>
       <span
         class="text-xs font-semibold tabular-nums"
         :class="option.lost ? 'tone-data-red text-tone' : 'text-subtle'"
@@ -38,7 +38,7 @@
         <span
           v-for="crop in option.crops"
           :key="crop"
-          class="bg-tone-soft text-tone rounded-full px-2 text-xs font-semibold"
+          class="rounded-full bg-tone-soft px-2 text-xs font-semibold text-tone"
           :class="cropToneMap[crop]"
         >
           {{ crop }}
@@ -55,7 +55,7 @@
         />
       </div>
 
-      <div class="text-description flex gap-3 text-xs">
+      <div class="flex gap-3 text-xs text-description">
         <span
           v-for="part in parts"
           :key="part.label"

@@ -1,6 +1,6 @@
 <template>
   <div
-    class="tone-primary bg-tone-soft w-skeleton w-skeleton-opacity-50 dark:w-skeleton-opacity-5 motion-safe:before:animate-ticker w-option-has-bg"
+    class="w-skeleton w-option-has-bg bg-tone-soft tone-primary w-skeleton-opacity-50 motion-safe:before:animate-ticker dark:w-skeleton-opacity-5"
     :style="{'--skeleton-width-internal': skeletonWidth + '%'}"
   >
     <slot />

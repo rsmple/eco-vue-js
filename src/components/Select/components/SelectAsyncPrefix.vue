@@ -31,7 +31,7 @@
 
     <div
       v-else
-      class="text-accent flex items-center gap-1 overflow-hidden px-1"
+      class="flex items-center gap-1 overflow-hidden px-1 text-accent"
     >
       <div>{{ numberFormatter.format(modelValue.length) }} {{ prefixText ?? 'items' }}</div>
 

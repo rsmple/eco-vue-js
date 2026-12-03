@@ -7,7 +7,7 @@
   <!-- Each tag brings its own tone and icon, with the unselect button inside the background. -->
   <div
     v-else
-    class="w-option w-option-has-bg bg-tone-soft text-tone grid max-w-max grid-cols-[auto_1fr_auto] items-center gap-1.5 font-semibold"
+    class="w-option w-option-has-bg grid max-w-max grid-cols-[auto_1fr_auto] items-center gap-1.5 bg-tone-soft font-semibold text-tone"
     :class="option.tone"
   >
     <component

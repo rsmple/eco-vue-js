@@ -9,7 +9,7 @@
       <div
         v-if="isBackdrop"
         :style="{zIndex: 99 + modalLayers.length * 2}"
-        class="bg-backdrop fixed inset-0 backdrop-blur"
+        class="fixed inset-0 bg-backdrop backdrop-blur"
       />
     </Transition>
 
@@ -23,7 +23,7 @@
         v-for="(layer, index) in modalLayers"
         :key="layer.id"
         :style="{zIndex: 102 + index * 2}"
-        class="no-scrollbar w-modal fixed inset-0 isolate flex items-center justify-center overflow-y-auto overscroll-none"
+        class="w-modal fixed inset-0 isolate flex no-scrollbar items-center justify-center overflow-y-auto overscroll-none"
       >
         <div class="h-[calc(100%+1px)]" />
 

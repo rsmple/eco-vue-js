@@ -1,12 +1,12 @@
 <template>
   <WRouterLink
     :to="to"
-    class="w-ripple-trigger group/overflow relative block py-1 no-underline"
+    class="group/overflow relative block py-1 no-underline w-ripple-trigger"
     :class="{
-      'tone-primary text-tone': isTextColor,
+      'text-tone tone-primary': isTextColor,
       'text-accent': !isTextColor,
       'px-1': even,
-      'w-nav-item-inset xl-not:pr-1 pl-2': !even,
+      'w-nav-item-inset pl-2 xl-not:pr-1': !even,
     }"
   >
     <Transition
@@ -17,7 +17,7 @@
     >
       <div
         v-if="!indent && (isActive || hasActive)"
-        class="w-nav-item-indicator tone-primary bg-tone-fill absolute left-0 top-0 h-full w-1"
+        class="w-nav-item-indicator absolute top-0 left-0 h-full w-1 bg-tone-fill tone-primary"
       />
     </Transition>
 
@@ -44,7 +44,7 @@
 
     <div class="[overflow:inherit]">
       <div
-        class="w-ripple w-ripple-hover relative grid items-center rounded-(--w-nav-item-rounded,var(--radius-lg)) pr-2"
+        class="w-ripple relative grid items-center rounded-(--w-nav-item-rounded,var(--radius-lg)) pr-2 w-ripple-hover"
         :class="{
           'before:opacity-10': hovered,
           'grid-cols-[1.5rem_1fr_auto]': iconLocal || $slots.icon,
@@ -69,8 +69,8 @@
           />
         </div>
 
-        <div class="last-not:pr-1 min-w-0 font-normal">
-          <span class="relative inline-flex max-w-full items-center whitespace-nowrap tracking-wide">
+        <div class="min-w-0 font-normal last-not:pr-1">
+          <span class="relative inline-flex max-w-full items-center tracking-wide whitespace-nowrap">
             <WTextOverflow class="min-w-0 leading-loose">
               {{ titleLocal }}
             </WTextOverflow>
@@ -84,14 +84,14 @@
 
             <WSkeleton
               v-else
-              class="w-skeleton-w-10 ml-1 inline-flex shrink-0"
+              class="ml-1 inline-flex shrink-0 w-skeleton-w-10"
             />
 
             <WCounter
               v-if="!skeleton && counter !== undefined && counter !== 0"
               :count="counter"
               :trigger="1"
-              class="text-2xs absolute -top-2.5 right-[-1em]"
+              class="absolute -top-2.5 right-[-1em] text-2xs"
             />
           </span>
         </div>

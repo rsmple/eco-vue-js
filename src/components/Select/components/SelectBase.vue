@@ -130,7 +130,7 @@
 
           <div
             v-else
-            class="text-description w-option w-option-padding-y flex items-center"
+            class="w-option w-option-padding-y flex items-center text-description"
           >
             {{ getText('startTyping') }}
           </div>
@@ -138,9 +138,9 @@
 
         <div
           v-if="isFetching || (!optionsFiltered.length && !isModelValueSearch && (!createOption || optionsWithCreated.length))"
-          class="w-select-option first:pt---w-select-option-padding last:pb---w-select-option-padding text-description"
+          class="w-select-option text-description first:pt---w-select-option-padding last:pb---w-select-option-padding"
         >
-          <div class="w-option flex cursor-default select-none items-center">
+          <div class="w-option flex cursor-default items-center select-none">
             {{ isFetching ? getText('loading') : !search && emptyStub ? emptyStub : search ? getText('noMatch') : getText('nothingToShow') }}
           </div>
         </div>

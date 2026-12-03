@@ -2,7 +2,7 @@
   <div>
     <div
       v-if="title"
-      class="text-accent mb-2 text-xs font-semibold"
+      class="mb-2 text-xs font-semibold text-accent"
     >
       <WSkeleton v-if="isSkeleton" />
       
@@ -13,12 +13,12 @@
 
     <WSkeleton
       v-if="isSkeleton"
-      class="w-skeleton-rounded-2xl w-skeleton-h-sm w-skeleton-w-full"
+      class="w-skeleton-h-sm w-skeleton-rounded-2xl w-skeleton-w-full"
     />
 
     <WInfiniteListScrollingElement
       v-else
-      class="sm-not:border-y h-96 overflow-y-auto border-solid border-line sm:rounded-2xl sm:border"
+      class="h-96 overflow-y-auto border-solid border-line sm:rounded-2xl sm:border sm-not:border-y"
     >
       <SelectAsyncList
         :model-value="modelValue"

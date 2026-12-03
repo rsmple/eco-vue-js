@@ -10,7 +10,7 @@
     class="w-option grid grid-cols-[auto_1fr_auto] items-center gap-2"
   >
     <span
-      class="bg-tone-fill size-2.5 rounded-full"
+      class="size-2.5 rounded-full bg-tone-fill"
       :class="option ? kindToneMap[option.kind] : 'tone-data-gray'"
     />
 

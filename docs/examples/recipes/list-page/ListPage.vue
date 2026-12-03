@@ -1,15 +1,15 @@
 <template>
   <div class="vp-raw grid gap-6">
-    <div class="sm:w-page-bleed grid grid-cols-2 gap-3 lg:grid-cols-4">
+    <div class="grid grid-cols-2 gap-3 sm:w-page-bleed lg:grid-cols-4">
       <WCard
         v-for="stat in STATS"
         :key="stat.title"
         :title="stat.title"
       >
-        <span class="text-accent text-2xl font-semibold tabular-nums">{{ stat.value }}</span>
+        <span class="text-2xl font-semibold text-accent tabular-nums">{{ stat.value }}</span>
 
         <span
-          class="bg-tone-soft text-tone w-fit rounded-md px-1.5 text-xs font-medium"
+          class="w-fit rounded-md bg-tone-soft px-1.5 text-xs font-medium text-tone"
           :class="stat.tone"
         >{{ stat.change }}</span>
       </WCard>

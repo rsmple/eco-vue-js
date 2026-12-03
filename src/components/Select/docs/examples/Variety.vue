@@ -14,9 +14,9 @@
   >
     <!-- A legend for the calendar strip, above the options. -->
     <template #content>
-      <div class="text-description flex gap-3 px---w-select-option-padding pt-2 text-xs">
-        <span class="flex items-center gap-1"><span class="bg-data-teal size-2 rounded-full" /> Sow</span>
-        <span class="flex items-center gap-1"><span class="bg-data-amber size-2 rounded-full" /> Harvest</span>
+      <div class="flex gap-3 px---w-select-option-padding pt-2 text-xs text-description">
+        <span class="flex items-center gap-1"><span class="size-2 rounded-full bg-data-teal" /> Sow</span>
+        <span class="flex items-center gap-1"><span class="size-2 rounded-full bg-data-amber" /> Harvest</span>
       </div>
     </template>
   </WSelectAsync>

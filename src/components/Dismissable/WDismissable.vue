@@ -9,7 +9,7 @@
     <div
       v-if="isOpen"
       ref="container"
-      class="no-scrollbar snap-y snap-mandatory snap-always overflow-scroll overflow-y-auto overscroll-contain motion-safe:scroll-smooth"
+      class="snap-y snap-mandatory snap-always no-scrollbar overflow-scroll overflow-y-auto overscroll-contain motion-safe:scroll-smooth"
     >
       <button
         class="square-full snap-start"

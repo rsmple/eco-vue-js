@@ -3,8 +3,8 @@
     v-bind="$attrs"
     ref="element"
     class="
-      not-print:shadow-md bg-default text-black-default light relative isolate grid
-      h-[29.62cm] w-[21.01cm] break-before-page grid-cols-1 grid-rows-[auto_1fr] overflow-hidden px-[1.3cm] py-[1.5cm]
+      light relative isolate grid h-[29.62cm] w-[21.01cm] break-before-page
+      grid-cols-1 grid-rows-[auto_1fr] overflow-hidden bg-default px-[1.3cm] py-[1.5cm] text-black-default not-print:shadow-md
     "
     :class="{
       '[counter-increment:page]': !empty,
@@ -21,7 +21,7 @@
         <div class="min-w-0">
           <div
             class="
-              tone-primary text-tone text-2xs mb-1.5 font-semibold uppercase tracking-[0.16em]
+              mb-1.5 text-2xs font-semibold tracking-[0.16em] text-tone uppercase tone-primary
               [counter-increment:section] before:mr-1 before:[--tw-content:counters(section,'.',decimal-leading-zero)]
             "
           >
@@ -31,7 +31,7 @@
             >— {{ eyebrow }}</span>
           </div>
 
-          <h2 class="text-black-default text-4xl font-bold leading-none tracking-tight">
+          <h2 class="text-4xl leading-none font-bold tracking-tight text-black-default">
             {{ title }}
           </h2>
         </div>
@@ -58,7 +58,7 @@
       <slot v-bind="{updateOverflow, INNER_CLASS}" />
     </div>
 
-    <div class="text-2xs absolute inset-x-[1.3cm] bottom-[0.85cm] grid grid-cols-[1fr_auto_1fr] items-center gap-4 text-gray-400">
+    <div class="absolute inset-x-[1.3cm] bottom-[0.85cm] grid grid-cols-[1fr_auto_1fr] items-center gap-4 text-2xs text-gray-400">
       <div
         v-if="logoComponent || $slots.logo"
         class="grid grid-cols-[auto_1fr] items-center gap-3"
@@ -81,7 +81,7 @@
 
       <div
         v-if="!empty"
-        class="col-start-3 justify-self-end font-semibold uppercase tracking-[0.12em]"
+        class="col-start-3 justify-self-end font-semibold tracking-[0.12em] uppercase"
       >
         {{ getText('page') }} <span class="before:[--tw-content:counter(page)]" />
       </div>
@@ -90,16 +90,16 @@
     <div
       v-if="title && topTitle"
       class="
-        tone-primary text-2xs before:text-tone absolute inset-x-[1.3cm] top-[0.9cm] font-semibold uppercase tracking-[0.16em]
-        text-gray-400 before:mr-1 before:[--tw-content:counters(section,'.',decimal-leading-zero)]
+        absolute inset-x-[1.3cm] top-[0.9cm] text-2xs font-semibold tracking-[0.16em] text-gray-400 uppercase tone-primary
+        before:mr-1 before:text-tone before:[--tw-content:counters(section,'.',decimal-leading-zero)]
       "
     >{{ title }}</div>
 
     <div
       v-if="watermark"
-      class="pointer-events-none absolute inset-0 z-10 flex select-none items-center justify-center overflow-hidden"
+      class="pointer-events-none absolute inset-0 z-10 flex items-center justify-center overflow-hidden select-none"
     >
-      <div class="rotate-[-60deg] text-center text-[10rem] font-semibold leading-none text-gray-400/10">
+      <div class="rotate-[-60deg] text-center text-[10rem] leading-none font-semibold text-gray-400/10">
         {{ watermark }}
       </div>
     </div>

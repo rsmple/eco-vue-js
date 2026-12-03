@@ -18,7 +18,7 @@
             no-margin
           />
 
-          <span class="text-description text-sm whitespace-nowrap">
+          <span class="text-sm whitespace-nowrap text-description">
             {{ count }} plants
           </span>
         </div>
@@ -26,7 +26,7 @@
 
       <template #default="{item, skeleton, position}">
         <div class="flex items-baseline gap-3 border-t border-solid border-line-subtle px-4 py-2">
-          <span class="text-description w-6 text-right text-sm">
+          <span class="w-6 text-right text-sm text-description">
             {{ position + 1 }}
           </span>
 

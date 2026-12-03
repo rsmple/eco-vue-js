@@ -71,7 +71,7 @@
         "
         :class="{
           'cursor-text': !isDisabled,
-          'tone-negative border-tone-line': field.errorMessage,
+          'border-tone-line tone-negative': field.errorMessage,
           [borderClass ?? 'border-line']: !isDisabled,
           'border-line/50': isDisabled,
         }"
@@ -84,7 +84,7 @@
           "
         >
           <div
-            class="w-skeleton-w-32 not-has-[.w-option-has-bg]:px---w-option-padding flex gap-(--w-input-gap,0.25rem)"
+            class="flex gap-(--w-input-gap,0.25rem) w-skeleton-w-32 not-has-[.w-option-has-bg]:px---w-option-padding"
             :class="{'w-full min-w-max': noWrap}"
           >
             <slot

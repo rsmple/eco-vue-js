@@ -33,7 +33,7 @@
       :class="{
         'w-hover-circle': !disabled,
         'text-(--w-button-more-color,var(--color-description))': !isOpen || isCustomAnchor,
-        'tone-primary text-tone': isOpen && !isCustomAnchor,
+        'text-tone tone-primary': isOpen && !isCustomAnchor,
       }"
     >
       <component

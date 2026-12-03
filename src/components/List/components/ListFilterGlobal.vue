@@ -34,7 +34,7 @@
 
     <div class="mx---inner-margin my-8 h-0.5 rounded bg-line" />
 
-    <div class="px---inner-margin grid grid-cols-2 gap-4">
+    <div class="grid grid-cols-2 gap-4 px---inner-margin">
       <slot name="bottom" />
 
       <WButton

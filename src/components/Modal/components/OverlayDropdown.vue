@@ -16,7 +16,7 @@
         <h2
           v-if="regions.title.length"
           :id="titleId"
-          class="text-accent pb-2 text-center text-lg font-semibold text-balance"
+          class="pb-2 text-center text-lg font-semibold text-balance text-accent"
         >
           <OverlayRegion :parts="regions.title" />
         </h2>
@@ -54,7 +54,7 @@
       v-if="regions.actions.length"
       #footer
     >
-      <div class="gap---inner-margin flex flex-col p-(--w-frame-padding) pb-4 [--w-frame-padding:--spacing(3)]">
+      <div class="flex flex-col gap---inner-margin p-(--w-frame-padding) pb-4 [--w-frame-padding:--spacing(3)]">
         <OverlayRegion :parts="regions.actions" />
       </div>
     </template>
@@ -102,7 +102,7 @@
               frameClass ?? 'w-dropdown-frame',
               // Content with a title is a dialog, such as a small form: it keeps to a width and a height, and what is in it scrolls between its title and buttons.
               // A list of options, such as a filter's, sizes to its content up to that width. Fields have no width of their own, so a form of fields, such as a text filter, keeps to the smallest width.
-              regions.title.length ? [options?.fitContent ? 'w-max min-w-[min(18rem,calc(100vw-2rem))] max-w-[min(24rem,calc(100vw-2rem))]' : 'w-[min(24rem,calc(100vw-2rem))]', 'max-h-112'] : undefined,
+              regions.title.length ? [options?.fitContent ? 'w-max max-w-[min(24rem,calc(100vw-2rem))] min-w-[min(18rem,calc(100vw-2rem))]' : 'w-[min(24rem,calc(100vw-2rem))]', 'max-h-112'] : undefined,
               hasTip ? isBeside ? 'w-tooltip-center-y' : 'w-tooltip-center-x' : undefined,
               hasTip && (isBeside && isLeft ? 'w-tip-edge-right' : isBeside && isRight ? 'w-tip-edge-left' : !isBeside && isTop ? 'w-tip-edge-bottom' : 'w-tip-edge-top'),
               cornered && frameClass === undefined && {
@@ -121,14 +121,14 @@
             <h2
               v-if="regions.title.length"
               :id="titleId"
-              class="text-accent contain-inline-size px-(--w-frame-padding) pt-(--w-frame-padding) pb-2 text-base font-semibold"
+              class="px-(--w-frame-padding) pt-(--w-frame-padding) pb-2 text-base font-semibold text-accent contain-inline-size"
             >
               <OverlayRegion :parts="regions.title" />
             </h2>
 
             <div
               v-if="regions.subtitle.length"
-              class="contain-inline-size pb-2"
+              class="pb-2 contain-inline-size"
             >
               <OverlayRegion :parts="regions.subtitle" />
             </div>
@@ -153,7 +153,7 @@
             <!-- The content's buttons, pinned under what scrolls. -->
             <div
               v-if="regions.actions.length"
-              class="contain-inline-size flex gap-2 p-(--w-frame-padding)"
+              class="flex gap-2 p-(--w-frame-padding) contain-inline-size"
               :class="{'flex-col': options?.actionsCol}"
             >
               <OverlayRegion :parts="regions.actions" />

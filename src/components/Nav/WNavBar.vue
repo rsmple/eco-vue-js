@@ -9,8 +9,8 @@
       v-if="isOpen && isTablet"
       :title="getText('clickToClose')"
       class="
-        bg-backdrop no-scrollbar fixed left-0 top-0 size-full
-        overflow-y-auto overflow-x-hidden overscroll-contain backdrop-blur print:hidden
+        fixed top-0 left-0 size-full no-scrollbar overflow-x-hidden
+        overflow-y-auto overscroll-contain bg-backdrop backdrop-blur print:hidden
       "
       :style="{zIndex: BASE_ZINDEX_NAV_BAR}"
       @click.stop.prevent="close"
@@ -22,8 +22,8 @@
   <nav
     ref="nav"
     class="
-      w-nav-bar fixed left-(--w-left-margin,0px) top-0 flex h-full flex-col overflow-hidden
-      motion-safe:transition-[clip-path] motion-safe:duration-200 [clip-path:inset(-2rem)] print:hidden
+      w-nav-bar fixed top-0 left-(--w-left-margin,0px) flex h-full flex-col overflow-hidden
+      [clip-path:inset(-2rem)] motion-safe:transition-[clip-path] motion-safe:duration-200 print:hidden
     "
     :class="[{
       'xl-not:[clip-path:inset(-2rem_calc(100%+2rem)_-2rem_-2rem)]': !isOpen,
@@ -33,16 +33,16 @@
     <WRouterLink
       v-if="$slots.brand && brandTo"
       :to="brandTo"
-      class="w-nav-bar-brand w-ripple-trigger h---header-height flex shrink-0 no-underline"
+      class="w-nav-bar-brand flex h---header-height shrink-0 no-underline w-ripple-trigger"
     >
-      <div class="w-ripple w-ripple-hover tone-primary text-tone relative flex items-center justify-center rounded-(--w-nav-item-rounded)">
+      <div class="w-ripple relative flex items-center justify-center rounded-(--w-nav-item-rounded) text-tone w-ripple-hover tone-primary">
         <slot name="brand" />
       </div>
     </WRouterLink>
 
     <div
       v-else-if="$slots.brand"
-      class="w-nav-bar-brand h---header-height flex shrink-0"
+      class="w-nav-bar-brand flex h---header-height shrink-0"
     >
       <slot name="brand" />
     </div>
@@ -60,8 +60,8 @@
   </nav>
 
   <div
-    class="w-nav-bar-toggle square---header-height w-ripple fixed left-(--w-left-margin,0px) top-0 flex cursor-pointer items-center justify-start xl:hidden print:hidden"
-    :class="{'tone-primary text-tone': isOpen}"
+    class="w-nav-bar-toggle w-ripple fixed top-0 left-(--w-left-margin,0px) flex square---header-height cursor-pointer items-center justify-start xl:hidden print:hidden"
+    :class="{'text-tone tone-primary': isOpen}"
     :style="{zIndex: BASE_ZINDEX_NAV_BAR}"
     @click.stop="toggle"
   >

@@ -1,7 +1,7 @@
 <template>
   <div
     v-if="$slots.header"
-    class="w-list-header list:left---left-inner list:w---width-inner list:sticky"
+    class="w-list-header list:sticky list:left---left-inner list:w---width-inner"
   >
     <slot
       name="header"
@@ -129,7 +129,7 @@
           :active="isShift"
           :aria-pressed="isShift"
           :tooltip-text="getText('selectRange')"
-          class="last-not:border-r border-solid border-line"
+          class="border-solid border-line last-not:border-r"
           @click="$emit('set:is-selecting')"
         >
           <template #tooltip>
@@ -138,8 +138,8 @@
                 {{ getText('selectRange') }}
               </div>
 
-              <div class="text-description whitespace-nowrap">
-                <IconShift class="square-4 mt-[-0.25em] inline" /> Shift
+              <div class="whitespace-nowrap text-description">
+                <IconShift class="mt-[-0.25em] inline square-4" /> Shift
               </div>
             </div>
           </template>
@@ -151,7 +151,7 @@
           :loading="isRefetchingAll"
           :active="isRefetchingAll"
           :tooltip-text="getText('refetch')"
-          class="last-not:border-r border-solid border-line"
+          class="border-solid border-line last-not:border-r"
           @click="refetchAll"
         />
 
@@ -160,7 +160,7 @@
           :ordering="ordering"
           :fields="fieldsVisible"
           :query-params="queryParams"
-          class="last-not:border-r border-solid border-line"
+          class="border-solid border-line last-not:border-r"
           @update:ordering="$emit('update:ordering', $event)"
         />
 

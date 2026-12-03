@@ -2,7 +2,7 @@
   <div class="grid max-w-full grid-cols-[1fr_auto] gap-4">
     <div
       tabindex="0"
-      class="group/hover-circle relative select-none px-4 py-3.5"
+      class="group/hover-circle relative px-4 py-3.5 select-none"
       :class="{
         'cursor-not-allowed': disabled,
         'cursor-grab': !disabled && !readonly,
@@ -23,7 +23,7 @@
           :style="{width: `${ rangeScale(cursor ?? modelValue) * 100 }%`}"
         >
           <div
-            class="square-4 relative right-0 -mr-2 rounded-full bg-inherit motion-safe:transition-transform"
+            class="relative right-0 -mr-2 square-4 rounded-full bg-inherit motion-safe:transition-transform"
             :class="{
               'scale-180': isMoveStarted,
               'hover:scale-200': !readonly && !isMoveStarted,
@@ -40,7 +40,7 @@
       >
         <div
           v-if="errorMessage"
-          class="tone-negative text-tone absolute -bottom-4 right-0 pt-0.5 text-xs font-normal"
+          class="absolute right-0 -bottom-4 pt-0.5 text-xs font-normal text-tone tone-negative"
         >
           {{ errorMessage }}
         </div>

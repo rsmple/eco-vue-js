@@ -3,7 +3,7 @@
     <div class="mr-auto grid gap-1">
       <div
         v-if="eyebrow"
-        class="text-description text-xs font-semibold tracking-wider uppercase"
+        class="text-xs font-semibold tracking-wider text-description uppercase"
       >
         {{ eyebrow }}
       </div>
@@ -20,7 +20,7 @@
 
       <p
         v-if="description || $slots.description"
-        class="text-description max-w-prose text-sm text-pretty"
+        class="max-w-prose text-sm text-pretty text-description"
       >
         <slot name="description">
           {{ description }}

@@ -42,7 +42,7 @@
 
       <div
         v-else
-        class="text-description w-option w-option-padding-y flex items-center"
+        class="w-option w-option-padding-y flex items-center text-description"
       >
         {{ getText('startTyping') }}
       </div>
@@ -113,7 +113,7 @@
             'pt---w-select-option-padding': !noPadding && !allowCreate,
           }"
         >
-          <div class="w-option flex cursor-default select-none items-center">
+          <div class="w-option flex cursor-default items-center select-none">
             {{ emptyStub ?? (search ? getText('noMatch') : getText('nothingToShow')) }}
           </div>
         </div>

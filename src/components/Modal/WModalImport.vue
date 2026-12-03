@@ -11,7 +11,7 @@
           class="h-1.5"
         />
 
-        <div class="text-description mt-1 text-end text-xs">
+        <div class="mt-1 text-end text-xs text-description">
           {{ itemIndex }} / {{ items.length }}
         </div>
       </div>

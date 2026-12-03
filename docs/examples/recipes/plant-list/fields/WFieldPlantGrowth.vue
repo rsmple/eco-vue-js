@@ -3,11 +3,11 @@
     :skeleton="skeleton"
     allow-open
   >
-    <span class="tone-data-green flex items-center gap-2">
+    <span class="flex items-center gap-2 tone-data-green">
       <!-- A sparkline of the last six months, scaled to the plant's own range. -->
       <svg
         viewBox="0 0 50 16"
-        class="text-tone h-4 w-12 shrink-0 overflow-visible"
+        class="h-4 w-12 shrink-0 overflow-visible text-tone"
         fill="none"
       >
         <polyline
@@ -24,7 +24,7 @@
         />
       </svg>
 
-      <span class="text-tone text-xs font-semibold tabular-nums">+{{ gain }} cm</span>
+      <span class="text-xs font-semibold text-tone tabular-nums">+{{ gain }} cm</span>
     </span>
   </WListCardField>
 </template>

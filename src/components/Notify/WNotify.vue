@@ -4,7 +4,7 @@
     so the toasts show at the top edge, over the header or the modal's title.
   -->
   <div
-    class="sm-not:top-[max(env(safe-area-inset-top),0.5rem)] fixed isolate z-10000"
+    class="fixed isolate z-10000 sm-not:top-[max(env(safe-area-inset-top),0.5rem)]"
     :class="{
       'sm:top-[max(env(safe-area-inset-top),0.5rem)]': isTop,
       'sm:bottom-[max(env(safe-area-inset-bottom),0.5rem)]': !isTop,
@@ -28,7 +28,7 @@
         :class="isCenter ? 'justify-center' : 'justify-end'"
       >
         <div class="min-h-0">
-          <div class="surface-dropdown border-line-subtle text-description my-1.5 rounded-full border border-solid px-3 py-1 text-xs shadow-lg">
+          <div class="my-1.5 rounded-full border border-solid border-line-subtle surface-dropdown px-3 py-1 text-xs text-description shadow-lg">
             {{ getCountText('moreCount', notifyCenterToastHiddenCount) }}
           </div>
         </div>

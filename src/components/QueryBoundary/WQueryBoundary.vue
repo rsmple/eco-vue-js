@@ -18,15 +18,15 @@
         @click.prevent.stop
       >
         <div
-          class="bg-surface flex max-w-full items-center gap-3 rounded-xl py-1.5 pr-1.5 pl-3 text-xs shadow-md"
+          class="flex max-w-full items-center gap-3 rounded-xl bg-surface py-1.5 pr-1.5 pl-3 text-xs shadow-md"
           role="alert"
         >
-          <span class="text-accent min-w-0">{{ message }}</span>
+          <span class="min-w-0 text-accent">{{ message }}</span>
 
           <WButton
             v-if="isRetryableError(failedQuery.error.value)"
             :semantic-type="SemanticType.SECONDARY"
-            class="w-button-h-7 shrink-0 text-xs"
+            class="shrink-0 text-xs w-button-h-7"
             @click="retry"
           >
             {{ getText('retry') }}

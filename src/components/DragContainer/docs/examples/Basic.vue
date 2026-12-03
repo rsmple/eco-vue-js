@@ -7,21 +7,21 @@
       <template #default="{item, index, container, initDrag}">
         <div
           v-bind="container"
-          class="bg-surface mb-2 flex items-center gap-3 rounded-xl border border-solid border-line-subtle p-3"
+          class="mb-2 flex items-center gap-3 rounded-xl border border-solid border-line-subtle bg-surface p-3"
         >
           <IconDrag
-            class="text-description square-5 cursor-grab"
+            class="square-5 cursor-grab text-description"
             @mousedown="initDrag"
           />
 
-          <span class="text-description w-4">{{ index + 1 }}</span>
+          <span class="w-4 text-description">{{ index + 1 }}</span>
 
           <span>{{ item }}</span>
         </div>
       </template>
     </WDragContainer>
 
-    <span class="text-description text-sm">Saved order: {{ steps.join(' → ') }}</span>
+    <span class="text-sm text-description">Saved order: {{ steps.join(' → ') }}</span>
   </div>
 </template>
 

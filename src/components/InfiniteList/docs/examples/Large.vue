@@ -26,7 +26,7 @@
         </WButton>
       </form>
 
-      <span class="text-description text-sm tabular-nums">
+      <span class="text-sm text-description tabular-nums">
         {{ rendered }} of {{ count.toLocaleString('en') }} rows rendered
       </span>
     </div>
@@ -45,7 +45,7 @@
           <div
             class="event-row flex h-9 items-center gap-3 border-b border-solid border-line-subtle px-4 text-sm"
           >
-            <span class="text-description w-12 text-right tabular-nums">
+            <span class="w-12 text-right text-description tabular-nums">
               {{ position + 1 }}
             </span>
 
@@ -59,7 +59,7 @@
                 {{ item.level }}
               </span>
 
-              <span class="text-description w-12 tabular-nums">
+              <span class="w-12 text-description tabular-nums">
                 {{ timeFormatter.format(item.at) }}
               </span>
 

@@ -8,7 +8,7 @@
   >
     <div
       v-if="error"
-      class="text-accent flex flex-col items-center px-8 py-24 text-center"
+      class="flex flex-col items-center px-8 py-24 text-center text-accent"
     >
       <div class="text-4xl font-semibold">
         {{ getText('errorTitle') }}

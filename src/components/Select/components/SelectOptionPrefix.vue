@@ -22,7 +22,7 @@
 
   <div
     v-else
-    class="text-accent group/model relative grid grid-cols-[1fr_auto] items-center"
+    class="group/model relative grid grid-cols-[1fr_auto] items-center text-accent"
   >
     <slot
       name="option"
@@ -34,7 +34,7 @@
       v-if="!disableClear"
       :loading="loading"
       :disabled="disabled"
-      class="ml-1 mr-2"
+      class="mr-2 ml-1"
       @mousedown.stop.prevent=""
       @click.stop.prevent="$emit('unselect', option)"
     />

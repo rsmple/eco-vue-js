@@ -2,7 +2,7 @@
   <div class="grid max-w-full grid-cols-[1fr_auto] gap-4">
     <div
       tabindex="0"
-      class="group/hover-circle relative select-none p-4 last:col-span-2"
+      class="group/hover-circle relative p-4 select-none last:col-span-2"
       :class="{
         'cursor-not-allowed': disabled,
         'cursor-grab': !disabled && !readonly,
@@ -30,7 +30,7 @@
           />
 
           <div
-            class="square-4 absolute left-0 -ml-2 rounded-full bg-(--w-slider-from,var(--color-primary)) motion-safe:transition-transform"
+            class="absolute left-0 -ml-2 square-4 rounded-full bg-(--w-slider-from,var(--color-primary)) motion-safe:transition-transform"
             :class="{
               'scale-180': isCursorFrom === true,
               'hover:scale-200': !readonly && isCursorFrom === null,
@@ -38,7 +38,7 @@
           />
 
           <div
-            class="square-4 absolute right-0 -mr-2 rounded-full bg-(--w-slider-to,var(--color-primary)) motion-safe:transition-transform"
+            class="absolute right-0 -mr-2 square-4 rounded-full bg-(--w-slider-to,var(--color-primary)) motion-safe:transition-transform"
             :class="{
               'scale-180': isCursorFrom === false,
               'hover:scale-200': !readonly && isCursorFrom === null,
@@ -55,7 +55,7 @@
       >
         <div
           v-if="errorMessage"
-          class="tone-negative text-tone absolute -bottom-4 right-0 pt-0.5 text-xs font-normal"
+          class="absolute right-0 -bottom-4 pt-0.5 text-xs font-normal text-tone tone-negative"
         >
           {{ errorMessage }}
         </div>

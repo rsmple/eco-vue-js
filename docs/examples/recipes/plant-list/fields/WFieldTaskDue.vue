@@ -2,7 +2,7 @@
   <WListCardField
     :skeleton="skeleton"
     allow-open
-    :class="{'tone-negative text-tone': item.due < today}"
+    :class="{'text-tone tone-negative': item.due < today}"
   >
     {{ dateFormat(item.due, {year: 'auto'}) }}
   </WListCardField>

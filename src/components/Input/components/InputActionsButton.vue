@@ -2,12 +2,12 @@
   <button
     :disabled="disabled"
     :class="{
-      'w-ripple w-ripple-hover cursor-pointer': !disabled,
+      'w-ripple cursor-pointer w-ripple-hover': !disabled,
       'cursor-not-allowed': disabled,
       'h-[calc(var(--w-input-height,2.75rem)-2px)]': top,
       'h-full': !top,
     }"
-    class="text-description relative flex w-[calc(var(--w-input-height,2.75rem)-2px)] select-none items-center justify-center rounded-(--w-input-rounded,0.75rem) bg-(--w-input-bg,inherit)"
+    class="relative flex w-[calc(var(--w-input-height,2.75rem)-2px)] items-center justify-center rounded-(--w-input-rounded,0.75rem) bg-(--w-input-bg,inherit) text-description select-none"
     :aria-label="label ?? tooltipText"
     :aria-disabled="disabled"
     :aria-pressed="pressed"

@@ -10,7 +10,7 @@
       <div
         ref="container"
         :role="skeleton ? undefined : 'listitem'"
-        class="w-list-item w-skeleton-static group/row relative"
+        class="w-list-item group/row relative w-skeleton-static"
         :class="{
           [cardWrapperClass ?? '']: true,
           'w-ripple-trigger-list': isActionShown,
@@ -29,25 +29,25 @@
       >
         <div
           v-if="mobile"
-          class="tone-primary bg-tone-fill @sm:hidden pointer-events-none absolute left-0 top-0 h-full w-2 motion-safe:transition-[translate,opacity] motion-safe:duration-200"
+          class="pointer-events-none absolute top-0 left-0 h-full w-2 bg-tone-fill tone-primary motion-safe:transition-[translate,opacity] motion-safe:duration-200 @sm:hidden"
           :class="{'-translate-x-2 opacity-0': !selected}"
         />
 
         <div
           v-if="!card"
-          class="w-list-item-sticky left---left-inner bg-surface @max-lg:hidden sticky z-1"
+          class="w-list-item-sticky sticky left---left-inner z-1 bg-surface @max-lg:hidden"
           :class="{
             'width-(--w-list-header-rounded,1rem)': !allowSelect,
           }"
         >
-          <div class="w-list-mask bg-surface w---left-inner absolute right-full top-0 -z-1 h-full" />
+          <div class="w-list-mask absolute top-0 right-full -z-1 h-full w---left-inner bg-surface" />
 
           <div
             class="h-full rounded-l-(--w-list-rounded,unset)"
             :class="{
               'border border-r-0': hasBorder,
               'border-line': hasBorder && !selected,
-              'tone-primary border-tone-line': hasBorder && selected,
+              'border-tone-line tone-primary': hasBorder && selected,
               'rounded-bl-[unset]!': isOpen,
               'border-b-transparent': hasBorder && isOpen,
               'pl-px': !hasBorder,
@@ -59,11 +59,11 @@
               v-if="allowSelect && skeleton"
               class="flex h-full px-(--w-list-padding,1rem)"
               :class="{
-                'pt-(--w-list-align-top,1.125rem) items-start': alignTop,
+                'items-start pt-(--w-list-align-top,1.125rem)': alignTop,
                 'items-center': !alignTop,
               }"
             >
-              <div class="square-[1.5em] border-line rounded-md border border-solid opacity-70 [font-size:var(--w-checkbox-size)]" />
+              <div class="square-[1.5em] rounded-md border border-solid border-line [font-size:var(--w-checkbox-size)] opacity-70" />
             </div>
 
             <WCheckbox
@@ -84,15 +84,15 @@
         </div>
 
         <div
-          class="w-list-item-middle sm-not:px---inner-margin isolate"
+          class="w-list-item-middle isolate sm-not:px---inner-margin"
           :class="{
             [cardClass ?? '']: true,
             '[contain-intrinsic-size:auto_3rem] [content-visibility:auto]': contentVisibility,
             'col-[2/-2] grid grid-cols-subgrid': !card,
-            'w-list-card-surface card:p-(--w-list-card-padding,1rem) grid grid-cols-(--w-list-grid-cols) [grid-template-areas:var(--w-list-grid-areas)]': card,
+            'w-list-card-surface grid grid-cols-(--w-list-grid-cols) [grid-template-areas:var(--w-list-grid-areas)] card:p-(--w-list-card-padding,1rem)': card,
             'sm:border-y': hasBorder,
             'border-line': hasBorder && !selected,
-            'tone-primary border-tone-line': hasBorder && selected,
+            'border-tone-line tone-primary': hasBorder && selected,
             'sm:border': card && hasBorder,
             'border-b-transparent': !card && hasBorder && isOpen,
           }"
@@ -106,7 +106,7 @@
             class="w-ripple-stop self-start"
             :class="[cardSelectClass, {
               'opacity-50': allowSelectHover,
-              'p---inner-margin -my---inner-margin -mr---inner-margin justify-end': !overlaySelect,
+              '-my---inner-margin -mr---inner-margin justify-end p---inner-margin': !overlaySelect,
               'z-1 m-(--w-list-card-overlay-inset,0.25rem) justify-self-start p-1.5': overlaySelect,
             }]"
             :style="{gridArea: overlaySelect ?? AREA_SELECT}"
@@ -117,12 +117,12 @@
             <div
               v-for="field in skeletonFields"
               :key="field.meta.label"
-              class="list:pr-3 list:first-not:pl-3 grid grid-cols-1"
+              class="grid grid-cols-1 list:pr-3 list:first-not:pl-3"
               :class="[field.meta.cssClass, field.meta.skeletonClass, columnDataMap[field.meta.label]!.baseClass]"
               :style="columnDataMap[field.meta.label]!.style"
             >
               <div
-                class="tone-primary bg-tone-soft w-skeleton w-option-has-bg"
+                class="w-skeleton w-option-has-bg bg-tone-soft tone-primary"
                 :style="{'--skeleton-width-internal': getSkeletonWidth(field.meta.label, position) + '%'}"
               />
             </div>
@@ -144,12 +144,12 @@
             <template #default="{field, item: fieldItem, nested, column}">
               <div
                 v-if="skeleton && !field.meta.customSkeleton"
-                class="list:pr-3 list:first-not:pl-3 grid grid-cols-1"
+                class="grid grid-cols-1 list:pr-3 list:first-not:pl-3"
                 :class="[field.meta.cssClass, field.meta.skeletonClass, column.baseClass]"
                 :style="card && nested ? undefined : column.style"
               >
                 <div
-                  class="tone-primary bg-tone-soft w-skeleton w-option-has-bg"
+                  class="w-skeleton w-option-has-bg bg-tone-soft tone-primary"
                   :style="{'--skeleton-width-internal': getSkeletonWidth(field.meta.label, position) + '%'}"
                 />
               </div>
@@ -185,7 +185,7 @@
             class="absolute inset-0 cursor-pointer select-none"
             :class="{
               [RIPPLE_CLASS]: true,
-              'sm:w-ripple-rounded-(--w-list-rounded,var(--radius-xl)) sm:rounded-(--w-list-rounded,var(--radius-xl))': card,
+              'sm:rounded-(--w-list-rounded,var(--radius-xl)) sm:w-ripple-rounded-(--w-list-rounded,var(--radius-xl))': card,
               '-z-1': action !== 'select',
             }"
             :onClick="action === 'action'
@@ -200,8 +200,8 @@
             ref="more"
             class="w-ripple-stop flex items-center"
             :class="[cardMoreClass, {
-              'p---inner-margin -my---inner-margin -mr---inner-margin': !overlayMore,
-              'z-1 m-(--w-list-card-overlay-inset,0.25rem) self-start justify-self-end p-1.5 text-lg w-button-more-color-white drop-shadow-[0_0_2px_rgb(0_0_0/0.9)]': overlayMore,
+              '-my---inner-margin -mr---inner-margin p---inner-margin': !overlayMore,
+              'z-1 m-(--w-list-card-overlay-inset,0.25rem) self-start justify-self-end p-1.5 text-lg drop-shadow-[0_0_2px_rgb(0_0_0/0.9)] w-button-more-color-white': overlayMore,
             }]"
             :disabled="disableMore"
             :style="{gridArea: overlayMore ?? AREA_MORE}"
@@ -239,20 +239,20 @@
 
         <div
           v-if="!card"
-          class="w-list-item-sticky right---right-inner bg-surface sticky z-1"
+          class="w-list-item-sticky sticky right---right-inner z-1 bg-surface"
           :class="{
             'width-[calc(var(--w-list-padding,1rem)*2+1.25em)]': hasMenu,
             'width-(--w-list-header-rounded,1rem)': !hasMenu,
           }"
         >
-          <div class="w-list-mask bg-surface w---right-inner absolute left-full top-0 -z-1 h-full" />
+          <div class="w-list-mask absolute top-0 left-full -z-1 h-full w---right-inner bg-surface" />
 
           <div
             class="h-full rounded-r-(--w-list-rounded,unset)"
             :class="{
               'rounded-tr-(--w-list-rounded,unset) border border-l-0': hasBorder,
               'border-line': hasBorder && !selected,
-              'tone-primary border-tone-line': hasBorder && selected,
+              'border-tone-line tone-primary': hasBorder && selected,
               'rounded-br-[unset]!': isOpen,
               'border-b-transparent': hasBorder && isOpen,
               [RIPPLE_CLASS]: isActionShown,
@@ -263,7 +263,7 @@
               ref="more"
               class="w-ripple-stop flex h-full px-(--w-list-padding,1rem)"
               :class="{
-                'pt-(--w-list-align-top,1.125rem) items-start': alignTop,
+                'items-start pt-(--w-list-align-top,1.125rem)': alignTop,
                 'items-center': !alignTop,
               }"
               :disabled="disableMore"
@@ -304,10 +304,10 @@
       <div
         v-if="expansion && isOpen"
         v-bind="{[INFINITE_LIST_UNMEASURED_ATTRIBUTE]: ''}"
-        class="w-list-item-expansion list:w---width-inner list:left---left-inner list:sticky col-span-full"
+        class="w-list-item-expansion col-span-full list:sticky list:left---left-inner list:w---width-inner"
         :class="{
           'border-line': hasBorder && !selected,
-          'tone-primary border-tone-line': hasBorder && selected,
+          'border-tone-line tone-primary': hasBorder && selected,
           '-mt-(--w-list-gap,1rem) border border-t-0 px-5': !card && hasBorder,
           'rounded-b-(--w-list-rounded,unset)': !card,
         }"

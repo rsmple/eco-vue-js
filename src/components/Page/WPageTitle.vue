@@ -1,7 +1,7 @@
 <template>
   <span
     class="
-      text-black-default tracking-tight
+      tracking-tight text-black-default
       [counter-increment:section] before:[--tw-content:counters(section,'.',var(--w-report-counter-style,null))]
     "
     :class="{

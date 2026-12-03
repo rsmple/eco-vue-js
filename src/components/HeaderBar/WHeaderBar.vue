@@ -1,13 +1,13 @@
 <template>
   <div
     ref="element"
-    class="w-header-bar h---header-height fixed inset-x-0 top-0 grid grid-cols-1 print:hidden"
+    class="w-header-bar fixed inset-x-0 top-0 grid h---header-height grid-cols-1 print:hidden"
     :style="{zIndex: BASE_ZINDEX_HEADER_BAR}"
   >
     <div
       ref="background"
       :key="headerPadding"
-      class="w-header-bar-bg bg-chrome fixed inset-x-0 top-0 h-[calc(var(--header-height)+var(--header-height-padding))] print:hidden"
+      class="w-header-bar-bg fixed inset-x-0 top-0 h-[calc(var(--header-height)+var(--header-height-padding))] bg-chrome print:hidden"
       :class="{
         'supports-backdrop:bg-(--w-header-overlay)': isTransparent,
       }"
@@ -16,14 +16,14 @@
 
     <div
       v-show="!visible"
-      class="pl---inner-margin xl-not:pl---header-height relative flex items-center"
+      class="relative flex items-center pl---inner-margin xl-not:pl---header-height"
       :class="{
         'pr---inner-margin': !search
       }"
     >
       <h1
         v-if="title !== undefined || $slots.title"
-        class="text-accent sm:text-2.5xl flex-1 truncate text-xl font-semibold"
+        class="flex-1 truncate text-xl font-semibold text-accent sm:text-2.5xl"
       >
         <slot name="title">
           {{ title }}
@@ -37,7 +37,7 @@
         <nav
           v-if="parentTitles.length"
           :aria-label="getText('breadcrumb')"
-          class="sm-not:hidden text-description flex shrink-0 items-baseline gap-2"
+          class="flex shrink-0 items-baseline gap-2 text-description sm-not:hidden"
         >
           <template
             v-for="(item, index) in parentTitles"
@@ -46,7 +46,7 @@
             <WRouterLink
               v-if="item.to"
               :to="item.to"
-              class="hover:text-accent max-w-64 truncate no-underline"
+              class="max-w-64 truncate no-underline hover:text-accent"
             >
               <template v-if="getRouteTitleShort(item) !== undefined">
                 {{ getRouteTitleShort(item) }}
@@ -74,7 +74,7 @@
 
         <h1
           v-if="currentTitle"
-          class="text-accent min-w-0 truncate font-semibold"
+          class="min-w-0 truncate font-semibold text-accent"
         >
           <template v-if="currentTitle.title !== undefined">
             {{ currentTitle.title }}
@@ -103,11 +103,11 @@
 
       <button
         v-if="search"
-        class="w-ripple-trigger sm:pr---inner-margin h-full select-none"
+        class="h-full w-ripple-trigger select-none sm:pr---inner-margin"
         :aria-label="getText('openSearch')"
         @click="updateVisible(true)"
       >
-        <div class="w-ripple w-ripple-hover sm-not:px---inner-margin relative flex h-full items-center px-(--w-list-padding,1rem)">
+        <div class="w-ripple relative flex h-full items-center px-(--w-list-padding,1rem) w-ripple-hover sm-not:px---inner-margin">
           <IconSearch class="square-[1.25em] text-accent" />
         </div>
       </button>
@@ -116,7 +116,7 @@
     <div
       v-if="search"
       v-show="visible"
-      class="xl-not:pl---header-height px---inner-margin grid items-center"
+      class="grid items-center px---inner-margin xl-not:pl---header-height"
     >
       <component
         :is="slot"

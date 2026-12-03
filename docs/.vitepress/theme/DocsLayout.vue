@@ -30,7 +30,7 @@
         <div class="flex items-center gap-1 pl-4 sm:gap-2 md:pl-6">
           <button
             class="
-              text-description hover:text-accent flex items-center gap-2 rounded-lg p-2
+              flex items-center gap-2 rounded-lg p-2 text-description hover:text-accent
  sm:border sm:border-line-subtle sm:py-1.5 sm:pr-2 sm:pl-3
             "
             aria-label="Search"
@@ -51,7 +51,7 @@
             :aria-label="link.title"
             target="_blank"
             rel="noopener"
-            class="text-description hover:text-accent hidden p-2 sm:block"
+            class="hidden p-2 text-description hover:text-accent sm:block"
           >
             <component
               :is="link.icon"
@@ -59,7 +59,7 @@
             />
           </a>
 
-          <div class="flex gap-1 sm:gap-2 items-center min-w-31">
+          <div class="flex min-w-31 items-center gap-1 sm:gap-2">
             <ClientOnly>
               <DocsNotifyButton />
 
@@ -78,7 +78,7 @@
     </WHeaderBar>
 
     <!-- On phones the page spans the screen, as the kit's sections do, even where lens glass floats the bars off its edges. -->
-    <div class="sm-not:px-0 pl-[calc(var(--w-left-inner)-var(--inner-margin))] pr-[calc(var(--w-right-inner)-var(--inner-margin))]">
+    <div class="pr-[calc(var(--w-right-inner)-var(--inner-margin))] pl-[calc(var(--w-left-inner)-var(--inner-margin))] sm-not:px-0">
       <VPContent>
         <template #home-hero-before>
           <DocsHomeHero />

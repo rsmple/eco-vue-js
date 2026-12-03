@@ -1,7 +1,7 @@
 <template>
   <div
     :draggable="isDraggable"
-    class="text-description bg-surface grid select-none grid-cols-[1.75rem_1fr_auto]"
+    class="grid grid-cols-[1.75rem_1fr_auto] bg-surface text-description select-none"
     :class="{
       'opacity-0.001': isDragging,
       'opacity-50': !fieldConfig.visible && !isDragging,
@@ -14,7 +14,7 @@
   >
     <button
       v-if="!disabledDrag"
-      class="w-ripple w-ripple-hover relative flex cursor-grab items-center justify-center active:cursor-grabbing"
+      class="w-ripple relative flex cursor-grab items-center justify-center w-ripple-hover active:cursor-grabbing"
       :aria-label="getText('reorderField')"
       @mousedown="initDrag"
     >
@@ -26,7 +26,7 @@
     </div>
 
     <button
-      class="w-ripple w-ripple-hover relative flex items-center px-2"
+      class="w-ripple relative flex items-center px-2 w-ripple-hover"
       :aria-pressed="!fieldConfig.visible"
       :aria-label="getText('hideField')"
       @click="$emit('update:fields-config-map', {[field.meta.label]: {...fieldConfig, visible: !fieldConfig.visible}})"

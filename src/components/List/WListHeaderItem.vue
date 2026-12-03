@@ -5,7 +5,7 @@
       'onSave:width': () => $emit('save:width'),
       'onUpdate:width': (value: number) => $emit('update:width', value),
     } : (undefined as never)"
-    class="text-description last-not:pr-3 first-not:pl-3 select-none overflow-hidden"
+    class="overflow-hidden text-description select-none last-not:pr-3 first-not:pl-3"
     :style="styleValue"
   >
     <component
@@ -14,7 +14,7 @@
       :class="{
         'cursor-pointer': allowSort,
         [itemClass ?? '']: true,
-        'items-center whitespace-nowrap font-semibold': !itemClass,
+        'items-center font-semibold whitespace-nowrap': !itemClass,
       }"
       @click="allowSort && setOrdering()"
     >

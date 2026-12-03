@@ -17,10 +17,10 @@
     <div
       ref="container"
       class="
-        surface-dropdown text-accent pointer-events-auto max-w-[calc(100vw-1.5rem)]
-        rounded-lg border border-solid
-        border-line-raised px-3 py-2 text-center text-xs
-        font-medium shadow-md will-change-transform
+        pointer-events-auto max-w-[calc(100vw-1.5rem)] rounded-lg border
+        border-solid border-line-raised surface-dropdown
+        px-3 py-2 text-center text-xs font-medium
+        text-accent shadow-md will-change-transform
       "
       :class="isLeft ? 'w-tip-edge-right' : isRight ? 'w-tip-edge-left' : ['w-tooltip-center-x', isTop ? 'w-tip-edge-bottom' : 'w-tip-edge-top']"
       @mouseover="$emit('over')"

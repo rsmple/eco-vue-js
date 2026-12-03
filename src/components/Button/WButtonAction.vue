@@ -2,7 +2,7 @@
   <component
     :is="to !== undefined ? disabled || skeleton ? 'a' : WRouterLink : tag"
     v-bind="disabled || skeleton ? undefined : to !== undefined ? {to} : tag === 'a' ? {href, target, rel} : undefined"
-    class="w-ripple-trigger group grid w-full grid-cols-1 py-1"
+    class="group grid w-full grid-cols-1 py-1 w-ripple-trigger"
     :class="{
       'cursor-not-allowed opacity-50': disabled,
       'cursor-progress': skeleton,
@@ -13,22 +13,22 @@
   >
     <WSkeleton
       v-if="skeleton"
-      class="w-skeleton-w-auto w-skeleton-h-auto w-skeleton-rounded-(--w-button-action-rounded,9999px) mx-1 aspect-square"
+      class="mx-1 aspect-square w-skeleton-h-auto w-skeleton-rounded-(--w-button-action-rounded,9999px) w-skeleton-w-auto"
     />
 
     <div
       v-else
-      class="relative mx-1 grid aspect-square select-none gap-1 rounded-(--w-button-action-rounded,9999px) bg-size-[200%_auto] bg-right"
+      class="relative mx-1 grid aspect-square gap-1 rounded-(--w-button-action-rounded,9999px) bg-size-[200%_auto] bg-right select-none"
       :class="{
-        'w-ripple w-ripple-hover cursor-pointer': !disabled && !skeleton,
-        'tone-primary text-tone': active && semanticType === SemanticType.SECONDARY,
+        'w-ripple cursor-pointer w-ripple-hover': !disabled && !skeleton,
+        'text-tone tone-primary': active && semanticType === SemanticType.SECONDARY,
         [semanticTypeBackgroundMap[semanticType]]: true,
       }"
     >
       <WCounter
         v-if="count !== undefined"
         v-show="count > 0"
-        class="absolute left-0 top-0 text-xs"
+        class="absolute top-0 left-0 text-xs"
         :count="count"
         :trigger="1"
       />
@@ -37,7 +37,7 @@
         <template v-if="icon">
           <component
             :is="icon"
-            class="square-6 w-svg-stroke-width-sm place-self-center motion-safe:transition-transform"
+            class="square-6 place-self-center w-svg-stroke-width-sm motion-safe:transition-transform"
             :class="{
               'group-hover:scale-120': !disabled,
             }"
@@ -49,15 +49,15 @@
 
       <div
         v-if="loading"
-        class="absolute inset-0 rounded-inherit overflow-clip text-primary-darkest/10 dark:text-primary-light/20"
+        class="absolute inset-0 overflow-clip rounded-inherit text-primary-darkest/10 dark:text-primary-light/20"
       >
-        <div class="absolute inset-0 bg-linear-90 from-current/0 to-current/0 via-current motion-safe:animate-ticker" />
+        <div class="absolute inset-0 bg-linear-90 from-current/0 via-current to-current/0 motion-safe:animate-ticker" />
       </div>
     </div>
 
     <div
       v-if="titleText"
-      class="text-3xs mt-1 text-center"
+      class="mt-1 text-center text-3xs"
       :class="{
         'self-center': !skeleton,
       }"

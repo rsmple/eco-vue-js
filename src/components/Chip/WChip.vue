@@ -1,12 +1,12 @@
 <template>
   <WSkeleton 
     v-if="isSkeleton"
-    class="w-skeleton-h-5 max-w-28"
+    class="max-w-28 w-skeleton-h-5"
   />
 
   <div
     v-else
-    class="w-max inline-flex items-center gap-1 px-2 py-0.5 text-xs"
+    class="inline-flex w-max items-center gap-1 px-2 py-0.5 text-xs"
     :class="soft
       ? ['rounded-full font-medium', semanticTypeChipSoftMap[semanticType]]
       : ['rounded-md font-semibold', semanticTypeChipMap[semanticType]]"

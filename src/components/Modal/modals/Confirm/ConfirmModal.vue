@@ -16,7 +16,7 @@
       />
     </template>
 
-    <div class="text-accent mb-6 min-h-5 text-balance text-center font-normal">
+    <div class="mb-6 min-h-5 text-center font-normal text-balance text-accent">
       <template v-if="typeof description === 'string'">
         {{ description }}
       </template>

@@ -1,6 +1,6 @@
 <template>
   <section class="px-[calc(var(--inner-margin)-var(--w-page-bleed,0px))] pb-20 sm:pb-28">
-    <p class="text-accent text-sm font-semibold tracking-[0.2em] uppercase">
+    <p class="text-sm font-semibold tracking-[0.2em] text-accent uppercase">
       What's inside
     </p>
 
@@ -16,11 +16,11 @@
         :target="feature.external ? '_blank' : undefined"
         :rel="feature.external ? 'noopener' : undefined"
         class="
-          group surface-card flex flex-col gap-3 motion-safe:transition-[translate]
-          hover:-translate-y-0.5 focus-visible:-translate-y-0.5
+          group flex flex-col gap-3 surface-card hover:-translate-y-0.5
+          focus-visible:-translate-y-0.5 motion-safe:transition-[translate]
         "
       >
-        <span class="tone-primary bg-tone-soft text-accent grid size-10 place-items-center rounded-xl">
+        <span class="grid size-10 place-items-center rounded-xl bg-tone-soft text-accent tone-primary">
           <component
             :is="feature.icon"
             class="square-5"
@@ -29,9 +29,9 @@
 
         <span class="font-semibold">{{ feature.title }}</span>
 
-        <span class="text-description text-sm leading-relaxed">{{ feature.details }}</span>
+        <span class="text-sm leading-relaxed text-description">{{ feature.details }}</span>
 
-        <span class="text-description group-hover:text-accent group-focus-visible:text-accent mt-auto pt-1 text-sm font-medium">
+        <span class="mt-auto pt-1 text-sm font-medium text-description group-hover:text-accent group-focus-visible:text-accent">
           {{ feature.action }} →
         </span>
       </a>

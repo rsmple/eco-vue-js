@@ -1,7 +1,7 @@
 <template>
   <div
     ref="root"
-    class="w-button-rounded-xl flex items-center gap-2 text-sm"
+    class="flex items-center gap-2 text-sm w-button-rounded-xl"
     :class="isCompact ? 'w-full' : inToolbar ? 'max-w-full' : 'flex-wrap py-2'"
     :style="inToolbar && !isCompact && naturalWidth ? {width: `${ naturalWidth }px`} : undefined"
   >
@@ -69,7 +69,7 @@
       </template>
 
       <template #content>
-        <div class="grid sm:min-w-104 text-start font-normal">
+        <div class="grid text-start font-normal sm:min-w-104">
           <ListFilterGlobalItem
             v-for="(item, index) in overflowList"
             :key="item.id"

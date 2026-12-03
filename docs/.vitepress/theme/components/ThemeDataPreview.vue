@@ -5,7 +5,7 @@
         v-for="(tone, hue) in TONES"
         :key="hue"
         :class="tone"
-        class="surface-fill rounded-lg px-2 py-1 text-sm font-semibold"
+        class="rounded-lg surface-fill px-2 py-1 text-sm font-semibold"
       >
         {{ hue }}
       </span>
@@ -16,13 +16,13 @@
         v-for="(tone, hue) in TONES"
         :key="hue"
         :class="tone"
-        class="surface-soft text-tone rounded-lg px-2 py-1 text-sm font-semibold"
+        class="rounded-lg surface-soft px-2 py-1 text-sm font-semibold text-tone"
       >
         {{ hue }}
       </span>
     </div>
 
-    <div class="from-gradient-start via-gradient-middle to-gradient-end h-3 rounded-full bg-linear-to-r" />
+    <div class="h-3 rounded-full bg-linear-to-r from-gradient-start via-gradient-middle to-gradient-end" />
   </div>
 </template>
 

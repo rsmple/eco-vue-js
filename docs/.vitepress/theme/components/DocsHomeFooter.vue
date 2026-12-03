@@ -1,19 +1,19 @@
 <template>
   <div class="px-(--inner-margin) pb-(--w-chrome-gap) sm-not:[--w-page-inset:var(--inner-margin)]">
     <footer class="surface-section text-sm">
-      <div class="border-line-subtle border-t-[calc(1px*(1-var(--w-chrome-float,0)))] py-[calc(3rem*(1-var(--w-chrome-float,0)))]">
+      <div class="border-t-[calc(1px*(1-var(--w-chrome-float,0)))] border-line-subtle py-[calc(3rem*(1-var(--w-chrome-float,0)))]">
         <div class="grid grid-cols-3 gap-10 md:grid-cols-[minmax(0,2fr)_repeat(3,minmax(0,1fr))]">
           <div class="col-span-3 grid content-start gap-3 md:col-span-1">
             <a
               :href="withBase('/')"
               class="inline-flex items-center gap-2.5"
             >
-              <IconLogo class="size-7 tone-primary text-tone-fill" />
+              <IconLogo class="size-7 text-tone-fill tone-primary" />
 
-              <span class="text-accent text-lg font-semibold tracking-tight">EcoVue</span>
+              <span class="text-lg font-semibold tracking-tight text-accent">EcoVue</span>
             </a>
 
-            <p class="text-description max-w-xs leading-relaxed">
+            <p class="max-w-xs leading-relaxed text-description">
               Vue 3 UI kit on Tailwind v4, with a shared eslint config for the apps that use it.
             </p>
           </div>
@@ -32,14 +32,14 @@
               :href="isExternal(link.href) ? link.href : withBase(link.href)"
               :target="isExternal(link.href) ? '_blank' : undefined"
               :rel="isExternal(link.href) ? 'noopener' : undefined"
-              class="text-description hover:text-accent w-fit"
+              class="w-fit text-description hover:text-accent"
             >
               {{ link.text }}
             </a>
           </nav>
         </div>
 
-        <div class="text-description mt-12 flex flex-wrap justify-between gap-x-6 gap-y-2 border-t border-line-subtle pt-6">
+        <div class="mt-12 flex flex-wrap justify-between gap-x-6 gap-y-2 border-t border-line-subtle pt-6 text-description">
           <span>Released under the MIT License.</span>
 
           <span>
@@ -48,7 +48,7 @@
               href="https://github.com/rsmple/eco-vue-js/blob/main/docs/.vitepress/theme/DocsLayout.vue"
               target="_blank"
               rel="noopener"
-              class="hover:text-accent underline underline-offset-2"
+              class="underline underline-offset-2 hover:text-accent"
             >see the layout</a>
           </span>
         </div>

@@ -1,6 +1,6 @@
 <template>
   <div
-    class="list:pr-3 list:first-not:pl-3 list:shrink-0 grid min-w-0 grid-cols-1"
+    class="grid min-w-0 grid-cols-1 list:shrink-0 list:pr-3 list:first-not:pl-3"
     :class="{
       'pointer-events-none': allowOpen,
     }"

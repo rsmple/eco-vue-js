@@ -14,7 +14,7 @@
 
     <WCounter
       v-show="notifyCenterActionCount > 0"
-      class="absolute right-0 top-0 text-xs"
+      class="absolute top-0 right-0 text-xs"
       :count="notifyCenterActionCount"
       :trigger="1"
     />

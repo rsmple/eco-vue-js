@@ -1,6 +1,6 @@
 <template>
   <div
-    class="list:left---left-inner list:w---width-inner list:sticky grid w-full pb-3 [--w-list-toolbar-inherited-height:var(--w-input-height,2.75rem)]"
+    class="grid w-full pb-3 [--w-list-toolbar-inherited-height:var(--w-input-height,2.75rem)] list:sticky list:left---left-inner list:w---width-inner"
     :class="{
       'grid-cols-[1fr_auto]': !isFilterShown,
       'w-selection-filter-grid': isFilterShown,
@@ -54,7 +54,7 @@
         </template>
 
         <template #content>
-          <div class="py-2 grid">
+          <div class="grid py-2">
             <slot
               name="more"
               v-bind="{
@@ -73,7 +73,7 @@
         v-if="selectedCount"
         @click="$emit('clear:selection')"
       >
-        <span class="sm-not:hidden">{{ getText('selected') }}&nbsp;</span><span class="tone-primary text-tone font-semibold">{{ numberFormatter.format(selectedCount) }}</span><span class="sm-not:text-xs">&nbsp;{{ typeof title === 'function' ? title(selectedCount) : `${ title }${ selectedCount === 1 ? '' : 's' }` }}</span>
+        <span class="sm-not:hidden">{{ getText('selected') }}&nbsp;</span><span class="font-semibold text-tone tone-primary">{{ numberFormatter.format(selectedCount) }}</span><span class="sm-not:text-xs">&nbsp;{{ typeof title === 'function' ? title(selectedCount) : `${ title }${ selectedCount === 1 ? '' : 's' }` }}</span>
       </WButtonSelectionState>
 
       <slot

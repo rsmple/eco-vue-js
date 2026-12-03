@@ -3,7 +3,7 @@
     ref="element"
     class="demo vp-raw"
     :style="initialWidth ? {'--docs-demo-width': `${ initialWidth }px`} : undefined"
-    :class="[overflow ? 'overflow-auto overscroll-contain max-h-(--docs-demo-max-height)' : overflowHidden ? 'overflow-hidden' : undefined, {'demo-page surface-root': page}]"
+    :class="[overflow ? 'max-h-(--docs-demo-max-height) overflow-auto overscroll-contain' : overflowHidden ? 'overflow-hidden' : undefined, {'demo-page surface-root': page}]"
   >
     <div
       class="demo-content"
@@ -18,7 +18,7 @@
       />
       <p
         v-else
-        class="tone-negative text-tone"
+        class="text-tone tone-negative"
       >
         Example not found: {{ name }}
       </p>

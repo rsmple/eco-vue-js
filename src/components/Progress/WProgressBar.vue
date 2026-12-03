@@ -9,25 +9,25 @@
   >
     <template v-if="modelValue !== null">
       <div
-        class="absolute inset-y-0 left-0 overflow-hidden rounded-xl motion-safe:transition-[width] motion-safe:duration-500 ease-out"
+        class="absolute inset-y-0 left-0 overflow-hidden rounded-xl ease-out motion-safe:transition-[width] motion-safe:duration-500"
         :class="progressBarClass[semanticType]"
         :style="{width: percent}"
       >
         <!-- A light sweeps the fill while the task runs. -->
         <div
           v-if="modelValue < 1"
-          class="motion-safe:animate-sweep absolute inset-0 bg-linear-to-r from-transparent from-33% via-default/30 via-50% to-transparent to-67% [--tiker-duration:1.6s]"
+          class="absolute inset-0 bg-linear-to-r from-transparent from-33% via-default/30 via-50% to-transparent to-67% [--tiker-duration:1.6s] motion-safe:animate-sweep"
         />
       </div>
 
-      <div class="text-accent relative flex h-full items-center justify-center">
+      <div class="relative flex h-full items-center justify-center text-accent">
         {{ percent }}
       </div>
 
       <!-- The same label in the fill's color, cut to the filled part, so it reads on both sides of the edge. -->
       <div
         aria-hidden="true"
-        class="absolute inset-0 flex items-center justify-center motion-safe:transition-[clip-path] motion-safe:duration-500 ease-out"
+        class="absolute inset-0 flex items-center justify-center ease-out motion-safe:transition-[clip-path] motion-safe:duration-500"
         :class="progressBarTextClass[semanticType]"
         :style="{clipPath: `inset(0 calc(100% - ${ percent }) 0 0)`}"
       >
@@ -37,11 +37,11 @@
 
     <template v-else>
       <div
-        class="motion-safe:animate-sweep absolute inset-0 bg-linear-to-r from-transparent from-33% via-50% to-transparent to-67% [--tiker-duration:1.4s]"
+        class="absolute inset-0 bg-linear-to-r from-transparent from-33% via-50% to-transparent to-67% [--tiker-duration:1.4s] motion-safe:animate-sweep"
         :class="progressBarIndeterminateClass[semanticType]"
       />
 
-      <div class="text-description relative flex h-full items-center justify-center gap-2 font-medium">
+      <div class="relative flex h-full items-center justify-center gap-2 font-medium text-description">
         <WSpinner class="square-4" />
 
         <span>{{ getText('inProgress') }}</span>

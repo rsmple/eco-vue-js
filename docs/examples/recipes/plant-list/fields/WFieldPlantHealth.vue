@@ -9,14 +9,14 @@
     >
       <IconHealthcare class="square-4 text-tone list:hidden" />
       <!-- A meter that fills and changes tone with the score. -->
-      <span class="bg-tone-soft h-1.5 w-12 shrink-0 overflow-hidden rounded-full">
+      <span class="h-1.5 w-12 shrink-0 overflow-hidden rounded-full bg-tone-soft">
         <span
-          class="bg-tone-fill block h-full rounded-full"
+          class="block h-full rounded-full bg-tone-fill"
           :style="{width: `${ item.health }%`}"
         />
       </span>
 
-      <span class="text-tone text-xs font-semibold tabular-nums">{{ item.health }}</span>
+      <span class="text-xs font-semibold text-tone tabular-nums">{{ item.health }}</span>
     </span>
   </WListCardField>
 </template>

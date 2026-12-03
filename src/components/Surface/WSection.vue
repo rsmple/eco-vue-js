@@ -50,7 +50,7 @@
 
     <div
       v-if="$slots.footer"
-      class="surface-section-footer flex flex-wrap items-center gap-2"
+      class="flex flex-wrap items-center gap-2 surface-section-footer"
     >
       <slot name="footer" />
     </div>

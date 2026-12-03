@@ -1,7 +1,7 @@
 <template>
   <div class="my-2 flex h-8 w-full items-center">
     <div
-      class="square-8 text-description relative mr-auto flex select-none items-center justify-center rounded-xl"
+      class="relative mr-auto flex square-8 items-center justify-center rounded-xl text-description select-none"
       :class="disabledPrevious
         ? 'cursor-not-allowed opacity-50'
         : 'w-ripple tone-primary hover:surface-fill cursor-pointer'"
@@ -12,14 +12,14 @@
 
     <div class="relative overflow-hidden">
       <Transition
-        enter-active-class="motion-safe:transition-transform motion-safe:duration-250 w-full"
-        leave-active-class="motion-safe:transition-transform motion-safe:duration-250 w-full absolute top-0"
+        enter-active-class="w-full motion-safe:transition-transform motion-safe:duration-250"
+        leave-active-class="absolute top-0 w-full motion-safe:transition-transform motion-safe:duration-250"
         enter-from-class="translate-x-[calc(100%*var(--direction-factor))]"
         leave-to-class="translate-x-[calc(100%*var(--direction-factor)*-1)]"
       >
         <div
           :key="text"
-          class="text-accent w-14 select-none text-center font-medium"
+          class="w-14 text-center font-medium text-accent select-none"
         >
           {{ text }}
         </div>
@@ -27,7 +27,7 @@
     </div>
 
     <div
-      class="square-8 text-description relative ml-auto flex select-none items-center justify-center rounded-xl"
+      class="relative ml-auto flex square-8 items-center justify-center rounded-xl text-description select-none"
       :class="disabledNext
         ? 'cursor-not-allowed opacity-50'
         : 'w-ripple tone-primary hover:surface-fill cursor-pointer'"

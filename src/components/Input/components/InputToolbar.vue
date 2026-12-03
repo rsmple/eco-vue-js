@@ -1,8 +1,8 @@
 <template>
   <div
     class="
-      bg-surface no-scrollbar sticky top-0 z-2 col-span-full flex
-      overflow-x-auto overscroll-x-contain border-b border-solid border-line-raised/50 text-xs
+      sticky top-0 z-2 col-span-full flex no-scrollbar overflow-x-auto
+      overscroll-x-contain border-b border-solid border-line-raised/50 bg-surface text-xs
     "
     @mousedown.prevent=""
   >

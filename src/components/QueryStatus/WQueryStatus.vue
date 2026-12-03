@@ -10,15 +10,15 @@
       class="pointer-events-none fixed inset-x-0 top-[calc(var(--header-height)+0.75rem)] z-1000 flex justify-center pr-[calc(var(--actions-bar-width)+0.75rem)] pl-[calc(var(--nav-bar-width)+0.75rem)]"
     >
       <div
-        class="bg-surface pointer-events-auto flex max-w-full items-center gap-3 rounded-xl py-1.5 pr-1.5 pl-3 text-xs shadow-md"
+        class="pointer-events-auto flex max-w-full items-center gap-3 rounded-xl bg-surface py-1.5 pr-1.5 pl-3 text-xs shadow-md"
         role="alert"
       >
-        <span class="text-accent min-w-0">{{ message }}</span>
+        <span class="min-w-0 text-accent">{{ message }}</span>
 
         <WButton
           :semantic-type="SemanticType.SECONDARY"
           :loading="retrying"
-          class="w-button-h-7 shrink-0 text-xs"
+          class="shrink-0 text-xs w-button-h-7"
           @click="retry"
         >
           {{ getText('retry') }}

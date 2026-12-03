@@ -3,10 +3,10 @@
     ref="bar"
     class="
       w-actions-bar
-      sm-not:[--actions-bar-filter-width:calc(100vw-var(--w-actions-bar-width))] fixed right-(--w-right-margin,0px) top-0 grid
-      grid-cols-[var(--actions-bar-filter-width-current,0)_var(--w-actions-bar-width)] grid-rows-[var(--header-height)_1fr]
-      justify-end overflow-hidden motion-safe:transition-[grid-template-columns,box-shadow]
-      motion-safe:duration-300 print:hidden
+      fixed top-0 right-(--w-right-margin,0px) grid grid-cols-[var(--actions-bar-filter-width-current,0)_var(--w-actions-bar-width)]
+      grid-rows-[var(--header-height)_1fr] justify-end
+      overflow-hidden motion-safe:transition-[grid-template-columns,box-shadow] motion-safe:duration-300
+      print:hidden sm-not:[--actions-bar-filter-width:calc(100vw-var(--w-actions-bar-width))]
     "
     :class="{
       'w-actions-bar-open [--actions-bar-filter-width-current:var(--actions-bar-filter-width)]': isOpen && hasFilter,
@@ -15,13 +15,13 @@
   >
     <div
       class="
-        no-scrollbar relative col-start-1 row-span-2 grid grid-cols-(--actions-bar-filter-width)
-        justify-self-end overflow-y-auto overflow-x-hidden overscroll-contain
+        relative col-start-1 row-span-2 grid no-scrollbar grid-cols-(--actions-bar-filter-width)
+        justify-self-end overflow-x-hidden overflow-y-auto overscroll-contain
       "
     >
 
       <div class="pb-16">
-        <div class="text-accent px---inner-margin h---header-height flex items-center text-xl font-semibold">
+        <div class="flex h---header-height items-center px---inner-margin text-xl font-semibold text-accent">
           {{ textFilter ?? getText('filters') }}
         </div>
 
@@ -36,13 +36,13 @@
     <div class="relative row-span-2 grid h-full grid-cols-1 grid-rows-subgrid overflow-x-hidden overscroll-contain">
       <button
         v-if="hasFilter"
-        class="w-ripple w-ripple-hover relative row-start-1 flex cursor-pointer select-none items-center justify-center"
+        class="w-ripple relative row-start-1 flex cursor-pointer items-center justify-center w-ripple-hover select-none"
         :aria-expanded="isOpen"
         :aria-label="getText('toggleFilters')"
         @click="toggle"
       >
         <IconBack
-          class="text-description square-4 motion-safe:transition-transform"
+          class="square-4 text-description motion-safe:transition-transform"
           :class="{'transform-[rotateY(180deg)]': isOpen}"
         />
       </button>

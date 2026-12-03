@@ -2,12 +2,12 @@
   <component
     v-bind="!to ? {href, target, rel} : {to, target, rel}"
     :is="to ? WRouterLink : 'a'"
-    class="cursor-pointer whitespace-normal font-normal no-underline hover:underline"
+    class="cursor-pointer font-normal whitespace-normal no-underline hover:underline"
     :class="semanticTypeTextMap[semanticType]"
   >
     <component
       :is="icon ?? IconLink"
-      class="square-[1.25em] mr-[0.25em] mt-[-0.25em] inline rounded-[0.5em] p-px"
+      class="mt-[-0.25em] mr-[0.25em] inline square-[1.25em] rounded-[0.5em] p-px"
       :class="semanticTypeChipMap[semanticType]"
     /><slot>{{ text }}</slot>
   </component>

@@ -5,13 +5,13 @@
   -->
   <div
     class="
-      docs-app-frame relative h-120 overflow-hidden rounded-xl border border-solid border-line-subtle transform-[translateZ(0)]
+      docs-app-frame relative h-120 transform-[translateZ(0)] overflow-hidden rounded-xl border border-solid border-line-subtle
       [--actions-bar-filter-width:16rem] [--header-height:3.5rem] [--w-actions-bar-width:3.5rem]
     "
   >
-    <div class="p---inner-margin grid gap-2 pr-20">
+    <div class="grid gap-2 p---inner-margin pr-20">
       <span class="font-semibold">Plants</span>
-      <span class="text-description text-sm">
+      <span class="text-sm text-description">
         {{ onlyThirsty ? 'Thirsty plants only' : 'All plants' }}{{ light ? `, ${ light } light` : '' }}
       </span>
     </div>
@@ -50,7 +50,7 @@
     </WActionsBar>
 
     <WActionsBarFilter :count="(onlyThirsty ? 1 : 0) + (light ? 1 : 0)">
-      <div class="px---inner-margin grid gap-4">
+      <div class="grid gap-4 px---inner-margin">
         <WToggle
           v-model="onlyThirsty"
           title="Thirsty only"

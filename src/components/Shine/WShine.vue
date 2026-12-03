@@ -1,10 +1,10 @@
 <template>
   <div
     ref="element"
-    class="rounded-inherit sm-not:hidden w-shine pointer-events-none absolute inset-0 overflow-hidden motion-reduce:hidden print:hidden"
+    class="w-shine pointer-events-none absolute inset-0 overflow-hidden rounded-inherit motion-reduce:hidden print:hidden sm-not:hidden"
   >
     <div
-      class="bg-primary-light/70 dark:bg-primary-light/50 pointer-events-none absolute h-full w-screen bg-clip-border"
+      class="pointer-events-none absolute h-full w-screen bg-primary-light/70 bg-clip-border dark:bg-primary-light/50"
       :style="{
         'mask': `url(#${id})`,
         '-webkit-mask': `url(#${id})`,

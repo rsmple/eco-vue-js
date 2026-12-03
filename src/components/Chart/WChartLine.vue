@@ -141,7 +141,7 @@
     width="100%"
     height="100%"
   >
-    <div class="text-description text-2xs flex size-full cursor-not-allowed items-center opacity-40">
+    <div class="flex size-full cursor-not-allowed items-center text-2xs text-description opacity-40">
       <slot name="empty">
         <div>
           {{ emptyStub ?? getText('noData') }}

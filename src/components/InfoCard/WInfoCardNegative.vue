@@ -1,13 +1,13 @@
 <template>
   <div class="mt-2 rounded-2xl bg-surface-muted p-4">
-    <div class="text-accent mb-2 text-balance font-normal">
+    <div class="mb-2 font-normal text-balance text-accent">
       <IconDanger
         class="-mt-1 mr-2 inline"
         :class="stylesMap[semanticType ?? SemanticType.NEGATIVE]"
       />{{ title }}
     </div>
 
-    <span class="text-description text-balance font-normal">
+    <span class="font-normal text-balance text-description">
       <slot />
     </span>
   </div>

@@ -9,7 +9,7 @@
     >
       <component
         :is="lightDisplay[item.light].icon"
-        class="text-tone square-4.5 shrink-0"
+        class="square-4.5 shrink-0 text-tone"
       />
       <span class="truncate">{{ lightDisplay[item.light].name }}</span>
     </span>

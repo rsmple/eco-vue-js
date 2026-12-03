@@ -4,7 +4,7 @@
       Water the plants
     </WButton>
 
-    <div class="tone-positive surface-fill relative rounded-xl px-6 py-4 font-semibold">
+    <div class="relative rounded-xl surface-fill px-6 py-4 font-semibold tone-positive">
       Harvest ready
 
       <WShine />

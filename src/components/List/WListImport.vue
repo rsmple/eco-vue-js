@@ -47,7 +47,7 @@
 
         <div
           v-if="itemsCount !== 0"
-          class="text-description text-xs"
+          class="text-xs text-description"
         >
           {{ getCountText('importItemsCount', itemsCount) }}
         </div>

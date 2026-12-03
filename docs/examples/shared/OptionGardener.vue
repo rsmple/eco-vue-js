@@ -11,8 +11,8 @@
     :class="model ? 'w-option-has-bg' : undefined"
   >
     <span
-      class="surface-fill flex shrink-0 items-center justify-center rounded-full font-semibold"
-      :class="[option.tone, model ? 'size-5 text-2xs option-shift' : 'size-8 text-xs']"
+      class="flex shrink-0 items-center justify-center rounded-full surface-fill font-semibold"
+      :class="[option.tone, model ? 'option-shift size-5 text-2xs' : 'size-8 text-xs']"
     >
       {{ initials(option.name) }}
     </span>
@@ -25,7 +25,7 @@
     <template v-else>
       <span class="grid min-w-0">
         <span class="truncate">{{ option.name }}</span>
-        <span class="text-description truncate text-xs">{{ option.role }}</span>
+        <span class="truncate text-xs text-description">{{ option.role }}</span>
       </span>
 
       <!-- One bar a day, filled on the days they watered. -->

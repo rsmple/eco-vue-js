@@ -16,13 +16,13 @@
     :aria-label="label ?? tooltipText ?? title"
     :aria-busy="loading || undefined"
     class="
-      disabled:text-description relative isolate flex
-      select-none items-center bg-none
-      no-underline outline-none disabled:cursor-not-allowed
+      relative isolate flex items-center
+      bg-none no-underline outline-none
+      select-none disabled:cursor-not-allowed disabled:text-description
     "
     :class="{
-      'w-ripple w-ripple-hover tone-primary before:text-tone hover:text-tone cursor-pointer': !disabled && !disableMessage && !loading,
-      'tone-primary text-tone w-ripple-active': active,
+      'w-ripple cursor-pointer w-ripple-hover tone-primary before:text-tone hover:text-tone': !disabled && !disableMessage && !loading,
+      'w-ripple-active text-tone tone-primary': active,
       'text-accent': !active,
       'cursor-not-allowed': disabled || disableMessage,
       'cursor-progress': loading,
@@ -30,7 +30,7 @@
     @click="!disabled && !disableMessage && !loading && $emit('click', $event)"
   >
     <div
-      class="h---w-input-height sm-not:px---inner-margin z-10 flex items-center gap-2 px-(--w-list-padding,1rem)" 
+      class="z-10 flex h---w-input-height items-center gap-2 px-(--w-list-padding,1rem) sm-not:px---inner-margin" 
       :class="{
         'opacity-0': loading,
       }"
@@ -42,7 +42,7 @@
 
       <div
         v-if="title"
-        class="whitespace-nowrap font-normal"
+        class="font-normal whitespace-nowrap"
         :class="!overlay ? 'sm-not:hidden' : undefined"
       >
         {{ title }}
@@ -51,7 +51,7 @@
 
     <div
       v-if="loading" 
-      class="text-description absolute inset-0 z-10 flex items-center justify-center"
+      class="absolute inset-0 z-10 flex items-center justify-center text-description"
     >
       <WSpinner class="square-5" />
     </div>

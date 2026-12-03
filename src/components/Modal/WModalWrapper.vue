@@ -34,7 +34,7 @@
     <h2
       v-if="pageRegions.title.length"
       :id="titleId"
-      class="text-accent mb-4 flex items-center text-xl font-semibold"
+      class="mb-4 flex items-center text-xl font-semibold text-accent"
     >
       <OverlayRegion :parts="pageRegions.title" />
     </h2>
@@ -66,7 +66,7 @@
 
     <div
       v-if="pageRegions.actions.length"
-      class="gap---inner-margin mt-4 flex justify-end"
+      class="mt-4 flex justify-end gap---inner-margin"
       :class="{'flex-col': actionsCol}"
     >
       <OverlayRegion :parts="pageRegions.actions" />

@@ -30,12 +30,12 @@
 
       <div
         v-else-if="'label' in item.meta"
-        class="grid select-none grid-cols-[1.75rem_1fr_2.25rem_2.25rem]"
+        class="grid grid-cols-[1.75rem_1fr_2.25rem_2.25rem] select-none"
         v-bind="container"
       >
         <button
           v-if="!disabled"
-          class="w-ripple w-ripple-hover relative flex cursor-grab items-center justify-center active:cursor-grabbing"
+          class="w-ripple relative flex cursor-grab items-center justify-center w-ripple-hover active:cursor-grabbing"
           :aria-label="getText('reorderField')"
           @mousedown="initDrag"
         >
@@ -47,7 +47,7 @@
         </div>
 
         <button
-          class="w-ripple w-ripple-hover group relative flex items-center justify-center"
+          class="group w-ripple relative flex items-center justify-center w-ripple-hover"
           :aria-pressed="!fieldConfigMap[item.meta.label]?.visible"
           :aria-label="getText('hideField')"
           @click="$emit('update:field-config-map', {[item.meta.label]: {...fieldConfigMap[item.meta.label]!, visible: !fieldConfigMap[item.meta.label]?.visible}})"
@@ -63,7 +63,7 @@
 
         <button
           v-if="!nested"
-          class="w-ripple w-ripple-hover group relative flex items-center justify-center"
+          class="group w-ripple relative flex items-center justify-center w-ripple-hover"
           :aria-pressed="fieldConfigMap[item.meta.label]?.sticky"
           :aria-label="getText('pinColumn')"
           @click="$emit('update:field-config-map', {[item.meta.label]: {...fieldConfigMap[item.meta.label]!, sticky: !fieldConfigMap[item.meta.label]?.sticky}})"

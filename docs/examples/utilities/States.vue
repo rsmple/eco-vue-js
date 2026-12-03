@@ -32,7 +32,7 @@
 
     <span
       v-if="watered"
-      class="text-description text-sm"
+      class="text-sm text-description"
     >
       Watered {{ watered }}
     </span>

@@ -23,7 +23,7 @@
         <div class="flex flex-col">
           <span>{{ getText('exportCsv') }}</span>
 
-          <span class="text-description text-xs font-normal">{{ getText('exportCsvCaption') }}</span>
+          <span class="text-xs font-normal text-description">{{ getText('exportCsvCaption') }}</span>
         </div>
       </WMenuItem>
 
@@ -31,7 +31,7 @@
         <div class="flex flex-col">
           <span>{{ getText('exportJson') }}</span>
 
-          <span class="text-description text-xs font-normal">{{ getText('exportJsonCaption') }}</span>
+          <span class="text-xs font-normal text-description">{{ getText('exportJsonCaption') }}</span>
         </div>
       </WMenuItem>
 
@@ -42,7 +42,7 @@
         <div class="flex flex-col">
           <span>{{ getText('exportMarkdown') }}</span>
 
-          <span class="text-description text-xs font-normal">{{ getText('exportMarkdownCaption') }}</span>
+          <span class="text-xs font-normal text-description">{{ getText('exportMarkdownCaption') }}</span>
         </div>
       </WMenuItem>
     </template>

@@ -58,7 +58,7 @@
 
     <div
       v-if="loading"
-      class="text-description flex h-full w-11 cursor-progress items-center justify-center"
+      class="flex h-full w-11 cursor-progress items-center justify-center text-description"
     >
       <WSpinner class="square-[1.125em]" />
     </div>

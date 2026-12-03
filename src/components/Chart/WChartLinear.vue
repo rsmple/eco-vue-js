@@ -7,7 +7,7 @@
   >
     <WSkeleton
       v-if="isSkeleton"
-      class="w-skeleton-w-full w-skeleton-h-full w-skeleton-rounded-2xl"
+      class="w-skeleton-h-full w-skeleton-rounded-2xl w-skeleton-w-full"
     />
 
     <svg

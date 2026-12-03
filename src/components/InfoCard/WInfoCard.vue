@@ -4,13 +4,13 @@
     :class="{
       // On phones it spans the screen: in an overlay frame to its edges, keeping the text at least as inset as on larger screens; on a page past its inset.
       'sm-not:w-frame-bleed sm-not:px-[max(var(--w-frame-padding),1rem)]': frame !== null,
-      'sm-not:px---inner-margin sm-not:-mx---inner-margin': frame === null,
+      'sm-not:-mx---inner-margin sm-not:px---inner-margin': frame === null,
       [infoCardSemanticTypeMap[semanticType ?? SemanticType.SECONDARY]]: !noBg,
     }"
   >
     <slot name="top" />
 
-    <div class="gap---inner-margin grid grid-cols-[auto_1fr]">
+    <div class="grid grid-cols-[auto_1fr] gap---inner-margin">
       <component
         :is="icon ?? IconInfo"
         v-if="!noIcon"
@@ -18,7 +18,7 @@
         :class="[infoCardIconSemanticTypeMap[semanticType ?? SemanticType.SECONDARY], iconClass]"
       />
 
-      <div class="text-pretty leading-relaxed">
+      <div class="leading-relaxed text-pretty">
         <slot />
       </div>
     </div>

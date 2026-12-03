@@ -4,7 +4,7 @@
       <DocsBrand compact />
     </template>
 
-    <div class="w-nav-bar-width no-scrollbar flex h-full flex-col overflow-y-auto overscroll-contain">
+    <div class="w-nav-bar-width flex h-full no-scrollbar flex-col overflow-y-auto overscroll-contain">
       <div class="mb-auto">
         <WNavItemTransition>
           <WNavItemExpand

@@ -1,6 +1,6 @@
 <template>
   <div
-    class="relative group/field"
+    class="group/field relative"
     v-bind="
       allowDropFile ? {
         style: $attrs.style as StyleValue,
@@ -20,7 +20,7 @@
       v-if="!hideTitle && !embedded && !seamless && (title || $slots.title)"
       :id="`${id}-label`"
       :for="noLabelFor ? undefined : id"
-      class="text-accent relative block text-xs font-semibold leading-loose"
+      class="relative block text-xs leading-loose font-semibold text-accent"
       :class="{
         'cursor-not-allowed opacity-50': isDisabled && !isReadonly && !isSkeleton,
         'col-start-1': subgrid,
@@ -32,13 +32,13 @@
         <slot name="title">
           <template v-if="titleIcon"><component
             :is="titleIcon"
-            class="square-[1.25em] mt-[-0.25em] inline"
+            class="mt-[-0.25em] inline square-[1.25em]"
           />&nbsp;</template>{{ title }}
         </slot>
 
         <span
           v-if="required"
-          class="tone-negative text-tone"
+          class="text-tone tone-negative"
         >
           *
         </span>
@@ -69,7 +69,7 @@
     >
       <div
         v-if="!isSkeleton"
-        class="w-has-changes-color-info dark:w-has-changes-color-info-dark relative grid"
+        class="relative grid w-has-changes-color-info dark:w-has-changes-color-info-dark"
         :class="{
           'focus-within-not:w-has-changes-color-negative dark:focus-within-not:w-has-changes-color-negative-dark': errorMessage,
           'col-span-full grid-cols-subgrid': subgrid,
@@ -101,13 +101,13 @@
 
         <span
           v-if="hasChanges"
-          class="square-2 absolute right-0 top-0 rounded-full bg-(--has-changes-bg)"
+          class="absolute top-0 right-0 square-2 rounded-full bg-(--has-changes-bg)"
         />
 
         <div
           v-if="message"
           v-show="isMessageShown"
-          class="text-description bg-surface absolute right-0 my-0.5 whitespace-nowrap text-xs font-normal"
+          class="absolute right-0 my-0.5 bg-surface text-xs font-normal whitespace-nowrap text-description"
           :class="topText ? 'bottom-full' : 'top-full'"
         >
           {{ message }}
@@ -116,7 +116,7 @@
         <div
           v-else-if="errorMessage"
           :id="`${id}-error`"
-          class="tone-negative text-tone mt-0.5 text-xs font-normal"
+          class="mt-0.5 text-xs font-normal text-tone tone-negative"
           :class="errorInFlow && !topText ? 'text-start' : [
             'bg-surface absolute',
             !leftError || topText ? 'right-0 text-end' : 'left-0 text-start',
@@ -128,7 +128,7 @@
 
         <div
           v-else-if="maxLength !== undefined && focused"
-          class="text-description bg-surface absolute right-0 mt-0.5 whitespace-nowrap text-xs font-normal"
+          class="absolute right-0 mt-0.5 bg-surface text-xs font-normal whitespace-nowrap text-description"
           :class="topText ? 'bottom-full' : 'top-full'"
         >
           {{ numberFormatter.format(`${typeof modelValue === 'number' ? modelValue : (modelValue || '')}`.length) }} / {{ numberFormatter.format(maxLength) }}
@@ -137,13 +137,13 @@
 
       <WSkeleton
         v-else
-        class="w-skeleton-w-full w-skeleton-rounded-(--w-input-rounded,0.75rem) w-skeleton-h-(--w-input-height,2.75rem)"
+        class="w-skeleton-h-(--w-input-height,2.75rem) w-skeleton-rounded-(--w-input-rounded,0.75rem) w-skeleton-w-full"
       />
 
       <div
         v-if="$slots.right"
         ref="rightContainer"
-        class="sm-not:flex-col flex gap-4 pl-4"
+        class="flex gap-4 pl-4 sm-not:flex-col"
       >
         <slot name="right" />
       </div>
@@ -162,7 +162,7 @@
 
     <div
       v-if="description"
-      class="text-description col-start-1 whitespace-pre-wrap text-pretty wrap-break-word text-xs font-normal"
+      class="col-start-1 text-xs font-normal text-pretty wrap-break-word whitespace-pre-wrap text-description"
       :class="{
         'opacity-50': isDisabled && !isReadonly && !isSkeleton,
         'pt-4': !subgrid,

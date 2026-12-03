@@ -73,7 +73,7 @@
     </WButtonMore>
   </div>
 
-  <p class="text-description mt-4 text-sm">
+  <p class="mt-4 text-sm text-description">
     Last action: {{ action ?? 'none' }}
   </p>
 </template>

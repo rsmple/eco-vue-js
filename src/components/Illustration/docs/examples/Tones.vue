@@ -10,7 +10,7 @@
         class="w-24"
       />
 
-      <span class="text-description text-xs">{{ type }}</span>
+      <span class="text-xs text-description">{{ type }}</span>
     </div>
   </div>
 </template>

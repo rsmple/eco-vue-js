@@ -6,7 +6,7 @@
     <div
       v-if="isFailed"
       ref="state"
-      class="w-infinite-list-state sm:left---left-inner sm:max-w---width-inner col-span-full sm:sticky"
+      class="w-infinite-list-state col-span-full sm:sticky sm:left---left-inner sm:max-w---width-inner"
     >
       <slot
         name="error"
@@ -15,7 +15,7 @@
         :is-fetching="isFetching"
       >
         <div class="flex flex-col items-center gap-4 px-8 py-16 text-center">
-          <span class="text-accent font-normal">{{ errorMessage }}</span>
+          <span class="font-normal text-accent">{{ errorMessage }}</span>
 
           <WButton
             :semantic-type="SemanticType.SECONDARY"
@@ -64,10 +64,10 @@
     <div
       v-else-if="!headless || isEmpty"
       ref="state"
-      class="w-infinite-list-state sm:left---left-inner sm:max-w---width-inner col-span-full sm:sticky"
+      class="w-infinite-list-state col-span-full sm:sticky sm:left---left-inner sm:max-w---width-inner"
     >
       <slot name="empty">
-        <div class="text-accent flex justify-center px-8 py-16 text-center font-normal">
+        <div class="flex justify-center px-8 py-16 text-center font-normal text-accent">
           {{ emptyStub ?? getText('nothingToShow') }}
         </div>
       </slot>

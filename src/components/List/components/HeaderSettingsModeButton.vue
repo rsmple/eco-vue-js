@@ -1,8 +1,8 @@
 <template>
   <button
-    class="w-ripple w-ripple-hover relative flex justify-center rounded-2xl p-4"
+    class="w-ripple relative flex justify-center rounded-2xl p-4 w-ripple-hover"
     :class="{
-      'tone-primary text-tone bg-tone/10': active,
+      'bg-tone/10 text-tone tone-primary': active,
       'text-description': !active,
     }"
     :aria-pressed="active"

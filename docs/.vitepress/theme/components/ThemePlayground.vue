@@ -2,7 +2,7 @@
   <div class="vp-raw grid gap-8">
     <div class="grid min-w-0 gap-3 rounded-xl border border-solid border-line-subtle p-4">
       <div class="flex items-center gap-2 font-semibold">
-        <div class="flex gap-2 items-center mr-auto">
+        <div class="mr-auto flex items-center gap-2">
           <ThemeSwatch :config="themeConfig" />
 
           <div class="truncate">
@@ -45,7 +45,7 @@
         </div>
       </div>
 
-      <p class="text-description text-sm">
+      <p class="text-sm text-description">
         <template v-if="activeTheme">
           Saved in this browser. Changes are saved into it as you make them.
         </template>
@@ -88,7 +88,7 @@
       </div>
 
       <details class="min-w-0">
-        <summary class="text-description cursor-pointer text-sm font-semibold">
+        <summary class="cursor-pointer text-sm font-semibold text-description">
           CSS
         </summary>
 
@@ -97,7 +97,7 @@
     </div>
 
     <div class="grid gap-3">
-      <div class="text-description text-sm font-semibold">
+      <div class="text-sm font-semibold text-description">
         Presets
       </div>
 
@@ -115,7 +115,7 @@
 
       <p
         v-if="hasCustomTokens && !activeTheme"
-        class="text-description text-sm"
+        class="text-sm text-description"
       >
         Custom values over {{ findPreset(activePreset)?.name }}. Picking a preset drops them.
       </p>
@@ -125,7 +125,7 @@
       v-if="savedThemes.length"
       class="grid gap-3"
     >
-      <div class="text-description text-sm font-semibold">
+      <div class="text-sm font-semibold text-description">
         My themes
       </div>
 
@@ -134,7 +134,7 @@
           v-for="theme in savedThemes"
           :key="theme.id"
           :semantic-type="activeThemeId === theme.id ? SemanticType.PRIMARY : SemanticType.SECONDARY"
-          class="max-w-full grid grid-cols-1"
+          class="grid max-w-full grid-cols-1"
           @click="selectTheme(theme.id)"
         >
           <ThemeSwatch :config="theme.config" />
@@ -156,11 +156,11 @@
     </div>
 
     <div class="grid gap-3">
-      <div class="text-description text-sm font-semibold">
+      <div class="text-sm font-semibold text-description">
         Randomize theme
       </div>
 
-      <div class="flex flex-wrap gap-y-2 gap-x-8">
+      <div class="flex flex-wrap gap-x-8 gap-y-2">
         <WButton
           :semantic-type="isRandomTheme ? SemanticType.PRIMARY : SemanticType.SECONDARY"
           @click="setRandomTheme"
@@ -196,20 +196,20 @@
           @update:model-value="randomHues = $event"
         >
           <template #right>
-            <span class="text-description w-20 self-center text-right text-sm tabular-nums">
+            <span class="w-20 self-center text-right text-sm text-description tabular-nums">
               {{ hueRangeText }}
             </span>
           </template>
         </WSliderRange>
 
-        <div class="text-description text-xs">
+        <div class="text-xs text-description">
           Randomize takes the primary from these hues; status tones keep away from it.
         </div>
       </div>
     </div>
 
     <div class="grid gap-3">
-      <div class="text-description text-sm font-semibold">
+      <div class="text-sm font-semibold text-description">
         Ask an AI assistant
       </div>
 
@@ -284,7 +284,7 @@
           :key="group.name"
           class="grid gap-3"
         >
-          <div class="text-description text-sm font-semibold">
+          <div class="text-sm font-semibold text-description">
             {{ group.name }}
           </div>
 
@@ -300,11 +300,11 @@
           :key="group.name"
           class="grid gap-3"
         >
-          <summary class="text-description cursor-pointer text-sm font-semibold">
+          <summary class="cursor-pointer text-sm font-semibold text-description">
             {{ group.name }}
           </summary>
 
-          <p class="text-description my-3 text-sm">
+          <p class="my-3 text-sm text-description">
             {{ group.description }}
           </p>
 
