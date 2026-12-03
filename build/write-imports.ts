@@ -1,4 +1,6 @@
 /* eslint-disable no-console */
+import ts from 'typescript'
+
 import fs from 'fs/promises'
 import path from 'path'
 
@@ -11,6 +13,8 @@ const PATH_COMPONENTS = 'components'
 const PATH_UTILS = 'utils'
 const PATH_PACKAGE = 'package/package.json'
 const PATH_MAIN = 'main.ts'
+const PATH_IMPORTS_MAP = 'package/eslint/imports.json'
+const PACKAGE_NAME = 'eco-vue-js'
 
 const getIconPaths = () => {
   return fs
@@ -135,12 +139,67 @@ const writePackageExports = async (list: ComponentPath[]) => {
   fs.writeFile(PATH_PACKAGE, JSON.stringify(obj, null, 2) + '\n', 'utf8')
 }
 
+/** Every export each module declares, including `export *` re-exports, resolved by the type checker. */
+const getModuleExports = (files: string[]) => {
+  const config = ts.getParsedCommandLineOfConfigFile('tsconfig.vue.json', {}, {...ts.sys, onUnRecoverableConfigFileDiagnostic: () => {}})
+  const program = ts.createProgram(files, {...config?.options, noEmit: true})
+  const checker = program.getTypeChecker()
+
+  return files.map(file => {
+    const sourceFile = program.getSourceFile(file)
+    const symbol = sourceFile && checker.getSymbolAtLocation(sourceFile)
+
+    return {file, names: symbol ? checker.getExportsOfModule(symbol).map(item => item.name) : []}
+  })
+}
+
+type ImportsMapEntry = {path: string, default?: true} | {paths: string[]}
+
+/**
+ * Public name -> the subpath it must be imported from, read by the `ui-kit-imports` eslint rule.
+ * Components and icons are default exports of their own module; util and component-types names are named exports.
+ * A name exported by several modules gets `paths`, so the rule accepts any of them and never guesses.
+ */
+const writeImportsMap = async (componentsList: ComponentPath[], iconsList: ComponentPath[], utilsList: ComponentPath[]) => {
+  const result: Record<string, ImportsMapEntry> = {}
+
+  const addNamed = (name: string, importPath: string) => {
+    const current = result[name]
+
+    if (!current) result[name] = {path: importPath}
+    else if ('paths' in current) current.paths.push(importPath)
+    else if (!current.default && current.path !== importPath) result[name] = {paths: [current.path, importPath]}
+  }
+
+  componentsList
+    .filter(item => item.name !== 'types')
+    .forEach(item => result[item.name] = {path: `${ PACKAGE_NAME }/dist/${ item.path }`, default: true})
+
+  iconsList.forEach(item => result[item.name] = {path: `${ PACKAGE_NAME }/dist/${ PATH_ICONS }/${ item.name }`, default: true})
+
+  const namedModules = [
+    ...utilsList.map(item => item.path),
+    ...componentsList.filter(item => item.name === 'types').map(item => item.path.replace(/\.d\.ts$/, '.ts')),
+  ]
+
+  getModuleExports(namedModules.map(item => path.resolve(PATH_BASE, item))).forEach(({file, names}) => {
+    const importPath = `${ PACKAGE_NAME }/dist/${ path.relative(path.resolve(PATH_BASE), file).replace(/\.ts$/, '') }`
+
+    names.forEach(name => addNamed(name, importPath))
+  })
+
+  const sorted = Object.fromEntries(Object.entries(result).sort(([a], [b]) => a.localeCompare(b)))
+
+  await fs.writeFile(PATH_IMPORTS_MAP, JSON.stringify(sorted, null, 2) + '\n', 'utf8')
+}
+
 export const writeImports = async () => {
   const start = performance.now()
 
   const utilsList = await getUtils()
   const componentsList = await getComponentsList()
   const componentsListNoTypes = componentsList.filter(item => item.name !== 'types')
+  const iconsList = await getIconPaths()
 
   const result =`import type {App} from 'vue'
 
@@ -148,7 +207,7 @@ ${ componentsListNoTypes.map(item => `import ${ item.name } from '@/${ item.path
 
 ${ utilsList.map(item => `export * from '@/${ item.path }'`).join('\n') }
 
-${ (await getIconPaths()).map(item => `export {default as ${ item.name }} from '@/${ item.path }?component'`).join('\n') }
+${ iconsList.map(item => `export {default as ${ item.name }} from '@/${ item.path }?component'`).join('\n') }
 
 ${ getVuePlugin(componentsListNoTypes) }
 
@@ -163,6 +222,7 @@ ${ getExports(componentsListNoTypes) }
   else await fs.writeFile(pathMain, result, 'utf8')
 
   await writePackageExports([...utilsList, ...componentsList])
+  await writeImportsMap(componentsList, iconsList, utilsList)
    
   console.log(`Successfully written: ${ (performance.now() - start) / 1000 }s`)
 }
