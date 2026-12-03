@@ -8,6 +8,7 @@
     class="grid max-w-md"
     @update:model-value="update"
     @init-model="initModel"
+    @init-model-inner="initModelInner"
     @success="events.push({success: $event})"
   >
     <template #default="scope">
@@ -50,6 +51,47 @@
           >
             Set street
           </WButton>
+
+          <WButton
+            :semantic-type="SemanticType.SECONDARY"
+            @click="scopeAddress.initModelInner('Paris', ['city'] as const)"
+          >
+            City from server
+          </WButton>
+        </template>
+      </WUniform>
+
+      <!-- A form of its own, applied into the model of the parent: the form compares it there with `model-value-init`. -->
+      <WUniform
+        v-bind="scope"
+        field="contact"
+        :init-data="copyContact"
+        :api-method="(value: Partial<Person['contact']>) => value as Person['contact']"
+        full-payload
+        @success="scope.updateModelValueInner($event, ['contact'] as const)"
+      >
+        <template #default="scopeContact">
+          <WUniform
+            v-bind="scopeContact"
+            field="email"
+            title="Email"
+          >
+            <template #field="scopeField">
+              <WInput v-bind="scopeField" />
+            </template>
+          </WUniform>
+
+          <WButton
+            :semantic-type="SemanticType.SECONDARY"
+            @click="scopeContact.submit?.()"
+          >
+            Apply contact
+          </WButton>
+
+          <StateProbe
+            name="contact"
+            :value="formState(scopeContact)"
+          />
         </template>
       </WUniform>
 
@@ -102,11 +144,11 @@ import WUniform from 'eco-vue-js/dist/components/Uniform/WUniform.vue'
 import StateProbe from '../shared/StateProbe.vue'
 import {fieldState, formState, useMockApi} from '../shared/fixture'
 
-type Person = {name: string, address: {city: string, street?: string}}
+type Person = {name: string, address: {city: string, street?: string}, contact: {email: string}}
 
 const copy = <Value>(value: Value): Value => JSON.parse(JSON.stringify(value)) as Value
 
-const INITIAL: Person = {name: 'Ada', address: {city: 'London'}}
+const INITIAL: Person = {name: 'Ada', address: {city: 'London'}, contact: {email: 'ada@example.com'}}
 
 const model = ref<Person>(copy(INITIAL))
 const init = ref<Person>(copy(INITIAL))
@@ -114,6 +156,8 @@ const init = ref<Person>(copy(INITIAL))
 const api = useMockApi<Person>(INITIAL)
 
 const events = reactive<unknown[]>([])
+
+const copyContact = (value: Person['contact']): Person['contact'] => ({...value})
 
 /** Sets the value at the path of keys the form emitted, as a parent that keeps the model does. */
 const update = (value: unknown, fields: (string | number)[]) => {
@@ -136,5 +180,18 @@ const update = (value: unknown, fields: (string | number)[]) => {
 const initModel = () => {
   events.push('init-model')
   init.value = copy(model.value)
+}
+
+/** Takes only the value at the path as initial, leaving the other changes. */
+const initModelInner = (value: unknown, fields: (string | number)[]) => {
+  events.push({initInner: value, fields})
+
+  const next = copy(init.value) as Record<string | number, unknown>
+  let target = next
+
+  for (const key of fields.slice(0, -1)) target = (target[key] ??= {}) as Record<string | number, unknown>
+
+  target[fields[fields.length - 1]!] = value
+  init.value = next as Person
 }
 </script>

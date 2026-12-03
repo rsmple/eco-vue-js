@@ -55,6 +55,34 @@ test.describe('controlled model', () => {
     await expectProbe(page, 'events', [{update: 'Grace', fields: ['name']}, 'init-model', {success: {...INITIAL, name: 'Grace'}}])
     await expectProbe(page, 'form', {hasChanges: false})
   })
+
+  test('sets a value and asks the parent to take only it as initial with `initModelInner`, keeping other changes', async ({page}) => {
+    await input(page, 'Name').fill('Grace')
+
+    await page.getByRole('button', {name: 'City from server'}).click()
+
+    await expectProbe(page, 'events', [
+      {update: 'Grace', fields: ['name']},
+      {update: 'Paris', fields: ['address', 'city']},
+      {initInner: 'Paris', fields: ['address', 'city']},
+    ])
+    await expectProbe(page, 'city', {modelValue: 'Paris', hasChanges: false})
+    await expectProbe(page, 'name', {modelValue: 'Grace', hasChanges: true})
+    await expectProbe(page, 'form', {hasChanges: true, modelValueInit: {...INITIAL, address: {city: 'Paris'}}})
+  })
+
+  test('reports the changes a nested form applied into the model, compared with `modelValueInit`', async ({page}) => {
+    await input(page, 'Email').fill('grace@example.com')
+    await page.getByRole('button', {name: 'Apply contact'}).click()
+
+    await expectProbe(page, 'events', [{update: {email: 'grace@example.com'}, fields: ['contact']}])
+    await expectProbe(page, 'contact', {hasChanges: false, modelValue: {email: 'grace@example.com'}})
+    await expectProbe(page, 'form', {hasChanges: true})
+
+    await page.getByRole('button', {name: 'Keep as initial'}).click()
+
+    await expectProbe(page, 'form', {hasChanges: false})
+  })
 })
 
 /** A field holding an array, edited with `select`, `unselect` and `modelValueList`: e2e/fixtures/uniform/ListForm.vue. */

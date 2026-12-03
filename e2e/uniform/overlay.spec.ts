@@ -22,6 +22,28 @@ test.describe('in tabs', () => {
     await expect(changesDot(page, 'Address')).toHaveCount(0)
   })
 
+  test('shows the change a nested form applied into the form above until the form above saves it', async ({page}) => {
+    await openFixture(page, 'TabsForm')
+
+    // City is required: the form above saves only with it.
+    await tab(page, 'Address').click()
+    await input(page, 'City').fill('Paris')
+
+    await tab(page, 'Notes').click()
+    await input(page, 'Note').fill('Call back')
+    await expect(changesDot(page, 'Notes')).toHaveCount(1)
+
+    await page.getByRole('button', {name: 'Apply note'}).click()
+    await page.getByRole('button', {name: 'Save', exact: true}).click()
+
+    await expect.poll(() => readCalls(page)).toEqual([{payload: {city: 'Paris', notes: {text: 'Call back'}}, status: 'pending'}])
+    await expect(changesDot(page, 'Notes')).toHaveCount(1)
+
+    await control(page, 'save')
+
+    await expect(changesDot(page, 'Notes')).toHaveCount(0)
+  })
+
   test('reports whether the required fields of a tab have values', async ({page}) => {
     await openFixture(page, 'TabsForm')
 

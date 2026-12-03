@@ -1,5 +1,3 @@
-import type {UniformInstance} from '../types'
-
 import {getAllScrollParents, getSmoothScrollBehavior, throttle} from '@/utils/utils'
 
 export const isPlainObject = (value: unknown): value is Record<string, unknown> => {
@@ -38,6 +36,17 @@ const isFullyVisible = (element: HTMLElement): boolean => {
   })
 }
 
+export const isEmpty = (value: unknown): boolean => Array.isArray(value)
+  ? value.length === 0
+  : value === undefined || value === null || value === ''
+
+/** Whether a value differs from its initial one: with no initial value, whether it has one now. */
+export const isChanged = (value: unknown, init: unknown): boolean => {
+  if (init === undefined || init === null || (Array.isArray(init) && init.length === 0)) return !isEmpty(value)
+
+  return !isSame(value, init)
+}
+
 export const scrollToValidator = throttle((element: HTMLElement): void => {
   if (isFullyVisible(element)) return
 
@@ -48,7 +57,8 @@ export const scrollToValidator = throttle((element: HTMLElement): void => {
   })
 }, 300)
 
-export const getChangedPayload = <Result>(newValueObj: NonNullable<unknown>, oldValueObj: NonNullable<unknown>, instanceList: UniformInstance[] | undefined): Result => {
+/** The keys of `newValueObj` that differ from `oldValueObj`, nested objects with only their changed keys unless their key is in `fullKeys`. */
+export const getChangedPayload = <Result>(newValueObj: NonNullable<unknown>, oldValueObj: NonNullable<unknown>, fullKeys: Set<unknown> | undefined): Result => {
   const result: Result = {} as Result
 
   for (const key of Object.keys(newValueObj)) {
@@ -60,7 +70,7 @@ export const getChangedPayload = <Result>(newValueObj: NonNullable<unknown>, old
       if (!isSame(newValue, oldValue)) result[key as keyof Result] = newValueObj[key as keyof typeof newValueObj]
     } else if (newValue instanceof Object && oldValue instanceof Object) {
       const changed = getChangedPayload<NonNullable<unknown> & Result[keyof Result]>(newValue, oldValue, undefined)
-      if (Object.keys(changed).length) result[key as keyof Result] = instanceList?.some(item => item.field === key && item.fullPayload)
+      if (Object.keys(changed).length) result[key as keyof Result] = fullKeys?.has(key)
         ? newValue as Result[keyof Result]
         : changed
     } else if (newValue !== oldValue) {

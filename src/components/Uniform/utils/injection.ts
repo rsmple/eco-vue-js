@@ -1,30 +1,10 @@
-import type {UniformValidate, ValidateResponse} from '../types'
+import type {ValidateResponse} from '../types'
+import type {UniformEntry} from './entries'
 
-import {type InjectionKey, type Reactive, type Ref, computed, provide, ref} from 'vue'
+import {type InjectionKey, computed, provide, shallowReactive} from 'vue'
 
-type UniformState = {
-  hasChanges: boolean
-  fullPayload: boolean
-  hasValue: boolean | null
-  hasError: boolean
-  /** Set by fields only, so a group of fields is not checked twice. */
-  validate: UniformValidate | undefined
-}
-
-export const wUniformUpdater = Symbol('wUniformUpdater') as InjectionKey<(value: Reactive<UniformState>, key: string) => void>
-
-export const wUniformUnlistener = Symbol('wUniformUnlistener') as InjectionKey<(key: string) => void>
-
-/** How many times the nearest form with its own model replaced it with a new one, dropping the changes. */
-export const wUniformReset = Symbol('wUniformReset') as InjectionKey<Ref<number>>
-
-/** The array a form edits and the initial value of each of its items, which keep theirs when items before them are removed or moved. */
-export type WUniformList = {
-  model: () => unknown
-  initOf: (index: number) => unknown
-}
-
-export const wUniformList = Symbol('wUniformList') as InjectionKey<WUniformList>
+/** Adds a field to the tab it is in, and returns the function that removes it. */
+export const wUniformUpdater = Symbol('wUniformUpdater') as InjectionKey<(entry: UniformEntry) => () => void>
 
 export type WUniformStepperController = {
   submitting: () => boolean
@@ -35,28 +15,25 @@ export type WUniformStepperController = {
 
 export const wUniformStepperController = Symbol('wUniformStepperController') as InjectionKey<WUniformStepperController>
 
+/** The states of the fields inside a tab. */
 export const useUniformState = () => {
-  const stateMap = ref<Record<string, UniformState>>({})
+  const entries = shallowReactive(new Set<UniformEntry>())
 
-  provide(wUniformUpdater, (value, key) => {
-    stateMap.value[key] = value
+  provide(wUniformUpdater, entry => {
+    entries.add(entry)
+
+    return () => entries.delete(entry)
   })
 
-  provide(wUniformUnlistener, key => {
-    delete stateMap.value[key]
-  })
-
-  const values = computed(() => Object.values(stateMap.value))
-
-  const hasChanges = computed(() => values.value.some(item => item.hasChanges))
-  const fullPayload = computed(() => values.value.some(item => item.fullPayload))
-  const hasValue = computed(() => values.value.some(item => item.hasValue))
-  const hasError = computed(() => values.value.some(item => item.hasError))
+  const hasChanges = computed(() => [...entries].some(item => item.hasChanges()))
+  const hasValue = computed(() => [...entries].some(item => item.hasValue()))
+  const hasError = computed(() => [...entries].some(item => item.hasShownError()))
 
   /** Checks every field inside, showing their errors, and returns the messages. */
   const validate = (): ValidateResponse => {
-    const message = values.value
-      .map(item => item.validate?.(false, true))
+    const message = [...entries]
+      .filter(item => item.terminal)
+      .map(item => item.validate(false, true))
       .filter(item => item !== undefined)
 
     return message.length ? {title: undefined, message} : undefined
@@ -64,7 +41,6 @@ export const useUniformState = () => {
 
   return {
     hasChanges,
-    fullPayload,
     hasValue,
     hasError,
     validate,

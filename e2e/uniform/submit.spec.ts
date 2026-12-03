@@ -95,6 +95,36 @@ test.describe('changes', () => {
     await expectProbe(page, 'form', {hasChanges: false, modelValueInit: {...INITIAL, name: 'Grace'}})
     await expectProbe(page, 'name', {hasChanges: false})
   })
+
+  test('takes a value saved on its own as the initial one with `initModelInner`, keeping other changes', async ({page}) => {
+    await input(page, 'Name').fill('Grace')
+    await input(page, 'City').fill('Rome')
+
+    await page.getByRole('button', {name: 'City from server'}).click()
+
+    await expectProbe(page, 'city', {modelValue: 'Paris', hasChanges: false})
+    await expectProbe(page, 'address', {hasChanges: false})
+    await expectProbe(page, 'name', {modelValue: 'Grace', hasChanges: true})
+    await expectProbe(page, 'form', {hasChanges: true, modelValueInit: {...INITIAL, address: {...INITIAL.address, city: 'Paris'}}})
+  })
+})
+
+test('a nested form saved on its own takes only what it sent as initial, keeping the other changes of the form', async ({page}) => {
+  await openFixture(page, 'SubmitForm', {addressApi: true})
+
+  await input(page, 'Name').fill('Grace')
+  await input(page, 'City').fill('Rome')
+  await page.getByRole('button', {name: 'Save address'}).click()
+
+  await expect.poll(() => readCalls(page, 'addressCalls')).toEqual([{payload: {city: 'Rome'}, status: 'pending'}])
+
+  await control(page, 'address.save')
+
+  await expectProbe(page, 'city', {modelValue: 'Rome', hasChanges: false})
+  await expectProbe(page, 'address', {hasChanges: false})
+  await expectProbe(page, 'name', {modelValue: 'Grace', hasChanges: true})
+  await expectProbe(page, 'form', {hasChanges: true, modelValueInit: {...INITIAL, address: {...INITIAL.address, city: 'Rome'}}})
+  expect(await readCalls(page)).toEqual([])
 })
 
 test.describe('validation', () => {

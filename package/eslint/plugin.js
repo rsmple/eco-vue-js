@@ -5,6 +5,7 @@ import modalImportAsync from './rules/modal-import-async.js'
 import modalImport from './rules/modal-import.js'
 import motionSafe from './rules/motion-safe.js'
 import uiKitImports from './rules/ui-kit-imports.js'
+import uniformScopeBind from './rules/uniform-scope-bind.js'
 
 const plugin = {
   rules: {
@@ -13,6 +14,7 @@ const plugin = {
     'modal-import': modalImport,
     'motion-safe': motionSafe,
     'ui-kit-imports': uiKitImports,
+    'uniform-scope-bind': uniformScopeBind,
   },
 
   processors: {
@@ -33,6 +35,7 @@ const customRules = {
     'custom-rules/modal-import-async': ['error'],
     'custom-rules/modal-import': ['error'],
     'custom-rules/ui-kit-imports': ['error'],
+    'custom-rules/uniform-scope-bind': ['error'],
 
     'no-restricted-imports': [
       'error',
