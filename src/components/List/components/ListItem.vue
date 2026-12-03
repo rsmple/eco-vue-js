@@ -186,7 +186,7 @@
             :class="{
               [RIPPLE_CLASS]: true,
               'sm:w-ripple-rounded-(--w-list-rounded,var(--radius-xl)) sm:rounded-(--w-list-rounded,var(--radius-xl))': card,
-              'z-[-1]': action !== 'select',
+              '-z-1': action !== 'select',
             }"
             :onClick="action === 'action'
               ? () => $emit('click:action', {item, setter, scope: uniformField !== undefined ? innerScope : undefined})

@@ -12,7 +12,7 @@
   >
     <span
       class="surface-fill flex shrink-0 items-center justify-center rounded-full font-semibold"
-      :class="[option.tone, model ? 'size-5 text-[0.625rem] option-shift' : 'size-8 text-xs']"
+      :class="[option.tone, model ? 'size-5 text-2xs option-shift' : 'size-8 text-xs']"
     >
       {{ initials(option.name) }}
     </span>

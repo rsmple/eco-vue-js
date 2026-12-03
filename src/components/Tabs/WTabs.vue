@@ -50,7 +50,7 @@
             // keeps the phone inset, or on phones takes the padding of a box that sets `--w-frame-padding` instead of adding to it.
             // A section head has the section's edges and padding.
             'w-frame-bleed px-(--w-frame-padding)': !side && frame !== null,
-            'sm-not:w-frame-bleed sm-not:pl-[var(--w-frame-padding,var(--inner-margin))] sm-not:pr-[var(--w-frame-padding,0px)]': !side && frame === null && !section,
+            'sm-not:w-frame-bleed sm-not:pl-(--w-frame-padding,var(--inner-margin)) sm-not:pr-(--w-frame-padding,0px)': !side && frame === null && !section,
             'flex-wrap': !side && wrap,
             'shadow-[inset_0_-1px_var(--color-line-subtle)]': !side && divider && !section,
             [headerClass ?? '']: true,

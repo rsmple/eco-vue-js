@@ -73,7 +73,7 @@
       <span
         v-for="(month, monthIndex) in MONTHS"
         :key="monthIndex"
-        class="flex h-4 items-center justify-center rounded-sm text-[0.5625rem] font-semibold px-2"
+        class="flex h-4 items-center justify-center rounded-sm text-3xs font-semibold px-2"
         :class="monthClass(monthIndex)"
       >
         {{ month }}

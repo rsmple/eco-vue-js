@@ -25,7 +25,7 @@
           {{ release.text }} — release notes
         </a>
 
-        <h1 class="text-4xl leading-tight font-bold tracking-tight text-balance sm:text-5xl lg:text-[4.5rem] lg:leading-[1.1]">
+        <h1 class="text-4xl leading-tight font-bold tracking-tight text-balance sm:text-5xl lg:text-7xl lg:leading-1.1">
           <span class="from-primary-dark via-primary to-info dark:from-primary block bg-linear-120 via-0% bg-clip-text text-transparent">A single UI kit</span>
           <span class="block">for your entire ecosystem</span>
         </h1>

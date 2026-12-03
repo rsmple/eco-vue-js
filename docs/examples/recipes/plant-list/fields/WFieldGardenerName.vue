@@ -5,7 +5,7 @@
   >
     <span class="flex items-center gap-2">
       <span
-        class="surface-fill flex size-6 shrink-0 items-center justify-center rounded-full text-[0.625rem] font-semibold"
+        class="surface-fill flex size-6 shrink-0 items-center justify-center rounded-full text-2xs font-semibold"
         :class="item.tone"
       >
         {{ initials(item.name) }}

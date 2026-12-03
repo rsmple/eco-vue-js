@@ -2,8 +2,8 @@
   <div class="grid gap-4">
     <WPageBreadcrumbs />
 
-    <div class="h-[40rem] overflow-auto rounded-xl bg-surface-muted p-4">
-      <WPageNumerator class="grid justify-center gap-4 [zoom:0.5]">
+    <div class="h-160 overflow-auto rounded-xl bg-surface-muted p-4">
+      <WPageNumerator class="grid justify-center gap-4 zoom-[0.5]">
         <WPage
           :date="date"
           watermark="Draft"

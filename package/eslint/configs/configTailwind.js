@@ -8,7 +8,12 @@ export default (config = {}) => [
     plugins: {tailwindcss: tailwind},
     settings: {
       tailwindcss: {
+        // replaces the plugin default, so the default attributes must be listed too
         attributes: [
+          'class',
+          'className',
+          'ngClass',
+          '@apply',
           'enter-active-class',
           'leave-active-class',
         ],
