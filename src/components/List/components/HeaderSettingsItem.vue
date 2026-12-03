@@ -3,7 +3,7 @@
     :draggable="isDraggable"
     class="grid grid-cols-[1.75rem_1fr_auto] bg-surface text-description select-none"
     :class="{
-      'opacity-0.001': isDragging,
+      'opacity-[0.001]': isDragging,
       'opacity-50': !fieldConfig.visible && !isDragging,
     }"
     :style="{order}"

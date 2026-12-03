@@ -26,6 +26,8 @@ export default (config = {}) => [
       'tailwindcss/no-custom-classname': 'off',
       'tailwindcss/enforces-negative-arbitrary-values': 'off',
       'tailwindcss/classnames-order': 'off',
+      // suggests bare decimals (`leading-1.1`, `scale-1.02`) that tailwind does not generate; `enforces-canonical-classname` covers the valid cases
+      'tailwindcss/no-unnecessary-arbitrary-value': 'off',
     },
   },
 ]
