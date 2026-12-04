@@ -77,7 +77,7 @@ const pluginDefault = plugin(function ({addBase, addUtilities, theme}) {
     '.w-input': {
       outline: 'none',
 
-      '--input-autofill-bg': 'light-dark(var(--color-default), var(--color-default-dark))',
+      '--input-autofill-bg': 'var(--w-input-bg, light-dark(var(--color-default), var(--color-default-dark)))',
       '--input-autofull-text': 'light-dark(var(--color-black-default), var(--color-gray-100))',
 
       '&:focus-visible': {
