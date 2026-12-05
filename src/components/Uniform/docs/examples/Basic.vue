@@ -81,7 +81,7 @@ const sent = ref<Partial<Profile>>()
 
 let stored: Profile = {name: '', email: '', newsletter: false}
 
-const initData = (value: Partial<Profile>): Profile => ({
+const initData = (value: Partial<Profile> = {}): Profile => ({
   name: value.name ?? '',
   email: value.email ?? '',
   newsletter: value.newsletter ?? false,

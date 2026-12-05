@@ -112,7 +112,7 @@ const sent = ref<Partial<Profile>>()
 
 let stored: Profile = {name: '', email: '', newsletter: false}
 
-const initData = (value: Partial<Profile>): Profile => ({
+const initData = (value: Partial<Profile> = {}): Profile => ({
   name: value.name ?? '',
   email: value.email ?? '',
   newsletter: value.newsletter ?? false,
@@ -374,7 +374,7 @@ import WUniform from 'eco-vue-js/dist/components/Uniform/WUniform.vue'
 | `modelValue` | `Model` | — | The model to edit. A field gets its parent's model with the scope and reads the value at `field`. |
 | `modelValueInit` | `Model` | — | Initial model that `hasChanges` compares against, when the form has no copy of its own. |
 | `field` | `Field` | — | Key in the parent's model that this form or field edits. |
-| `initData` | `((value: InnerModel) => ResultModel)` | — | Builds the editable model from the given or loaded value. With it, the form keeps its own copy of the model instead of emitting `update:model-value`. |
+| `initData` | `((value: InnerModel \| undefined) => ResultModel)` | — | Builds the editable model from the given or loaded value, or from `undefined` while there is none, as in a create form. With it, the form keeps its own copy of the model instead of emitting `update:model-value`. |
 | `apiMethod` | `((value: Partial<ResultModel>) => void \| InnerModel \| Promise<RequestResponse<InnerModel, RequestData>> \| Promise<InnerModel> \| undefined)` | — | Saves the model on submit. Gets only the changed fields unless `fullPayload`. The result becomes the new initial model and is emitted with `success`; the field errors of a rejected `ApiError` are shown on the fields. |
 | `readonly` | `boolean` | — | Passed to the slots, and with the scope to every field of the form. |
 | `disabled` | `boolean` | — | Passed to the slots, and with the scope to every field of the form. |

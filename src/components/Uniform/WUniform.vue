@@ -48,8 +48,8 @@ type PropsBase = {
   modelValueInit?: Model
   /** Key in the parent's model that this form or field edits. */
   field?: Field
-  /** Builds the editable model from the given or loaded value. With it, the form keeps its own copy of the model instead of emitting `update:model-value`. */
-  initData?: (value: InnerModel) => ResultModel
+  /** Builds the editable model from the given or loaded value, or from `undefined` while there is none, as in a create form. With it, the form keeps its own copy of the model instead of emitting `update:model-value`. */
+  initData?: (value: InnerModel | undefined) => ResultModel
   /** Saves the model on submit. Gets only the changed fields unless `fullPayload`. The result becomes the new initial model and is emitted with `success`; the field errors of a rejected `ApiError` are shown on the fields. */
   apiMethod?: (value: Partial<ResultModel>) => Promise<RequestResponse<InnerModel>> | Promise<InnerModel> | InnerModel | undefined | void
   /** Passed to the slots, and with the scope to every field of the form. */

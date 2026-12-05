@@ -104,5 +104,5 @@ defineProps<{
 
 const formRef = useTemplateRef('form')
 
-const initData = (value: Partial<Person>): Person => ({name: 'Ada', city: 'London', ...value})
+const initData = (value: Partial<Person> = {}): Person => ({name: 'Ada', city: 'London', ...value})
 </script>

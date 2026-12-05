@@ -157,7 +157,7 @@ const api = useMockApi<Person>(INITIAL)
 
 const events = reactive<unknown[]>([])
 
-const copyContact = (value: Person['contact']): Person['contact'] => ({...value})
+const copyContact = (value: Person['contact'] = {email: ''}): Person['contact'] => ({...value})
 
 /** Sets the value at the path of keys the form emitted, as a parent that keeps the model does. */
 const update = (value: unknown, fields: (string | number)[]) => {

@@ -540,7 +540,7 @@ const formRef = useTemplateRef<ComponentInstance<typeof WUniform<PlantFormData, 
 const isCreate = computed(() => !props.async && !isId(props.plantId))
 
 /** Builds the editable model from the loaded plant. It gets `{}` until the plant loads, and when creating. */
-const getModel = (plant: Partial<Plant>): PlantFormData => ({
+const getModel = (plant: Partial<Plant> = {}): PlantFormData => ({
   name: plant.name ?? '',
   species: plant.species ?? '',
   kind: plant.kind ?? Kind.TROPICAL,

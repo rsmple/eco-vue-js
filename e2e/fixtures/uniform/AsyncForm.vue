@@ -128,7 +128,7 @@ const api = useMockApi<Settings>(INITIAL)
 
 const events = reactive<unknown[]>([])
 
-const initData = (value: Partial<Settings>): Settings => ({...INITIAL, ...value})
+const initData = (value: Partial<Settings> = {}): Settings => ({...INITIAL, ...value})
 
 const validateNickname = (value: unknown) => typeof value === 'string' && value.length < 3 ? 'At least 3 characters' : undefined
 

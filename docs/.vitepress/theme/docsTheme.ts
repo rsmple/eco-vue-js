@@ -221,7 +221,7 @@ export const setToken = (key: TokenKey, value: string) => {
 /** The playground form's model: every token as typed, empty when unset. */
 export type ThemeFormModel = Record<TokenKey, string>
 
-export const toFormModel = (config: ThemeConfig): ThemeFormModel => Object.fromEntries(TOKENS.map(token => [token.key, config[token.key] ?? ''])) as ThemeFormModel
+export const toFormModel = (config: ThemeConfig = {}): ThemeFormModel => Object.fromEntries(TOKENS.map(token => [token.key, config[token.key] ?? ''])) as ThemeFormModel
 
 /**
  * Sets the tokens the playground form saved, as `setToken` does. The form sends only valid values; an invalid one

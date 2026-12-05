@@ -114,7 +114,7 @@ export const useUniformRoot = <QueryParams>(link: UniformLink, options: Options<
 
   if (query) owner.skeleton = computed(() => !query.data.value && query.isEnabled.value)
 
-  const copy = (options.initData ?? copyItem) as (value: unknown) => unknown
+  const copy = (options.initData ?? ((value: unknown) => copyItem(value ?? {}))) as (value: unknown) => unknown
 
   const submit = (): void => void owner.submit?.()
 
@@ -126,8 +126,8 @@ export const useUniformRoot = <QueryParams>(link: UniformLink, options: Options<
   if (options.initData || query) {
     const source = query ? () => link.source() ?? query.data.value : () => link.source()
 
-    const data = ref(copy(source() ?? {}))
-    const init = ref(copy(source() ?? {}))
+    const init = ref(copy(source()))
+    const data = ref(copyItem(init.value))
     const reset = ref(0)
 
     owner.value = () => data.value
@@ -147,10 +147,10 @@ export const useUniformRoot = <QueryParams>(link: UniformLink, options: Options<
 
       if (resetPending) return
 
-      const next = copy(value ?? {})
+      const next = copy(value)
 
-      data.value = isReset ? next : keepChanges(next, data.value, init.value)
-      init.value = copy(value ?? {})
+      data.value = isReset ? copyItem(next) : keepChanges(copyItem(next), data.value, init.value)
+      init.value = next
 
       if (isReset) reset.value++
     })

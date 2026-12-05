@@ -15,7 +15,9 @@ test.beforeEach(async ({page}) => {
 })
 
 test('starts from the defaults, without skeletons, loads or changes', async ({page}) => {
-  await expectProbe(page, 'form', {skeleton: false, hasChanges: false, modelValue: DEFAULTS, modelValueInit: DEFAULTS})
+  const draft = {...DEFAULTS, draftKey: 1}
+
+  await expectProbe(page, 'form', {skeleton: false, hasChanges: false, modelValue: draft, modelValueInit: draft})
   await expectProbe(page, 'name', {skeleton: false, hasChanges: false, hasValue: false})
 
   expect(await readProbe(page, 'loads')).toEqual([])

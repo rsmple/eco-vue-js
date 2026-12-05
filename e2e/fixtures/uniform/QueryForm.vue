@@ -174,9 +174,9 @@ const save = (payload: Partial<Plant>) => {
   return api.method(payload) as Promise<Plant>
 }
 
-const initData = (value: Plant): Plant => copy(value)
+const initData = (value: Plant = {id: 0, name: '', color: '', care: {note: ''}}): Plant => copy(value)
 
-const copyCare = (value: Plant['care']): Plant['care'] => ({note: value?.note ?? ''})
+const copyCare = (value: Plant['care'] | undefined): Plant['care'] => ({note: value?.note ?? ''})
 
 exposeControls({
   load: () => {

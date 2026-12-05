@@ -2,6 +2,8 @@
   <!--
     A form that creates its item, then edits it: it loads by `itemId`, unset until the create returns the new item.
     The query is disabled without an id, so the form starts from the defaults of `initData`, with no skeletons.
+    `initData` is written as create forms usually are: it gets `undefined` while there is no item, and its defaults hold a
+    new draft key on each call, so the model and the initial model must come from one call.
     The query takes a number: undefined is passed as one, as it is the params check that disables the query.
   -->
   <WUniform
@@ -80,7 +82,7 @@ import WUniform from 'eco-vue-js/dist/components/Uniform/WUniform.vue'
 import StateProbe from '../shared/StateProbe.vue'
 import {exposeControls, fieldState, formState, useMockApi} from '../shared/fixture'
 
-type Contact = {id?: number, name: string, city: string, note: string}
+type Contact = {id?: number, name: string, city: string, note: string, draftKey?: number}
 
 const DEFAULTS: Contact = {name: '', city: '', note: ''}
 
@@ -113,7 +115,11 @@ const api = useMockApi<Contact>({id: 7, ...DEFAULTS, note: 'Added by the server'
 
 const save = (payload: Partial<Contact>) => api.method(payload) as Promise<Contact>
 
-const initData = (value: Partial<Contact>): Contact => ({...DEFAULTS, ...copy(value)})
+let draftCount = 0
+
+const getDraft = (): Contact => ({...DEFAULTS, draftKey: ++draftCount})
+
+const initData = (value: Contact | undefined): Contact => value ? copy(value) : getDraft()
 
 /** The form now edits the created item, as a create page that moves to the item's page does. */
 const created = (value: Contact) => {

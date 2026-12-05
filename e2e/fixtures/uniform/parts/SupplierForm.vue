@@ -67,5 +67,5 @@ defineProps<{
   load?: boolean
 }>()
 
-const copy = (value: Supplier): Supplier => ({...value})
+const copy = (value: Supplier = {id: 0, name: ''}): Supplier => ({...value})
 </script>

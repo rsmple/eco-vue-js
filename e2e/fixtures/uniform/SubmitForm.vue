@@ -254,7 +254,7 @@ exposeControls({
   submit: () => formRef.value?.submit?.(),
 })
 
-const initData = (value: Partial<Profile>): Profile => ({
+const initData = (value: Partial<Profile> = {}): Profile => ({
   ...INITIAL,
   ...value,
   address: {...INITIAL.address, ...value.address},

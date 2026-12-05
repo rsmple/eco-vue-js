@@ -127,9 +127,9 @@ const api = useMockApi<Report>(INITIAL)
 
 const filterCalls = ref<unknown[]>([])
 
-const initData = (value: Partial<Report>): Report => ({...INITIAL, ...value})
+const initData = (value: Partial<Report> = {}): Report => ({...INITIAL, ...value})
 
-const copyFilters = (value: Filters): Filters => ({...value})
+const copyFilters = (value: Filters = {status: '', owner: ''}): Filters => ({...value})
 
 /** Saves nothing: returns the filters, for `@success` to write them into the form above. */
 const applyFilters = (value: Partial<Filters>): Filters => {

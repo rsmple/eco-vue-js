@@ -204,7 +204,7 @@ const nextName = () => `new ${ ++added }`
 
 const copyMeta = (meta: Meta): Meta => JSON.parse(JSON.stringify(meta)) as Meta
 
-const initData = (value: Partial<Model>): Model => ({
+const initData = (value: Partial<Model> = {}): Model => ({
   items: (value.items ?? INITIAL.items).map(item => ({...item})),
   tags: [...value.tags ?? INITIAL.tags],
   meta: copyMeta(value.meta ?? INITIAL.meta),

@@ -158,7 +158,7 @@ exposeControls({
   },
 })
 
-const initData = (value: Partial<Model>): Model => ({...INITIAL, ...value})
+const initData = (value: Partial<Model> = {}): Model => ({...INITIAL, ...value})
 
-const copyNotes = (value: Model['notes']): Model['notes'] => ({...value})
+const copyNotes = (value: Model['notes'] = {text: ''}): Model['notes'] => ({...value})
 </script>

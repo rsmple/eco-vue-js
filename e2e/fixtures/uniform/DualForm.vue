@@ -100,7 +100,7 @@ const useSupplier = createDefaultQuery(
 const api = useMockApi<Supplier>(db[1]!)
 const orderApi = useMockApi<Order>({title: 'Order 1', supplier: {id: 3, name: 'Initech'}}, 'order.')
 
-const initData = (value: Partial<Order>): Order => ({title: 'Order 1', supplier: {id: 3, name: 'Initech'}, ...value})
+const initData = (value: Partial<Order> = {}): Order => ({title: 'Order 1', supplier: {id: 3, name: 'Initech'}, ...value})
 
 exposeControls({})
 </script>

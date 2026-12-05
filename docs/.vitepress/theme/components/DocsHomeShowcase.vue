@@ -321,7 +321,7 @@ const getDefaultMembers = (): Member[] => [
 const project = ref(getDefaultProject())
 const isCreated = ref(false)
 
-const initData = (value: Project): Project => ({...value, tags: [...value.tags]})
+const initData = (value = getDefaultProject()): Project => ({...value, tags: [...value.tags]})
 
 let createTimer: ReturnType<typeof setTimeout> | undefined
 
