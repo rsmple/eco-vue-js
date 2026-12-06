@@ -113,6 +113,61 @@ The palette gives one color per tone, the fill. The rest is derived per mode:
 
 To pin one, set `--tone-text-{name}`, `--tone-line-{name}`, `--tone-on-{name}` or `--tone-soft-{name}` in `@theme inline` — e.g. `--tone-on-warning: var(--color-black-default)`.
 
+#### Your own tones
+
+Any theme color is a tone: `--color-kind-fern` gives `tone-kind-fern`, with the same derived text, line, on-fill and soft colors as the kit's tones. A color that serves both modes needs nothing else:
+
+```css
+@theme {
+  --color-kind-fern: var(--color-data-green);
+  --color-kind-moss: #3f5f2a;
+  --color-kind-moss-dark: #9cc07a;
+}
+```
+
+`tone-*` reads `--color-{name}` only, so a `-dark` value takes effect once the pair is registered as the tone's fill. `--tone-fill-{name}` is looked up first:
+
+```css
+@theme inline {
+  --tone-fill-kind-moss: light-dark(var(--color-kind-moss), var(--color-kind-moss-dark));
+}
+```
+
+Pin sub-roles the same way as for the kit's tones (`--tone-soft-kind-fern`). Then paint with the generic classes, never with the color itself:
+
+```html
+<span class="tone-kind-fern text-tone">Fern</span>
+<span class="tone-kind-fern bg-tone-soft text-tone">Fern</span>
+<span class="tone-kind-moss surface-fill">Moss</span>
+```
+
+#### Tones chosen at runtime
+
+Tailwind generates only the class names it finds in the sources, so `` `tone-${name}` `` built in code produces nothing. The paint classes (`text-tone`, `bg-tone-soft`, `surface-fill`, …) never vary, so only `tone-{name}` has to appear in full somewhere:
+
+- **A known set** — map values to full class names, typed so a missing one fails to compile:
+
+  ```ts
+  const kindTone: Record<PlantKind, `tone-${string}`> = {
+    [PlantKind.FERN]: 'tone-kind-fern',
+    // …
+  }
+  ```
+
+- **A set declared in CSS** — list it next to the colors with `@source inline`, which expands braces:
+
+  ```css
+  @source inline("tone-tag-{1,2,3,4,5,6,7,8}");
+  ```
+
+  App semantic types ([Semantic types, not colors](./conventions#semantic-types-not-colors)) are listed this way: `@source inline("tone-kind-{fern,moss}");`.
+
+- **A color known only at runtime** (from the API, a color picker) — one fixed class reads a variable set inline:
+
+  ```html
+  <span class="tone-(color:--tag-color) bg-tone-soft text-tone" :style="{'--tag-color': tag.color}">{{ tag.name }}</span>
+  ```
+
 ### Roles
 
 | Role | Classes | Default, light / dark | Paints |

@@ -100,7 +100,8 @@
 
   /*
    * The kit's tones: their fills, per mode. Everything else is derived in `tone-*`; a theme can pin a sub-role with
-   * `--tone-text-{name}`, `--tone-on-{name}` or `--tone-soft-{name}` here.
+   * `--tone-text-{name}`, `--tone-on-{name}` or `--tone-soft-{name}` here, and register a light/dark pair of its own colors
+   * as a tone with `--tone-fill-{name}: light-dark(…)`.
    */
   --tone-fill-primary: var(--w-primary);
   --tone-fill-negative: var(--w-negative);

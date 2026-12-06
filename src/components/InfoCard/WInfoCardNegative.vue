@@ -3,7 +3,7 @@
     <div class="mb-2 font-normal text-balance text-accent">
       <IconDanger
         class="-mt-1 mr-2 inline"
-        :class="stylesMap[semanticType ?? SemanticType.NEGATIVE]"
+        :class="infoCardIconSemanticTypeMap[semanticType ?? SemanticType.NEGATIVE]"
       />{{ title }}
     </div>
 
@@ -18,14 +18,7 @@ import IconDanger from '@/assets/icons/IconDanger.svg?component'
 
 import {SemanticType} from '@/utils/SemanticType'
 
-const stylesMap: Record<SemanticType, string> = {
-  [SemanticType.PRIMARY]: 'tone-primary text-tone',
-  [SemanticType.SECONDARY]: 'text-description',
-  [SemanticType.NEGATIVE]: 'tone-negative text-tone',
-  [SemanticType.POSITIVE]: 'tone-positive text-tone',
-  [SemanticType.WARNING]: 'tone-warning text-tone',
-  [SemanticType.INFO]: 'tone-info text-tone',
-}
+import {infoCardIconSemanticTypeMap} from './models/utils'
 
 defineProps<{
   /** Heading of the card, after a warning icon. */
