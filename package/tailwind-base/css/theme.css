@@ -147,6 +147,7 @@
   --spacing---bottom-inner: var(--w-bottom-inner);
   --spacing---page-top: var(--w-page-top);
   --spacing---page-bottom: var(--w-page-bottom);
+  --spacing---page-bottom-pad: var(--w-page-bottom-pad, 0px);
   --spacing---page-left: var(--w-page-left);
   --spacing---page-right: var(--w-page-right);
   --spacing---page-width: var(--w-page-width);

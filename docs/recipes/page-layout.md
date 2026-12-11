@@ -15,7 +15,7 @@ description: The rules every page follows — the main area is w-page, a page is
 Put `w-page` on the router's page outlet (see [App shell](/guide/app-shell#layout-component)). It:
 
 - pads the page inside the frame: under the header, between nav and actions bar, by `--w-left-inner` and `--w-right-inner`;
-- leaves room at the end: `--w-page-end` (`4rem`) in flat, `--w-chrome-gap` when bars float;
+- leaves room at the end: `--w-page-end` (`4rem`) in flat, `--w-chrome-gap` when bars float, and exposes it as `--w-page-bottom-pad`;
 - sets `--w-page-inset`, the phone inset sections and page lists reach out by;
 - keeps content beside a wide list in view (see [below](#content-beside-a-wide-list)).
 

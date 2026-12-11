@@ -84,6 +84,7 @@ The content box is where text starts. The page box is where sections and cards s
 | --- | --- | --- |
 | `--w-page-top` | `---page-top` | Under the header bar, and its gap where the bars float. |
 | `--w-page-bottom` | `---page-bottom` | The gap off the screen's bottom edge where the bars float, `0` docked. |
+| `--w-page-bottom-pad` | `---page-bottom-pad` | The room `w-page` leaves under its content: `--w-page-end` in flat, the chrome gap where the bars float. Only inside `w-page`. Subtract it from the height of a sticky column, or the end of the page pushes it up. |
 | `--w-page-left` | `---page-left` | The sections' left edge; `0` on phones, where they span the screen. |
 | `--w-page-right` | `---page-right` | The same on the right. |
 | `--w-page-width` | `---page-width` | Between the two. |

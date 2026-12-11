@@ -468,7 +468,12 @@
   padding-top: var(--w-header-inner);
   padding-left: calc(var(--w-left-inner) - var(--w-page-start, 0px));
   padding-right: var(--w-right-inner);
-  padding-bottom: max(var(--w-chrome-gap), calc((1 - var(--w-chrome-float)) * var(--w-page-end, 4rem)));
+  /*
+   * The room under the page, for what has to end above it, such as sticky columns no taller than the view less it. On
+   * the page itself, so a page that sets `--w-page-end` gets its own.
+   */
+  --w-page-bottom-pad: max(var(--w-chrome-gap), calc((1 - var(--w-chrome-float)) * var(--w-page-end, 4rem)));
+  padding-bottom: var(--w-page-bottom-pad);
 
   @variant sm-not {
     --w-page-inset: var(--w-left-inner);
