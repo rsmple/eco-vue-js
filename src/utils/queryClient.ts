@@ -1,5 +1,5 @@
 import {type Query, type QueryClient, useQueryClient} from '@tanstack/vue-query'
-import {type MaybeRefOrGetter, hasInjectionContext, shallowReactive, toValue, watch} from 'vue'
+import {type MaybeRefOrGetter, hasInjectionContext, shallowReactive, shallowRef, toValue, watch} from 'vue'
 
 import {ApiError, ApiErrorCancel, ApiErrorUnavailable} from './api'
 import {getText} from './texts'
@@ -22,19 +22,22 @@ export const isRetryableError = (error: unknown): boolean => {
 }
 
 /** The `retry` option for a `QueryClient`'s query defaults; compose it in a query that needs to skip more */
-export const defaultQueryRetry = (failureCount: number, error: unknown): boolean => {
+export const defaultQueryRetry = (failureCount: number, error: Error): boolean => {
   return failureCount < MAX_QUERY_RETRIES && isRetryableError(error)
 }
 
 const MAX_DETAIL_LENGTH = 200
 
-/** A short message for a query that failed to load: the server is unavailable, the server's own short `detail`, or a generic failure */
-export const getLoadErrorMessage = (error: unknown): string => {
-  if (error instanceof ApiErrorUnavailable) return getText('serverUnavailable')
-
+/** The server's own short `detail` of a failed request, such as why a service behind it did not answer */
+export const getErrorDetail = (error: unknown): string | undefined => {
   const detail = error instanceof ApiError ? error.response?.data?.detail : undefined
 
-  return typeof detail === 'string' && detail.length < MAX_DETAIL_LENGTH ? detail : getText('loadError')
+  return typeof detail === 'string' && detail && detail.length < MAX_DETAIL_LENGTH ? detail : undefined
+}
+
+/** A short message for a query that failed to load: the server's own short `detail`, the server is unavailable, or a generic failure */
+export const getLoadErrorMessage = (error: unknown): string => {
+  return getErrorDetail(error) ?? getText(error instanceof ApiErrorUnavailable ? 'serverUnavailable' : 'loadError')
 }
 
 const handledQueryErrorSet = shallowReactive(new Set<unknown>())
@@ -50,6 +53,11 @@ export const useHandledQueryError = (error: MaybeRefOrGetter<unknown>): void => 
 }
 
 export const isHandledQueryError = (error: unknown): boolean => handledQueryErrorSet.has(error)
+
+const serverOutage = shallowRef(false)
+
+/** Whether `watchServerRecovery` found the server down: its probe failed too, so this is no single endpoint failing */
+export const isServerOutage = (): boolean => serverOutage.value
 
 const RECOVERY_DELAY_MIN = 2_000
 const RECOVERY_DELAY_MAX = 10_000
@@ -71,10 +79,11 @@ export const refetchFailedQueries = (queryClient: QueryClient): Promise<void> =>
 
 /**
  * Brings back the queries that failed while the server was unreachable, which vue-query's own `refetchOnReconnect`
- * cannot see: it only follows the browser's connection. While `available` is false, `probe` - a cheap request through
- * the same client - is sent with a growing delay, and at once when the browser comes back online or the tab is shown.
- * Once the probe has failed and the server answers again, the failed queries are fetched again. A probe answered at
- * once means only some endpoints fail, and those queries wait for their own Retry instead of being fetched in a loop.
+ * cannot see: it only follows the browser's connection. When `available` turns false, `probe` - a cheap request through
+ * the same client - is sent at once, then with a growing delay, and at once when the browser comes back online or the
+ * tab is shown. Only a failed probe makes it an outage (`isServerOutage`): a probe that answers means only some
+ * endpoints fail, such as one whose own upstream is down, and those queries wait for their own Retry instead of being
+ * fetched in a loop. Once the server answers again after an outage, the failed queries are fetched again.
  * Returns a function that stops watching.
  */
 export const watchServerRecovery = (
@@ -84,7 +93,6 @@ export const watchServerRecovery = (
 ): (() => void) => {
   let delay = RECOVERY_DELAY_MIN
   let timeout: ReturnType<typeof setTimeout> | undefined
-  let isOutage = false
 
   const schedule = () => {
     clearTimeout(timeout)
@@ -98,7 +106,7 @@ export const watchServerRecovery = (
     void probe().catch(() => undefined).finally(() => {
       if (toValue(available)) return
 
-      isOutage = true
+      serverOutage.value = true
       schedule()
     })
   }
@@ -115,14 +123,14 @@ export const watchServerRecovery = (
   }
 
   const stopWatch = watch(() => toValue(available), value => {
-    if (!value) return schedule()
+    if (!value) return check()
 
     clearTimeout(timeout)
     delay = RECOVERY_DELAY_MIN
 
-    if (!isOutage) return
+    if (!serverOutage.value) return
 
-    isOutage = false
+    serverOutage.value = false
     void refetchFailedQueries(queryClient)
   })
 
@@ -134,6 +142,7 @@ export const watchServerRecovery = (
   return () => {
     stopWatch()
     clearTimeout(timeout)
+    serverOutage.value = false
 
     if (typeof window !== 'undefined') {
       window.removeEventListener('online', checkNow)

@@ -47,7 +47,9 @@ import {watchServerRecovery} from 'eco-vue-js/dist/utils/queryClient'
 watchServerRecovery(queryClient, apiClient.useAvailable(), () => apiClient.get('/profile/'))
 ```
 
-While the server is down, the probe runs every few seconds, and immediately when the browser goes online or the tab is shown. Once it answers, failed on-screen queries refetch; their error states (a list's Retry, a [page error](/components/page-error), a [query status](/components/query-status)) stay until then. If the probe succeeds immediately, only some endpoints are failing, so their queries wait for Retry instead of looping.
+The probe runs at once when `available` turns false. Only a failed probe counts as an outage (`isServerOutage()`); then the probe runs every few seconds, and immediately when the browser goes online or the tab is shown. Once it answers, failed on-screen queries refetch; their error states (a list's Retry, a [page error](/components/page-error), a [query status](/components/query-status)) stay until then. If the probe answers at once, only some endpoints are failing — say a 503 from an endpoint whose own upstream is down — so their queries wait for Retry instead of looping.
+
+A failed query's message is the server's own short `detail` when it sends one (`getLoadErrorMessage`), so an endpoint that answers 503 with `{"detail": "…"}` shows that text instead of a generic "server unavailable".
 
 ### Auth
 
@@ -117,7 +119,7 @@ const queryProduct = productModelApi.item.use(computed(() => props.productId ?? 
 ```
 
 - `use(params, options?)` — runs the query; returns the vue-query result plus `setItem` and `removeItem`. `params` can be a ref.
-- `use.config(params)` — the query options, for `ensureQueryData` or `prefetchQuery` outside components.
+- `use.config(params)` — the query options, for `ensureQueryData` or `prefetchQuery` outside components. They leave out `use`'s retry, so a fetch inside another query's function fails at once and the outer query decides whether to try again.
 - `use.setItem(item)`, `use.removeItem(id)` — write to the cache without a component.
 
 A `paginated` query's `use` is what [WList](/components/list), [WInfiniteList](/components/infinite-list) and async [selects](/components/select) take as `useQueryFn`. When a row changes, the list's `setter` calls `setItem`, updating it in every cached query of the model.

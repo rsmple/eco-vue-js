@@ -34,8 +34,7 @@ import {computed, onBeforeUnmount, onMounted, ref, watch} from 'vue'
 import WButton from '@/components/Button/WButton.vue'
 
 import {SemanticType} from '@/utils/SemanticType'
-import {ApiErrorUnavailable} from '@/utils/api'
-import {findFailedQueries, getQueryClient, refetchFailedQueries} from '@/utils/queryClient'
+import {findFailedQueries, getErrorDetail, getQueryClient, isServerOutage, refetchFailedQueries} from '@/utils/queryClient'
 import {getText} from '@/utils/texts'
 
 import {queryStatusMountedCount} from './models/mounted'
@@ -67,12 +66,20 @@ const failedQueryList = computed(() => {
   return findFailedQueries(queryClient)
 })
 
-const isOutage = computed(() => failedQueryList.value.some(query => query.state.error instanceof ApiErrorUnavailable))
+const isOutage = computed(() => isServerOutage())
+
+const sharedDetail = computed(() => {
+  const detailSet = new Set(failedQueryList.value.map(query => getErrorDetail(query.state.error)))
+
+  return detailSet.size === 1 ? [...detailSet][0] : undefined
+})
 
 const message = computed(() => {
   if (isOutage.value) return getText('serverUnavailable')
 
-  return failedQueryList.value.length ? getText('partialLoadError') : undefined
+  if (!failedQueryList.value.length) return undefined
+
+  return sharedDetail.value ?? getText('partialLoadError')
 })
 
 watch(isOutage, value => {

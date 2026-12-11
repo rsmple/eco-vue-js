@@ -43,20 +43,16 @@ Lists, selects and async components fetch through `@tanstack/vue-query`. Install
 
 ```ts
 import {QueryClient, VueQueryPlugin} from '@tanstack/vue-query'
-import {defaultQueryRetry, setQueryClient} from 'eco-vue-js/dist/utils/queryClient'
+import {setQueryClient} from 'eco-vue-js/dist/utils/queryClient'
 
-export const queryClient = new QueryClient({
-  defaultOptions: {
-    queries: {retry: defaultQueryRetry},
-  },
-})
+export const queryClient = new QueryClient()
 
 setQueryClient(queryClient)
 
 app.use(VueQueryPlugin, {queryClient})
 ```
 
-`defaultQueryRetry` retries twice when it may help: unreachable server, 5xx, 408 or 429. Other 4xx, cancellations and errors thrown by the query function fail immediately. To skip more, compose with `isRetryableError`:
+Model queries (`use` from [`createRestModelApi`](/guide/data-layer)) retry with `defaultQueryRetry`: twice, when it may help — unreachable server, 5xx, 408 or 429. Other 4xx, cancellations and errors thrown by the query function fail immediately. Leave `retry` out of the client's defaults: they also apply to `fetchQuery` and `ensureQueryData`, so a query function that fetches another query would retry inside every retry of its own. Without them those calls try once and leave retrying to the query on screen. A `useQuery` of your own passes `retry: defaultQueryRetry` itself. To skip more, compose with `isRetryableError`:
 
 ```ts
 options: {

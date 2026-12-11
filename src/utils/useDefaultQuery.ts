@@ -3,6 +3,7 @@ import {type MaybeRef, computed, isRef, toValue, unref, watch} from 'vue'
 
 import {ApiError} from './api'
 import {type QueryModel, type QueryModelId, type QueryScope, type QueryScopeItem, getQueryItem, isQueryModelId, removeQueryItem, setListItem, setQueryItem} from './queryCache'
+import {defaultQueryRetry} from './queryClient'
 
 export const PAGE_LENGTH = 24
 
@@ -198,6 +199,7 @@ export const createDefaultQuery = (<
             return isQueryModelId(id) ? getQueryItem(modelKey, id, resolvedClient, isPlaceholderItem as (item: QueryModel) => boolean) : undefined
           }
           : undefined,
+        retry: defaultQueryRetry,
 
         ...queryOptionsOf(optionsDefault),
         ...queryOptionsOf(options),
@@ -249,6 +251,7 @@ export const createDefaultQuery = (<
     const query = useQuery<QueryData, ApiError, QueryData, QueryKey>({
       queryKey: keyOf(),
       queryFn,
+      retry: defaultQueryRetry,
 
       ...queryOptionsOf(optionsDefault),
       ...queryOptionsOf(options),
