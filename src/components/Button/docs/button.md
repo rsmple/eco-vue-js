@@ -1,6 +1,6 @@
 ---
 group: Actions
-description: WButton — the base action element with semantic colors, loading and disabled states, links and tooltips — plus WButtonCopy and WButtonInput.
+description: WButton — the base action element with semantic colors, loading and disabled states, links and tooltips — plus WButtonCopy, WButtonInput and WButtonInputAction.
 ---
 
 # Button
@@ -180,6 +180,64 @@ const sync = () => {
 
 <!-- @example-end -->
 
+## Actions inside an input
+
+`WButtonInputAction` is the borderless icon button that inputs use for clear, copy and paste. Put it in an input's `suffix` slot for actions of your own, such as next and previous beside a search. `top` keeps it one row tall in a field that grows; `pressed` and `expanded` mark a toggle or a menu button for screen readers.
+
+<!-- @example Button/InputActions -->
+
+<DocsDemo name="Button/InputActions" />
+
+```vue
+<template>
+  <WInput
+    v-model="search"
+    placeholder="Search plants"
+    :icon="markRaw(IconSearch)"
+    allow-clear
+    no-margin
+    class="max-w-md"
+  >
+    <template #suffix>
+      <span class="flex h-[calc(var(--w-input-height,2.75rem)-2px)] items-center px-1 text-xs text-description tabular-nums">
+        {{ current }}/{{ total }}
+      </span>
+
+      <WButtonInputAction
+        :icon="markRaw(IconArrow)"
+        tooltip-text="Previous match"
+        class="[&_svg]:rotate-180"
+        top
+        @click="current = current > 1 ? current - 1 : total"
+      />
+
+      <WButtonInputAction
+        :icon="markRaw(IconArrow)"
+        tooltip-text="Next match"
+        top
+        @click="current = current < total ? current + 1 : 1"
+      />
+    </template>
+  </WInput>
+</template>
+
+<script lang="ts" setup>
+import {markRaw, ref} from 'vue'
+
+import WButtonInputAction from 'eco-vue-js/dist/components/Button/WButtonInputAction.vue'
+import WInput from 'eco-vue-js/dist/components/Input/WInput.vue'
+
+import IconArrow from 'eco-vue-js/dist/assets/icons/IconArrow'
+import IconSearch from 'eco-vue-js/dist/assets/icons/IconSearch'
+
+const search = ref<string | undefined>('fern')
+const current = ref(1)
+const total = 3
+</script>
+```
+
+<!-- @example-end -->
+
 ## API
 
 <!-- @api WButton -->
@@ -270,5 +328,40 @@ import WButtonInput from 'eco-vue-js/dist/components/Button/WButtonInput.vue'
 | Event | Payload | Description |
 | --- | --- | --- |
 | `click` | `(value: MouseEvent)` | The button was clicked, unless it is disabled or loading. |
+
+<!-- @api-end -->
+
+<!-- @api WButtonInputAction -->
+
+### WButtonInputAction
+
+```ts
+import WButtonInputAction from 'eco-vue-js/dist/components/Button/WButtonInputAction.vue'
+```
+
+#### Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `tooltipText` | `string` | — | Tooltip text, which also names the button when `label` is not set. Not shown while disabled. |
+| `tooltipRight` | `boolean` | — | Opens the tooltip to the right instead of above, such as beside a textarea's top edge. |
+| `disabled` | `boolean` | — | Grays the button out and ignores clicks. |
+| `icon` | `SVGComponent` | — | Icon of the button. The default slot replaces it. |
+| `top` | `boolean` | — | One input row tall, for a field that can grow, such as a textarea: otherwise it takes the field's full height. |
+| `label` | `string` | — | Names the button for screen readers, in place of `tooltipText`. |
+| `pressed` | `boolean` | — | For a toggle: whether it is on, as `aria-pressed`. Leave out for a plain button. |
+| `expanded` | `boolean` | — | For a button that opens a menu: whether it is open, as `aria-expanded`. |
+
+#### Events
+
+| Event | Payload | Description |
+| --- | --- | --- |
+| `click` | `(value: MouseEvent)` | — |
+
+#### Slots
+
+| Slot | Props | Description |
+| --- | --- | --- |
+| `default` | — | Content of the button, in place of `icon`. |
 
 <!-- @api-end -->

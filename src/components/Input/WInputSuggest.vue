@@ -103,7 +103,7 @@
           v-if="!isReadonly && !hideToggle && !isStatic"
           #suffix
         >
-          <InputActionsButton
+          <WButtonInputAction
             :label="getText('showSuggest')"
             :expanded="isOpen"
             :disabled="isDisabled"
@@ -113,7 +113,7 @@
               class="square-3 text-description motion-safe:transition-transform"
               :class="{'rotate-180': isOpen}"
             />
-          </InputActionsButton>
+          </WButtonInputAction>
         </template>
 
         <template
@@ -157,6 +157,7 @@ import type {InputClearValue, InputSuggestProps, WrapSelection} from './types'
 
 import {type VNode, computed, ref, shallowRef, useTemplateRef} from 'vue'
 
+import WButtonInputAction from '@/components/Button/WButtonInputAction.vue'
 import WDropdownAdaptive from '@/components/DropdownMenu/WDropdownAdaptive.vue'
 import WInput from '@/components/Input/WInput.vue'
 
@@ -168,7 +169,6 @@ import {getText} from '@/utils/texts'
 import {useClearValue} from '@/utils/useClearValue'
 import {useComponentStates} from '@/utils/useComponentStates'
 
-import InputActionsButton from './components/InputActionsButton.vue'
 import InputSuggestEmbedded from './components/InputSuggestEmbedded.vue'
 import InputSuggestStatic from './components/InputSuggestStatic.vue'
 

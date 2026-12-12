@@ -7,7 +7,7 @@
     }"
     @mousedown.prevent.stop
   >
-    <InputActionsButton
+    <WButtonInputAction
       v-if="allowClear && !readonly"
       :icon="markRaw(IconClose)"
       :disabled="disabled"
@@ -17,7 +17,7 @@
       @click="$emit('click:clear')"
     />
 
-    <InputActionsButton
+    <WButtonInputAction
       v-if="allowCopy && !textSecure"
       :icon="markRaw(iconCopy)"
       :tooltip-right="textarea"
@@ -26,7 +26,7 @@
       @click="doCopy"
     />
 
-    <InputActionsButton
+    <WButtonInputAction
       v-if="allowPaste && !readonly"
       :icon="markRaw(IconPaste)"
       :disabled="disabled"
@@ -36,7 +36,7 @@
       @click="$emit('click:paste')"
     />
 
-    <InputActionsButton
+    <WButtonInputAction
       v-if="allowDropFile && !readonly"
       :icon="markRaw(IconUpload)"
       :disabled="disabled"
@@ -46,7 +46,7 @@
       @click="$emit('click:drop-file')"
     />
 
-    <InputActionsButton
+    <WButtonInputAction
       v-if="textSecure"
       :icon="isSecureVisible ? markRaw(IconEye) : markRaw(IconEyeSlash)"
       :tooltip-text="isSecureVisible ? getText('hide') : getText('show')"
@@ -74,6 +74,7 @@
 <script lang="ts" setup>
 import {markRaw, toRef} from 'vue'
 
+import WButtonInputAction from '@/components/Button/WButtonInputAction.vue'
 import WSpinner from '@/components/Spinner/WSpinner.vue'
 
 import IconClose from '@/assets/icons/IconClose.svg?component'
@@ -84,8 +85,6 @@ import IconUpload from '@/assets/icons/IconUpload.svg?component'
 
 import {getText} from '@/utils/texts'
 import {useCopy} from '@/utils/useCopy'
-
-import InputActionsButton from './InputActionsButton.vue'
 
 const props = defineProps<{
   modelValue?: number | string | null
