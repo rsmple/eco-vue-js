@@ -318,6 +318,8 @@ import WButtonInput from 'eco-vue-js/dist/components/Button/WButtonInput.vue'
 | `icon` | `SVGComponent` | **required** | Icon of the button. |
 | `to` | `RouteLocationRaw` | — | Router location — renders a router link. Needs vue-router installed in the app. |
 | `tooltipText` | `string` | — | Tooltip text, which also names the button. |
+| `tooltipRight` | `boolean` | — | Opens the tooltip to the right instead of below. |
+| `tooltipTop` | `boolean` | — | Opens the tooltip to the top instead of below. |
 | `loading` | `boolean` | — | Shows a spinner instead of the icon and ignores clicks. |
 | `skeleton` | `boolean` | — | Shows a placeholder instead of the button. |
 | `disabled` | `boolean` | — | Grays the button out and ignores clicks. |
@@ -328,6 +330,12 @@ import WButtonInput from 'eco-vue-js/dist/components/Button/WButtonInput.vue'
 | Event | Payload | Description |
 | --- | --- | --- |
 | `click` | `(value: MouseEvent)` | The button was clicked, unless it is disabled or loading. |
+
+#### Slots
+
+| Slot | Props | Description |
+| --- | --- | --- |
+| `tooltip` | — | Rich content of the tooltip, replacing `tooltipText`. |
 
 <!-- @api-end -->
 
@@ -344,7 +352,8 @@ import WButtonInputAction from 'eco-vue-js/dist/components/Button/WButtonInputAc
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
 | `tooltipText` | `string` | — | Tooltip text, which also names the button when `label` is not set. Not shown while disabled. |
-| `tooltipRight` | `boolean` | — | Opens the tooltip to the right instead of above, such as beside a textarea's top edge. |
+| `tooltipRight` | `boolean` | — | Opens the tooltip to the right instead of below, such as beside a textarea's top edge. |
+| `tooltipTop` | `boolean` | — | Opens the tooltip to the top instead of below. |
 | `disabled` | `boolean` | — | Grays the button out and ignores clicks. |
 | `icon` | `SVGComponent` | — | Icon of the button. The default slot replaces it. |
 | `top` | `boolean` | — | One input row tall, for a field that can grow, such as a textarea: otherwise it takes the field's full height. |

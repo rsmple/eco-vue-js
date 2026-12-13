@@ -7,7 +7,7 @@
 </template>
 
 <script lang="ts" setup>
-import {type VNode, computed, markRaw, onBeforeUnmount, toRef, useId, useSlots, useTemplateRef, watch} from 'vue'
+import {type VNode, computed, markRaw, onBeforeUnmount, useId, useSlots, useTemplateRef, watch} from 'vue'
 
 import {getIsTouchDevice} from '@/utils/mobile'
 
@@ -106,9 +106,12 @@ watch(triggerElement, (newValue, oldValue) => {
   oldValue?.removeEventListener('mouseleave', close)
   newValue?.addEventListener('mouseenter', open)
   newValue?.addEventListener('mouseleave', close)
+
+  // A trigger mounted under the cursor gets no mouseenter, such as one re-created when its element type changes
+  if (newValue?.matches(':hover')) open()
 })
 
-watch(toRef(props, 'text'), () => {
+watch([() => props.text, renderSlot], () => {
   if (isOpen.value) open()
 })
 

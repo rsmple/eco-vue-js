@@ -25,6 +25,7 @@
       v-if="tooltipText && !disabled"
       :text="tooltipText"
       :right="tooltipRight"
+      :top="tooltipTop"
       no-touch
     />
   </button>
@@ -37,8 +38,10 @@ withDefaults(
   defineProps<{
     /** Tooltip text, which also names the button when `label` is not set. Not shown while disabled. */
     tooltipText?: string
-    /** Opens the tooltip to the right instead of above, such as beside a textarea's top edge. */
+    /** Opens the tooltip to the right instead of below, such as beside a textarea's top edge. */
     tooltipRight?: boolean
+    /** Opens the tooltip to the top instead of below. */
+    tooltipTop?: boolean
     /** Grays the button out and ignores clicks. */
     disabled?: boolean
     /** Icon of the button. The default slot replaces it. */

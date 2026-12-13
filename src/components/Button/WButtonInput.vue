@@ -1,7 +1,7 @@
 <template>
   <WSkeleton
     v-if="skeleton"
-    class="square---w-input-height w-skeleton-rounded-(--w-input-rounded,0.75rem)"
+    class="w-skeleton-h---w-input-height w-skeleton-rounded-(--w-input-rounded,0.75rem) w-skeleton-w---w-input-height"
   />
 
   <component
@@ -35,10 +35,19 @@
     />
 
     <WTooltip
-      v-if="tooltipText"
+      v-if="tooltipText || $slots.tooltip"
       :text="tooltipText"
+      :right="tooltipRight"
+      :top="tooltipTop"
       no-touch
-    />
+    >
+      <template
+        v-if="$slots.tooltip"
+        #default
+      >
+        <slot name="tooltip" />
+      </template>
+    </WTooltip>
   </component>
 </template>
 
@@ -57,6 +66,10 @@ defineProps<{
   to?: LinkProps['to']
   /** Tooltip text, which also names the button. */
   tooltipText?: string
+  /** Opens the tooltip to the right instead of below. */
+  tooltipRight?: boolean
+  /** Opens the tooltip to the top instead of below. */
+  tooltipTop?: boolean
   /** Shows a spinner instead of the icon and ignores clicks. */
   loading?: boolean
   /** Shows a placeholder instead of the button. */
@@ -70,5 +83,10 @@ defineProps<{
 defineEmits<{
   /** The button was clicked, unless it is disabled or loading. */
   (e: 'click', value: MouseEvent): void
+}>()
+
+defineSlots<{
+  /** Rich content of the tooltip, replacing `tooltipText`. */
+  tooltip?: () => void
 }>()
 </script>
