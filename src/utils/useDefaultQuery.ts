@@ -1,4 +1,4 @@
-import {type Query, type QueryClient, type QueryFunction, type UseQueryOptions, type UseQueryReturnType, useQuery, useQueryClient} from '@tanstack/vue-query'
+import {type PlaceholderDataFunction, type Query, type QueryClient, type QueryFunction, type UseQueryOptions, type UseQueryReturnType, useQuery, useQueryClient} from '@tanstack/vue-query'
 import {type MaybeRef, computed, isRef, toValue, unref, watch} from 'vue'
 
 import {ApiError} from './api'
@@ -25,6 +25,7 @@ const queryOptionsOf = <Data>(options: DefaultQueryOptions<Data>) => {
   const result = {...options}
 
   delete result.isPlaceholderItem
+  delete result.placeholderData
 
   return result
 }
@@ -185,24 +186,39 @@ export const createDefaultQuery = (<
     ): UseQueryReturnTypeDefault<QueryData> => {
       const resolvedClient = queryClient ?? useQueryClient()
       const normalizedParams = normalize(queryParams)
+      const originalPlaceholderData = options.placeholderData ?? optionsDefault.placeholderData
       const isPlaceholderItem = options.isPlaceholderItem ?? optionsDefault.isPlaceholderItem
 
       const query = useQuery<QueryData, ApiError, QueryData, QueryKey>({
         queryKey: keyOf(normalizedParams),
         queryFn,
-
-        // The placeholder is never written to the cache, so the response still replaces it in full.
-        placeholderData: scope === 'item' && isPlaceholderItem
-          ? () => {
-            const id = unref(normalizedParams)
-
-            return isQueryModelId(id) ? getQueryItem(modelKey, id, resolvedClient, isPlaceholderItem as (item: QueryModel) => boolean) : undefined
-          }
-          : undefined,
         retry: defaultQueryRetry,
 
         ...queryOptionsOf(optionsDefault),
         ...queryOptionsOf(options),
+
+        // The placeholder is never written to the cache, so the response still replaces it in full. After the options:
+        // a `placeholderData` of the call's own would take the item's place when the default has `isPlaceholderItem`.
+        // A new function for each id: TanStack calls the placeholder with the query left behind, never the one opened,
+        // and while the last result was a placeholder it reuses that result as long as the function is the same one,
+        // which would show the previous item under the new id until it loads.
+        placeholderData: scope === 'item' && isPlaceholderItem
+          ? computed(() => {
+            const id = unref(normalizedParams)
+
+            return (...args: Parameters<PlaceholderDataFunction<QueryData, ApiError, QueryData, QueryKey>>) => {
+              const item = isQueryModelId(id) ? getQueryItem(modelKey, id, resolvedClient, isPlaceholderItem as (item: QueryModel) => boolean) : undefined
+
+              if (item) return item
+
+              const fallback = unref(originalPlaceholderData)
+
+              return typeof fallback === 'function'
+                ? (fallback as PlaceholderDataFunction<QueryData, ApiError, QueryData, QueryKey>)(...args)
+                : fallback
+            }
+          })
+          : originalPlaceholderData,
 
         enabled: enabledOf(options),
       } as unknown as UseQueryOptions<QueryData, ApiError, QueryData, QueryData, QueryKey>, resolvedClient) as UseQueryReturnTypeDefault<QueryData>
