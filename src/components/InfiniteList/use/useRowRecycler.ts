@@ -476,6 +476,10 @@ export const useRowRecycler = <Model extends number | string, Data extends Defau
     let isChanged = false
 
     for (const record of records) {
+      // Not rendered, under `display: none`: its height is not 0, only unknown till it is shown again.
+      const box = record.borderBoxSize?.[0]
+      if (box && box.inlineSize === 0 && box.blockSize === 0) continue
+
       const target = measured.get(record.target)
       if (!target) continue
 
@@ -792,6 +796,8 @@ export const useRowRecycler = <Model extends number | string, Data extends Defau
    */
   const update = (fromScroll = false) => {
     if (!isMounted) return
+    // Hidden, as a column put away: its anchor and rows stay as they were, so it shows again where it was left.
+    if (itemsRef.value && itemsRef.value.getClientRects().length === 0) return
 
     if (!fromScroll) keepAnchor()
 
@@ -846,13 +852,18 @@ export const useRowRecycler = <Model extends number | string, Data extends Defau
 
       let itemsWidth = 0
 
-      // The height of the items is the list's own, so only a new width can change the columns.
+      // The height of the items is the list's own, so only a new width can change the columns. A width from 0 is the
+      // list shown again, as from `display: none`, where no scroll nor layout change would render its rows.
       gridObserver = new ResizeObserver(records => {
         const width = records[0]?.contentRect.width ?? 0
         if (width === itemsWidth) return
 
+        const isShown = itemsWidth === 0
+
         itemsWidth = width
         readGrid()
+
+        if (isShown) update()
       })
     }
 
