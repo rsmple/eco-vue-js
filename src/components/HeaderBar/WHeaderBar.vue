@@ -47,6 +47,7 @@
               v-if="item.to"
               :to="item.to"
               class="max-w-64 truncate no-underline hover:text-accent"
+              v-on="item.onClick ? {click: item.onClick} : {}"
             >
               <template v-if="getRouteTitleShort(item) !== undefined">
                 {{ getRouteTitleShort(item) }}

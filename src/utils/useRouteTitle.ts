@@ -15,6 +15,11 @@ export type RouteTitle = {
   suffix?: Component
   /** Link for the breadcrumb. Defaults to the level's named route, then its named `''` child, then its `redirect`. */
   to?: RouteLocationRaw
+  /**
+   * Runs when the breadcrumb link is clicked, as well as following `to`. For state the link cannot reach, such as a panel
+   * of the page that closes: a link to the page already open goes nowhere.
+   */
+  onClick?: (event: MouseEvent) => void
   /** Levels after this one that are not routes, e.g. the active filter of a list: `Pipelines / In progress`. The last one is the current page and shows its own `suffix`. */
   trail?: RouteTitle[]
 }

@@ -98,6 +98,7 @@ useRouteTitle(() => ({
 - `titleShort` — used in the breadcrumb, browser tab and nav items instead of `title`.
 - `documentTitle` — browser tab only, e.g. a long name while the header shows a short label.
 - `to` — breadcrumb link while a child page is open. Defaults to the level's named route, then its named `''` child, then its `redirect`.
+- `onClick` — runs when the breadcrumb link is clicked, as well as following `to`. For state the link cannot reach, like a panel of the page to close: a link to the page already open goes nowhere.
 - `suffix` — a component after the title, only while the page is current.
 - `trail` — non-route levels after the page, like a list's active filter. The page level becomes a link (set `to` to keep other filters), and the last trail level is current, with its own `suffix`:
 
