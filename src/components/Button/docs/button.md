@@ -125,7 +125,7 @@ const save = () => {
 
 `WButtonCopy` copies `value`; the icon briefly turns into a check. It takes one line of surrounding text so it fits inline; `noInline` makes it a block.
 
-`WButtonInput` is a square icon button matching an input's height (`--w-input-height`), border and corners, for beside an input or its `right` slot. `tooltipText` labels it, `loading` shows a spinner, `to` makes it a link.
+`WButtonInput` is a square icon button matching an input's height (`--w-input-height`), border and corners, for beside an input or its `right` slot. `tooltipText` labels it, `loading` shows a spinner, `to` makes it a link. `counter` puts a count in a badge on its corner, and `semanticType` colors the icon and the badge; say the count in `tooltipText` too, which names the button.
 
 <!-- @example Button/SmallButtons -->
 
@@ -154,6 +154,13 @@ const save = () => {
         :loading="syncing"
         @click="sync"
       />
+
+      <WButtonInput
+        :icon="markRaw(IconDanger)"
+        :tooltip-text="`${ drySensors } dry sensors`"
+        :counter="drySensors"
+        :semantic-type="SemanticType.WARNING"
+      />
     </div>
   </div>
 </template>
@@ -161,15 +168,19 @@ const save = () => {
 <script lang="ts" setup>
 import {markRaw, ref} from 'vue'
 
+import {SemanticType} from 'eco-vue-js/dist/utils/SemanticType'
+
 import WButtonCopy from 'eco-vue-js/dist/components/Button/WButtonCopy.vue'
 import WButtonInput from 'eco-vue-js/dist/components/Button/WButtonInput.vue'
 import WInput from 'eco-vue-js/dist/components/Input/WInput.vue'
 
+import IconDanger from 'eco-vue-js/dist/assets/icons/IconDanger'
 import IconRefresh from 'eco-vue-js/dist/assets/icons/IconRefresh'
 
 const token = 'gh2_4f9c2e1a7b'
 const search = ref<string>()
 const syncing = ref(false)
+const drySensors = 3
 
 const sync = () => {
   syncing.value = true
@@ -324,6 +335,8 @@ import WButtonInput from 'eco-vue-js/dist/components/Button/WButtonInput.vue'
 | `skeleton` | `boolean` | — | Shows a placeholder instead of the button. |
 | `disabled` | `boolean` | — | Grays the button out and ignores clicks. |
 | `active` | `boolean` | — | Highlights the button, such as while the menu it opens is shown. |
+| `counter` | `number` | — | Count in a badge on the corner, such as of the items the button goes through; none at 0. Say it in `tooltipText` too, which names the button. |
+| `semanticType` | `SemanticType` | — | Colors the icon and the badge, and the border while `active`. |
 
 #### Events
 
