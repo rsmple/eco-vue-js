@@ -104,7 +104,7 @@ import WTooltipContainer from 'eco-vue-js/dist/components/Tooltip/WTooltipContai
 
 ## Texts
 
-Every text the components show on their own is in English: buttons, labels, tooltips, aria labels, empty and loading states, notifications and errors — the full list is the `Texts` type in `eco-vue-js/dist/utils/texts`. Replace them once before mounting; getters are read at render, so translations follow the locale. Texts with a count (`moreCount`, `pagesCount`, `importingItems`, `showAll`) are functions of the count, so a translation can pick its plural form:
+Every text the components show on their own is in English: buttons, labels, tooltips, aria labels, empty and loading states, notifications and errors — the full list is the `Texts` type in `eco-vue-js/dist/utils/texts`. Replace them once before mounting; getters are read at render, so translations follow the locale. Texts with a count (`moreCount`, `pagesCount`, `importingItems`, `showAll`, …, the full list is `CountTextKey`) are functions of the count, so a translation can pick its plural form. The few that say which of a count is picked (`PositionTextKey`, such as `logErrorPosition`) are functions of the position and the count:
 
 ```ts
 import {setTexts} from 'eco-vue-js/dist/utils/texts'
@@ -115,6 +115,7 @@ setTexts({
   close: () => i18n.global.t('modal.close'),
   cancel: () => i18n.global.t('modal.cancel'),
   moreCount: count => i18n.global.t('list.more', {count}, count),
+  logErrorPosition: (position, count) => i18n.global.t('log.error_of', {position, count}),
 })
 ```
 

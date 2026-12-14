@@ -187,6 +187,28 @@ export type Texts = {
   inProgress: string
   /** Running header of a printed page, followed by its number. */
   page: string
+  /** Log viewer: the stream picker and its option for every stream. */
+  logStream: string
+  logAllStreams: string
+  /** Log viewer toolbar buttons. */
+  logTime: string
+  logWrap: string
+  logCopy: string
+  /** Log viewer search: its placeholder, the match buttons and the filter that shows only matching lines. */
+  logSearch: string
+  logPreviousMatch: string
+  logNextMatch: string
+  logFilter: string
+  /** A log with no lines, and one whose search or stream leaves none. */
+  logEmpty: string
+  logNoMatches: string
+  /** A log whose lines failed to load, and one whose newest lines did. */
+  logLoadFailed: string
+  logLoadMoreFailed: string
+  /** Button to the end of a log, when no new lines came while it was read. */
+  logJumpToEnd: string
+  /** Follows the count of a log's errors or warnings on its button: how to go through them. */
+  logNextIssue: string
 }
 
 /**
@@ -199,12 +221,22 @@ export type Texts = {
  * - `importWrongItems`: items of an imported JSON file that don't match the list.
  * - `importItemsCount`: the note in `WListImport` once a file is read.
  * - `importFileTooLarge`: a file picked in `WListImport` is larger than its limit; the count is in megabytes.
+ * - `logErrors`, `logWarnings`: the errors or warnings of a log in `WLogViewer`.
+ * - `logNewLines`: lines that came while a log was read further up.
  */
-export type CountTextKey = 'moreCount' | 'pagesCount' | 'importingItems' | 'showAll' | 'invalidItems' | 'importWrongItems' | 'importItemsCount' | 'importFileTooLarge'
+export type CountTextKey = 'moreCount' | 'pagesCount' | 'importingItems' | 'showAll' | 'invalidItems' | 'importWrongItems' | 'importItemsCount' | 'importFileTooLarge' | 'logErrors' | 'logWarnings' | 'logNewLines'
+
+/**
+ * Texts that say which of a count is picked, such as `Error 2 of 5`. Each one is a function of the position, from 1, and the count.
+ * - `logErrorPosition`, `logWarningPosition`: the error or warning picked in a log in `WLogViewer`.
+ */
+export type PositionTextKey = 'logErrorPosition' | 'logWarningPosition'
 
 type TextSource = string | (() => string)
 
 type CountTextSource = (count: number) => string
+
+type PositionTextSource = (position: number, count: number) => string
 
 const plural = (count: number, one: string, many: string) => `${ count } ${ count === 1 ? one : many }`
 
@@ -344,6 +376,21 @@ const texts = shallowReactive<Record<keyof Texts, TextSource>>({
   activity: 'Activity',
   inProgress: 'In progress',
   page: 'Page',
+  logStream: 'Stream',
+  logAllStreams: 'All',
+  logTime: 'Show times',
+  logWrap: 'Wrap lines',
+  logCopy: 'Copy lines',
+  logSearch: 'Search logs',
+  logPreviousMatch: 'Previous match (Shift+Enter)',
+  logNextMatch: 'Next match (Enter)',
+  logFilter: 'Show only matching lines',
+  logEmpty: 'No logs yet',
+  logNoMatches: 'No matches',
+  logLoadFailed: 'Couldn\'t load the log.',
+  logLoadMoreFailed: 'Couldn\'t load the newest lines.',
+  logJumpToEnd: 'Jump to end',
+  logNextIssue: 'click for the next, Shift+click for the one before',
 })
 
 const countTexts = shallowReactive<Record<CountTextKey, CountTextSource>>({
@@ -355,18 +402,30 @@ const countTexts = shallowReactive<Record<CountTextKey, CountTextSource>>({
   importWrongItems: count => `${ plural(count, 'item doesn\'t', 'items don\'t') } match this list. Is it an export of another list?`,
   importItemsCount: count => `${ plural(count, 'item', 'items') } in the file. Nothing is saved until every item is valid`,
   importFileTooLarge: count => `The file is larger than ${ count } MB`,
+  logErrors: count => plural(count, 'error', 'errors'),
+  logWarnings: count => plural(count, 'warning', 'warnings'),
+  logNewLines: count => plural(count, 'new line', 'new lines'),
+})
+
+const positionTexts = shallowReactive<Record<PositionTextKey, PositionTextSource>>({
+  logErrorPosition: (position, count) => `Error ${ position } of ${ count }`,
+  logWarningPosition: (position, count) => `Warning ${ position } of ${ count }`,
 })
 
 const isCountTextKey = (key: string): key is CountTextKey => key in countTexts
 
+const isPositionTextKey = (key: string): key is PositionTextKey => key in positionTexts
+
 /**
  * Replaces the texts the components show on their own, app-wide — such as to translate them. Called once, before the app mounts.
  * A getter, such as `() => i18n.global.t('modal.back')`, is read as the text renders, so it follows a change of locale.
- * A count text is a function of the count, such as `count => i18n.global.t('list.more', {count}, count)`.
+ * A count text is a function of the count, such as `count => i18n.global.t('list.more', {count}, count)`, and a
+ * position text one of the position and the count, such as `(position, count) => i18n.global.t('log.error_of', {position, count})`.
  */
-export const setTexts = (value: {[Key in keyof Texts]?: TextSource} & {[Key in CountTextKey]?: CountTextSource}): void => {
+export const setTexts = (value: {[Key in keyof Texts]?: TextSource} & {[Key in CountTextKey]?: CountTextSource} & {[Key in PositionTextKey]?: PositionTextSource}): void => {
   for (const [key, source] of Object.entries(value)) {
     if (isCountTextKey(key)) countTexts[key] = source as CountTextSource
+    else if (isPositionTextKey(key)) positionTexts[key] = source as PositionTextSource
     else texts[key as keyof Texts] = source as TextSource
   }
 }
@@ -380,3 +439,6 @@ export const getText = (key: keyof Texts): string => {
 
 /** The count text for `key` and `count`, as set with `setTexts`. Read in render or in a computed, so it updates. */
 export const getCountText = (key: CountTextKey, count: number): string => countTexts[key](count)
+
+/** The position text for `key`, `position` and `count`, as set with `setTexts`. Read in render or in a computed, so it updates. */
+export const getPositionText = (key: PositionTextKey, position: number, count: number): string => positionTexts[key](position, count)
