@@ -9,54 +9,65 @@
     :style="styleValue"
   >
     <component
-      :is="allowSort ? 'button' : 'div'"
-      class="group flex size-full gap-2 overflow-clip" 
-      :class="{
-        'cursor-pointer': allowSort,
-        [itemClass ?? '']: true,
-        'items-center font-semibold whitespace-nowrap': !itemClass,
-      }"
-      @click="allowSort && setOrdering()"
+      :is="$slots.actions ? 'div' : WEmptyComponent"
+      :class="$slots.actions ? 'flex size-full items-center gap-2' : undefined"
     >
-      <div
-        :class="allowSort ? 'group-hover:underline' : undefined"
-        class="overflow-hidden"
-      >
-        <slot>
-          {{ title }}
-        </slot>
-      </div>
-
-      <Transition
-        v-if="allowSort"
-        enter-active-class="transition-opacity"
-        leave-active-class="transition-opacity"
-        enter-from-class="opacity-0"
-        leave-to-class="opacity-0"
+      <component
+        :is="allowSort ? 'button' : 'div'"
+        class="group flex gap-2 overflow-clip"
+        :class="{
+          'size-full': !$slots.actions,
+          'h-full min-w-0 flex-1': $slots.actions,
+          'cursor-pointer': allowSort,
+          [itemClass ?? '']: true,
+          'items-center font-semibold whitespace-nowrap': !itemClass,
+        }"
+        @click="allowSort && setOrdering()"
       >
         <div
-          v-if="index !== -1"
-          class="flex items-center gap-1"
+          :class="allowSort ? 'group-hover:underline' : undefined"
+          class="overflow-hidden"
         >
-          <IconBack
-            class="square-3 motion-safe:transition-transform"
-            :class="{
-              'rotate-90': ordering[index]?.order === 'ASC',
-              '-rotate-90': ordering[index]?.order === 'DESC',
-            }"
-          />
-
-          <div v-if="ordering.length > 1">
-            {{ index + 1 }}
-          </div>
+          <slot>
+            {{ title }}
+          </slot>
         </div>
-      </Transition>
+
+        <Transition
+          v-if="allowSort"
+          enter-active-class="transition-opacity"
+          leave-active-class="transition-opacity"
+          enter-from-class="opacity-0"
+          leave-to-class="opacity-0"
+        >
+          <div
+            v-if="index !== -1"
+            class="flex items-center gap-1"
+          >
+            <IconBack
+              class="square-3 motion-safe:transition-transform"
+              :class="{
+                'rotate-90': ordering[index]?.order === 'ASC',
+                '-rotate-90': ordering[index]?.order === 'DESC',
+              }"
+            />
+
+            <div v-if="ordering.length > 1">
+              {{ index + 1 }}
+            </div>
+          </div>
+        </Transition>
+      </component>
+
+      <slot name="actions" />
     </component>
   </component>
 </template>
 
 <script lang="ts" setup generic="Field">
 import {computed} from 'vue'
+
+import WEmptyComponent from '@/components/EmptyComponent/WEmptyComponent.vue'
 
 import IconBack from '@/assets/icons/IconBack.svg?component'
 
@@ -93,6 +104,8 @@ const emit = defineEmits<{
 defineSlots<{
   /** Title of the column, replacing `title`. */
   default?: () => void
+  /** Controls after the title, such as a period switch. Clicking them does not sort. */
+  actions?: () => void
 }>()
 
 const allowSort = computed(() => !props.disabled && !!props.field)

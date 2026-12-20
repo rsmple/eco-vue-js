@@ -32,7 +32,7 @@ export const listModeLabelMap: Record<ListMode, string> = {
   get [ListMode.GRID]() { return getText('gridMode') },
 }
 
-const fieldConfigKeyLength: ObjectKeys<FieldConfig>['length'] = 4
+const fieldConfigKeyLength: ObjectKeys<FieldConfig>['length'] = 5
 
 const isFieldConfig = (value: unknown): value is Partial<FieldConfig> => {
   return value instanceof Object
@@ -40,6 +40,7 @@ const isFieldConfig = (value: unknown): value is Partial<FieldConfig> => {
     && (!('width' in value) || value.width === null || typeof value.width === 'number')
     && (!('visible' in value) || typeof value.visible === 'boolean')
     && (!('order' in value) || typeof value.order === 'number')
+    && (!('options' in value) || value.options === undefined || value.options instanceof Object)
 }
 
 const parseFieldConfigMap = <Fields extends ListFields<unknown>>(value: unknown, fields: Fields, fieldConfigMap: FieldConfigMap<Fields>): FieldConfigMap<Fields> => {
@@ -67,11 +68,12 @@ const parseFieldConfigMap = <Fields extends ListFields<unknown>>(value: unknown,
         sticky: configValue.sticky ?? defaultConfig.sticky,
       } : undefined
 
-      if (!isFieldConfig(config)) {
-        configMap[field.meta.label] = {...defaultConfig}
-      } else {
-        configMap[field.meta.label] = config
-      }
+      const fieldConfig = isFieldConfig(config) ? config : {...defaultConfig}
+
+      if (field.meta.parseOptions) fieldConfig.options = field.meta.parseOptions(configValue?.options ?? defaultConfig.options)
+      else delete fieldConfig.options
+
+      configMap[field.meta.label] = fieldConfig
     })
   }
 
@@ -141,6 +143,7 @@ export const useListConfig = <Fields extends ListFields<any, any>>(
   // defaults on both sides and hydrates cleanly. The update lands before the first paint.
   const value = ref<ListConfig<Fields>>(parseListConfig(undefined, fields(), defaultConfigMap(), defailtMode()))
   const hasSaved = ref(false)
+  const isLoaded = ref(!!disable)
 
   if (!disable) {
     onMounted(() => {
@@ -149,6 +152,7 @@ export const useListConfig = <Fields extends ListFields<any, any>>(
       // Kept when nothing differs from the defaults, so every row is not re-rendered for new but equal configs.
       if (JSON.stringify(saved) !== JSON.stringify(value.value)) value.value = saved
       hasSaved.value = getHasSavedConfig(key())
+      isLoaded.value = true
     })
   }
 
@@ -206,6 +210,7 @@ export const useListConfig = <Fields extends ListFields<any, any>>(
     fieldConfigMap,
     isGrid,
     hasSaved,
+    isLoaded,
     reset,
     save,
     updateMode,

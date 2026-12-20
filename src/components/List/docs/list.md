@@ -127,6 +127,16 @@ Array rows are taller than one line, so the demo uses `align-top`; the checkbox 
 
 <DocsDemo name="recipes/plant-list/PlantListNested" overflow />
 
+## Column options
+
+A column can carry its own setting, such as a chart's period, without a filter or a URL param:
+
+- `header` is a small control beside the column title, with an `options` prop and an `update:options` event. Clicking it does not sort. In card mode, which has no header, it shows under the column's row in the list settings.
+- `parseOptions` reads the saved value, fills defaults and drops what is no longer valid. It runs on every load, so changing the options' shape needs no migration.
+- `requestParams` turns the options into params of the list's request, and the export's. Only shown columns add theirs, so a hidden chart costs the server nothing.
+
+Options are saved with the column's width and order under the list's `configKey`, one storage entry per list, and the list's reset clears them. Cells read them from `config.options`; parse them again with the same `parseOptions` for a typed value.
+
 ## API
 
 <!-- @api WList -->

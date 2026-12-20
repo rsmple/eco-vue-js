@@ -12,8 +12,8 @@
     <component :is="isPageOwn ? ListPageSurface : WEmptyComponent">
       <WInfiniteList
         :use-query-fn="useQueryFn"
-        :query-params="queryParams"
-        :query-options="queryOptions"
+        :query-params="queryParamsRequest"
+        :query-options="queryOptionsRequest"
         :skeleton-length="count ?? listCount ?? PAGE_LENGTH"
         :refetch-interval="refetchInterval"
 
@@ -57,6 +57,7 @@
               :readonly="isReadonly ?? isDisabled ?? false"
 
               :query-params="queryParams"
+              :query-params-request="queryParamsRequest"
               :use-query-fn="useQueryFn"
               :use-query-fn-export="useQueryFnExport"
               :api-method-export="apiMethodExport"
@@ -98,6 +99,7 @@
               @update:mode="updateMode"
               @update:field-config-map="updateFieldConfigMap"
               @update:width="updateFieldWidth"
+              @update:options="updateFieldOptions"
               @save:width="save"
               @click:reset="resetConfig"
             >
@@ -272,7 +274,7 @@
 </template>
 
 <script lang="ts" setup generic="Data extends DefaultData, QueryParams, Fields extends ListFields<Data, QueryParams>, CardColumns extends readonly GridCol[]">
-import type {ActionComponent, BulkComponent, CardActionParams, CardAreas, CardOverlay, ColumnData, ExpansionComponent, FieldConfig, FieldConfigMap, GridCol, ListActionMode, ListFields, MenuComponent} from './types'
+import type {ActionComponent, BulkComponent, CardActionParams, CardAreas, CardOverlay, ColumnData, ExpansionComponent, FieldConfig, FieldConfigMap, FieldOptions, GridCol, ListActionMode, ListFields, MenuComponent} from './types'
 import type {ExportFormat} from '@/components/Modal/types'
 import type {UniformScope} from '@/components/Uniform/types'
 import type {LinkProps} from '@/types/types'
@@ -553,6 +555,7 @@ const {
   fieldConfigMap,
   isGrid,
   hasSaved,
+  isLoaded,
   reset,
   save,
   updateMode,
@@ -596,6 +599,25 @@ const listClasses = computed(() => ({
 }))
 
 const fieldsFiltered = computed(() => filterFields(fieldsVisible.value, field => fieldConfigMap.value[field.label]?.visible ?? false))
+
+const queryParamsRequest = computed<QueryParams>(() => {
+  const params: Record<string, unknown> = {}
+
+  forEachField(fieldsFiltered.value, field => {
+    if (field.meta.requestParams) Object.assign(params, field.meta.requestParams(fieldConfigMap.value[field.meta.label]?.options ?? {}))
+  })
+
+  return Object.keys(params).length ? {...props.queryParams, ...params} : props.queryParams
+})
+
+const hasRequestParams = computed(() => {
+  let found = false
+  forEachField(fieldsVisible.value, field => { found ||= !!field.meta.requestParams })
+  return found
+})
+
+// Request params come from the saved config, read on mount: the first request waits for it instead of going out twice.
+const queryOptionsRequest = computed(() => hasRequestParams.value && !isLoaded.value ? {...props.queryOptions, enabled: false} : props.queryOptions)
 
 const fieldsSorted = computed(() => isGrid.value ? fieldsFiltered.value : sortFieldsDeep(fieldsFiltered.value, fieldConfigMap.value))
 
@@ -768,6 +790,10 @@ const emitClickAction = (value: CardActionParams<Data>) => {
 
 const updateFieldConfigMap = (value: Record<string, FieldConfig>) => {
   fieldConfigMap.value = value
+}
+
+const updateFieldOptions = (label: string, options: FieldOptions) => {
+  fieldConfigMap.value = {...fieldConfigMap.value, [label]: {...fieldConfigMap.value[label]!, options}}
 }
 
 const updateFieldWidth = (label: string, value: number) => {

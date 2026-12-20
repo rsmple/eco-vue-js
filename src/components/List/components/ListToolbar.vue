@@ -38,7 +38,7 @@
         <HeaderExport
           v-if="!disableExport"
           :fields="fieldsVisible"
-          :query-params-getter="selectionCount === 0 ? () => queryParams : getQueryParamsBulk"
+          :query-params-getter="selectionCount === 0 ? () => queryParamsRequest : getQueryParamsBulk"
           :use-query-fn="useQueryFnExport ?? useQueryFn"
           :api-method="apiMethodExport"
           :file-name="exportFileName"
@@ -213,7 +213,18 @@
             @update:width="$emit('update:width', field.meta.label, $event)"
             @save:width="$emit('save:width')"
             @update:ordering="$emit('update:ordering', $event)"
-          />
+          >
+            <template
+              v-if="field.meta.header"
+              #actions
+            >
+              <component
+                :is="field.meta.header"
+                :options="fieldConfigMap[field.meta.label]?.options ?? {}"
+                @update:options="$emit('update:options', field.meta.label, $event)"
+              />
+            </template>
+          </WListHeaderItem>
         </template>
       </HeaderFieldNested>
     </template>
@@ -221,7 +232,7 @@
 </template>
 
 <script lang="ts" setup generic="Data extends DefaultData, QueryParams">
-import type {ActionComponent, BulkComponent, FieldConfig, ListFields, MenuComponent} from '../types'
+import type {ActionComponent, BulkComponent, FieldConfig, FieldOptions, ListFields, MenuComponent} from '../types'
 import type {ExportFormat} from '@/components/Modal/types'
 import type {OrderItem} from '@/utils/order'
 import type {ListMode} from '@/utils/utils'
@@ -263,6 +274,7 @@ const props = defineProps<{
   readonly: boolean
 
   queryParams: QueryParams
+  queryParamsRequest: QueryParams
   useQueryFn: UseQueryDefault<PaginatedResponse<Data>, QueryParams>
   useQueryFnExport: UseQueryDefault<PaginatedResponse<Data>, QueryParams> | undefined
   apiMethodExport: ((queryParams: QueryParams, format: ExportFormat) => Promise<Data[]>) | undefined
@@ -307,6 +319,7 @@ const emit = defineEmits<{
   (e: 'update:field-config-map', value: Record<string, FieldConfig>): void
   (e: 'update:width', label: string, value: number): void
   (e: 'save:width'): void
+  (e: 'update:options', label: string, value: FieldOptions): void
   (e: 'click:reset'): void
 }>()
 

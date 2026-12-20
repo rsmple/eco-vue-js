@@ -60,6 +60,16 @@ export type ListField<Data, QueryParams = unknown> = {
    * component. Set this when the field draws a skeleton of its own that is worth the mount.
    */
   customSkeleton?: boolean
+  /**
+   * A small control beside the column title, such as a chart's period. It edits the column's options, which are saved
+   * with the list's config and reach every cell as `config.options`. Clicking it does not sort. In card mode, which has
+   * no header, it is in the column's row of the list settings.
+   */
+  header?: FieldHeaderComponent
+  /** Reads saved options of the column, filling defaults and dropping what is no longer valid. Required with `header`. */
+  parseOptions?: (value: unknown) => FieldOptions
+  /** Request params the column needs while it is shown, from its options. A hidden column adds none. */
+  requestParams?: (options: FieldOptions) => Record<string, unknown>
 }
 
 export type ListFieldNested<Data, QueryParams = unknown> = {
@@ -154,12 +164,18 @@ export type ActionProps<QueryParams> = {
 
 export type ActionComponent<QueryParams> = Component<ActionProps<QueryParams>>
 
+export type FieldOptions = Record<string, unknown>
+
 export type FieldConfig = {
   width: number | null
   visible: boolean
   order: number
   sticky: boolean
+  options?: FieldOptions
 }
+
+/** Gets the column's `options` and emits `update:options` with new ones. */
+export type FieldHeaderComponent = Component<{options: FieldOptions}>
 
 export type ColumnData = {
   style: StyleValue | undefined

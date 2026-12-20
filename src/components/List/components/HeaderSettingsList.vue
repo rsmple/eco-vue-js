@@ -76,6 +76,17 @@
             }"
           />
         </button>
+
+        <div
+          v-if="item.meta.header && fieldConfigMap[item.meta.label]?.visible"
+          class="col-span-3 col-start-2 flex px-2 pb-1"
+        >
+          <component
+            :is="item.meta.header"
+            :options="fieldConfigMap[item.meta.label]?.options ?? {}"
+            @update:options="$emit('update:field-config-map', {[item.meta.label]: {...fieldConfigMap[item.meta.label]!, options: $event}})"
+          />
+        </div>
       </div>
     </template>
   </WDragContainer>
