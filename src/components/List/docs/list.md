@@ -507,5 +507,6 @@ import WListHeaderItem from 'eco-vue-js/dist/components/List/WListHeaderItem.vue
 | Slot | Props | Description |
 | --- | --- | --- |
 | `default` | — | Title of the column, replacing `title`. |
+| `actions` | — | Controls after the title, such as a period switch. Clicking them does not sort. |
 
 <!-- @api-end -->
