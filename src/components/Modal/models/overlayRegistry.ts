@@ -152,23 +152,24 @@ export const closeLayer = (id: number): void => {
   entry.onClose?.()
 }
 
-/** Whether the layer was opened from `ancestor`, or from a layer opened from it. */
-export const isLayerWithin = (id: number, ancestor: number): boolean => {
-  const parent = findLayer(id)?.parent ?? null
+/** Attribute a dropdown layer's frame marks its element on the page with, holding the ids of the layers it was opened from. */
+export const LAYER_ATTRIBUTE = 'data-w-layer-within'
 
-  return parent !== null && (parent === ancestor || isLayerWithin(parent, ancestor))
+/** Ids of the layers the given one was opened from, the closest first, for `LAYER_ATTRIBUTE`. */
+export const getLayerAncestors = (id: number): string => {
+  const ancestors: number[] = []
+
+  for (let parent = findLayer(id)?.parent ?? null; parent !== null; parent = findLayer(parent)?.parent ?? null) ancestors.push(parent)
+
+  return ancestors.join(' ')
 }
 
-/** Attribute a dropdown layer's frame marks its element on the page with, holding the layer's id. */
-export const LAYER_ATTRIBUTE = 'data-w-layer'
-
-/** Whether an event's path goes through a layer opened from `ancestor`, such as a click in a select's menu inside a filter. */
+/**
+ * Whether an event's path goes through a layer opened from `ancestor`, such as a click in a select's menu inside a filter.
+ * Read from the elements, not the open layers: a menu that closes on the click itself is no longer open by the time the click reaches the document.
+ */
 export const isInLayerWithin = (path: EventTarget[], ancestor: number): boolean => {
-  return path.some(target => {
-    const id = target instanceof Element ? target.getAttribute(LAYER_ATTRIBUTE) : null
-
-    return id !== null && isLayerWithin(Number(id), ancestor)
-  })
+  return path.some(target => target instanceof Element && target.getAttribute(LAYER_ATTRIBUTE)?.split(' ').includes(String(ancestor)))
 }
 
 /**

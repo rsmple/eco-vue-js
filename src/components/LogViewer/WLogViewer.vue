@@ -162,10 +162,13 @@
       ref="scroller"
       role="log"
       :aria-busy="loading"
-      class="min-h-0 flex-1 overflow-auto overscroll-contain border-solid border-line-subtle bg-surface-subtle font-mono text-xs leading-5"
-      :class="flush
-        ? 'w-frame-bleed border-t [--w-log-padding:max(var(--w-frame-padding,0px),0.75rem)]'
-        : 'rounded-xl border [--w-log-padding:0.75rem]'"
+      class="min-h-0 flex-1 overflow-auto overscroll-y-contain border-solid border-line-subtle bg-surface-subtle font-mono text-xs leading-5"
+      :class="[
+        flush
+          ? 'w-frame-bleed border-t [--w-log-padding:max(var(--w-frame-padding,0px),0.75rem)]'
+          : 'rounded-xl border [--w-log-padding:0.75rem]',
+        {'overscroll-x-contain': !wrap},
+      ]"
       :style="scrollerStyle"
       @scroll.passive="updateAtBottom"
     >

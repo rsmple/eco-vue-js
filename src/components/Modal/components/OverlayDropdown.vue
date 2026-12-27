@@ -66,7 +66,7 @@
   >
     <!-- The layer's element, where a click counts as inside the dropdown it was opened from too. -->
     <div
-      v-bind="{[LAYER_ATTRIBUTE]: layer ?? undefined}"
+      v-bind="{[LAYER_ATTRIBUTE]: layerAncestors}"
       class="contents"
     >
       <WDropdown
@@ -183,7 +183,7 @@ import {BASE_ZINDEX_DROPDOWN, wBaseZIndex} from '@/utils/utils'
 
 import OverlayRegion from './OverlayRegion.vue'
 
-import {LAYER_ATTRIBUTE, isInLayerWithin, wOverlayFrame, wOverlayLayer} from '../models/overlayRegistry'
+import {LAYER_ATTRIBUTE, getLayerAncestors, isInLayerWithin, wOverlayFrame, wOverlayLayer} from '../models/overlayRegistry'
 import {useOverlayRegions} from '../use/useOverlayRegions'
 
 // Frame of a `dropdown` layer — a dropdown at the anchor, or a bottom sheet on phones.
@@ -250,6 +250,8 @@ const dismiss = () => {
 }
 
 const layer = inject(wOverlayLayer, () => null)()
+
+const layerAncestors = layer === null ? undefined : getLayerAncestors(layer) || undefined
 
 // A click on the anchor is its own — a field keeps its menu, a toggle closes it itself — and one in a dropdown opened from this one, such as a select's menu, is inside.
 const dismissOutside = (event: Event) => {
